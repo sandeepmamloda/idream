@@ -1,0 +1,406 @@
+/* =========================================================
+   OUR BUSINESSES — page intro + business segment cards
+   Design frame: 1728 wide, 100px side padding → 1528 content
+   Breakpoints: ≤1440 | ≤1280 | ≤1024 (intro stacks) | ≤900 (cards stack) | ≤600 | ≤400
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --muted: #4a5565;
+  --link: #1e3a8a;
+  --dark-card: #111827;
+  --dark-text: #cdd5e3;
+  --dark-eyebrow: #8db5ff;
+  --band-bg: #f5f4f2;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  /* Space for the fixed header — change this if your header is taller/shorter */
+  --header-offset: clamp(84px, 60px + 6vw, 170px);
+
+  background: #ffffff;
+}
+
+/* White band: page intro */
+.introBand {
+  background: #ffffff;
+}
+
+/* Beige band: segment cards */
+.segmentsBand {
+  background: var(--band-bg);
+  padding: clamp(56px, 40px + 3.2vw, 96px) 0 clamp(56px, 40px + 2.3vw, 80px);
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+}
+
+/* Shared gradient eyebrow (#466BFF → #F63333) */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  /* gradient spans an 800px box (as in the design), so short text stays blue → violet */
+  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) 0 0 / 800px 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ─── Page intro (padding 50 / 72) ────────────────────── */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 800px) minmax(0, 628px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 48px;
+  /* header gap + 50px top / 72px bottom from the design */
+  padding: calc(var(--header-offset) + 50px) 0 72px;
+}
+
+.introLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(56px, 40px + 3.25vw, 96px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.introRight {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 2px;
+  min-width: 0;
+}
+
+.introText {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.jumpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.jumpLink {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--link);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.jumpLink:hover,
+.jumpLink:focus-visible {
+  background-size: 100% 1px;
+}
+
+.jumpLink:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.jumpDivider {
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--link);
+}
+
+/* ─── Segments ────────────────────────────────────────── */
+.segments {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 20px + 1.2vw, 40px);
+}
+
+.segmentsHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.segmentsHeading {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.17;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* Two cards: 748 + 32 + 748 */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  scroll-margin-top: 120px; /* jump-links land below the fixed header */
+}
+
+.cardLight {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.cardDark {
+  background: var(--dark-card);
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 748 / 350;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .image {
+    transform: scale(1.03);
+  }
+}
+
+/* Body: padding 38 / 40, gap 16 */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 38px 40px;
+  flex: 1;
+}
+
+.cardEyebrow {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.cardLight .cardEyebrow {
+  align-self: flex-start;
+  /* gradient spans the 668px text column, as in the design */
+  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) 0 0 / 668px 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.cardDark .cardEyebrow {
+  color: var(--dark-eyebrow);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(24px, 18px + 1vw, 36px);
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+.cardLight .cardTitle {
+  color: var(--ink);
+}
+
+.cardDark .cardTitle {
+  color: #ffffff;
+}
+
+.cardText {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+}
+
+.cardLight .cardText {
+  color: var(--muted);
+}
+
+.cardDark .cardText {
+  color: var(--dark-text);
+}
+
+/* Divider + feature lines */
+.points {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid;
+}
+
+.cardLight .points {
+  border-top-color: rgba(16, 24, 40, 0.1);
+}
+
+.cardDark .points {
+  border-top-color: rgba(205, 213, 227, 0.2);
+}
+
+.point {
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(15px, 14.2px + 0.2vw, 18px);
+  line-height: 26px;
+}
+
+.cardLight .point {
+  color: var(--muted);
+}
+
+.cardDark .point {
+  color: var(--dark-text);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1440px) {
+  .body {
+    padding: 34px 36px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Intro stacks */
+@media (max-width: 1024px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: calc(var(--header-offset) + 40px) 0 56px;
+  }
+
+  .introRight {
+    max-width: 640px;
+    gap: 18px;
+  }
+
+  .body {
+    padding: 28px 28px 32px;
+  }
+
+  .cards {
+    gap: 24px;
+  }
+}
+
+/* Cards stack */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+  .intro {
+    padding: calc(var(--header-offset) + 28px) 0 44px;
+  }
+
+  .card,
+  .imageWrap {
+    border-radius: 14px;
+  }
+
+  .imageWrap {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    aspect-ratio: 4 / 2.6;
+  }
+
+  .body {
+    padding: 22px 20px 26px;
+    gap: 12px;
+  }
+
+  .points {
+    padding-top: 14px;
+    gap: 10px;
+  }
+
+  .jumpLink,
+  .jumpDivider {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pageTitle {
+    font-size: 50px;
+  }
+
+  .cardTitle {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .jumpLink {
+    transition: none;
+  }
+
+  .card:hover .image {
+    transform: none;
+  }
+}

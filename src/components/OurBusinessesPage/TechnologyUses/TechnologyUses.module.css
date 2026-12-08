@@ -1,0 +1,188 @@
+/* =========================================================
+   WHERE THE TECHNOLOGY IS USED (Our Businesses page)
+   Design frame: 1728 × 576, padding 104 / 100, gap 40, bg #101828
+   Breakpoints: ≤1280 | ≤1024 | ≤900 (2 + 1 cards) | ≤600 (1 per row) | ≤360
+   ========================================================= */
+
+.section {
+  --bg: #101828;
+  --card-bg: #1b2944;
+  --eyebrow: #8db5ff;
+  --soft: #cdd5e3;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  background: var(--bg);
+  padding: clamp(64px, 44px + 3.5vw, 104px) 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 20px + 1.2vw, 40px);
+}
+
+/* ─── Heading block (gap 12) ──────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.eyebrow {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.17;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.description {
+  margin: 0;
+  max-width: 900px;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ─── Cards: 3 × 493, gap 24 ──────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 198px;
+  padding: 30px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.cardNo {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  color: var(--eyebrow);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(22px, 19.8px + 0.6vw, 28px);
+  line-height: 1.29;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.cardText {
+  margin: 0;
+  max-width: 400px;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(15px, 13.9px + 0.24vw, 18px);
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(141, 181, 255, 0.35);
+    background: #1f2f4e;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1280px) {
+  .card {
+    padding: 26px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cards {
+    gap: 18px;
+  }
+
+  .card {
+    padding: 24px;
+    min-height: 0;
+  }
+}
+
+/* 2 + 1: third card spans the full row */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* One card per row */
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .card {
+    gap: 10px;
+    padding: 22px;
+  }
+
+  .cardText {
+    max-width: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

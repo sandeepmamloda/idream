@@ -1,0 +1,141 @@
+/* Section Container with White Background (#FFFFFF) */
+.leadershipSection {
+  background-color: #FFFFFF;
+  width: 100%;
+  padding: 100px 200px; /* Aligned with upper sections */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 64px;
+  box-sizing: border-box;
+}
+
+/* Header Styles */
+.headerBox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 869px;
+  width: 100%;
+}
+
+.tagline {
+  font-family: 'Inter Bold';
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #FF0000;
+}
+
+.heading {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 110%;
+  color: #101828;
+  margin: 0;
+}
+
+.subheading {
+  font-family: 'Inter Regular';
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 140%;
+  color: #4A5565;
+  margin: 0;
+}
+
+/* Grid Layout: 3 Columns, Gap 24px */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+/* Card Styling: Light Blue Tint (#F2F8FF), Radius 16px, Padding 32px, Gap 16px */
+.card {
+  background-color: #F2F8FF;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.leaderName {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 120%;
+  color: #101828;
+  margin: 0;
+}
+
+.leaderRole {
+  font-family: 'Inter Bold';
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  text-transform: uppercase;
+  color: #FF0000;
+  margin: 0;
+}
+
+.leaderDesc {
+  font-family: 'Inter Regular';
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  color: #4A5565;
+  margin: 0;
+}
+
+/* ==========================================
+   Responsive Breakpoints (Matching upper sections)
+   ========================================== */
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 1024px) {
+  .leadershipSection {
+    padding: 60px 48px;
+  }
+
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .leadershipSection {
+    padding: 40px 24px;
+    gap: 40px;
+  }
+
+  .heading {
+    font-size: 32px;
+  }
+
+  .subheading {
+    font-size: 16px;
+    line-height: 140%;
+  }
+
+  .gridContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px;
+    gap: 12px;
+  }
+}

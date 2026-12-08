@@ -1,0 +1,359 @@
+/*
+  Content-driven breakpoints
+  --------------------------
+  Row content = logo + 7 links + 6 gaps + CTA + side padding.
+  At 16px text the links alone are ~700px wide, so the full row needs ~1350px.
+
+  > 1400px      : full size (logo 180, gap 32, padding 64)
+  1201 – 1400px : gap 24, padding 48
+  1101 – 1200px : text 15px, gap 18, logo 150, padding 32
+  1025 – 1100px : text 14px, gap 12, logo 130, smaller CTA, padding 24
+  <= 1024px     : hamburger + slide-in drawer (7 links no longer fit cleanly)
+  <= 768px      : shorter header bar
+  <= 360px      : narrower drawer, tighter padding
+*/
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 101px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 64px;
+  padding-right: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoImage {
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 32px;
+}
+
+.navLink {
+  color: #364153;
+  font-family: "Inter Regular", Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: #06257e;
+}
+
+.navLinkActive {
+  color: #000000;
+  font-family: "Inter SemiBold", Inter, system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.navLink:focus-visible,
+.ctaButton:focus-visible,
+.menuToggle:focus-visible {
+  outline: 2px solid #06257e;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- CTA ---------- */
+
+.ctaButton {
+  background: linear-gradient(90deg, #06257e 0%, #bd1e1e 100%);
+  color: #ffffff;
+  height: 36px;
+  min-width: 122px;
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Inter Medium", Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: opacity 0.2s ease;
+}
+
+.ctaButton:hover {
+  opacity: 0.9;
+}
+
+.mobileCtaWrapper {
+  display: none;
+}
+
+/* ---------- Hamburger ---------- */
+
+.menuToggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #06257e, #bd1e1e);
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1100;
+  flex-shrink: 0;
+}
+
+.menuToggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menuToggle.menuOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menuToggle.menuOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuToggle.menuOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.backdrop {
+  display: none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1400px) {
+  .container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .navList {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+    gap: 20px;
+  }
+  .logoImage {
+    width: 150px;
+  }
+  .navList {
+    gap: 18px;
+  }
+  .navLink {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+    gap: 16px;
+  }
+  .logoImage {
+    width: 130px;
+  }
+  .navList {
+    gap: 12px;
+  }
+  .navLink {
+    font-size: 14px;
+  }
+  .desktopCta {
+    min-width: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- Drawer mode ---------- */
+@media (max-width: 1024px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .logoImage {
+    width: 150px;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+
+  .desktopCta {
+    display: none;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    max-width: 85vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #ffffff;
+    padding: 100px 32px 32px;
+    box-shadow: -2px 0 16px rgba(0, 0, 0, 0.12);
+    z-index: 1050;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 32px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .nav.navOpen {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s;
+  }
+
+  .navList {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .navLink {
+    display: block;
+    width: 100%;
+    font-size: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef0f3;
+  }
+
+  .mobileCtaWrapper {
+    display: block;
+    width: 100%;
+  }
+
+  .mobileCtaWrapper .ctaButton {
+    width: 100%;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1040;
+  }
+
+  .backdropVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: 75px;
+  }
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .logoImage {
+    width: 130px;
+  }
+  .nav {
+    padding-top: 88px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .logoImage {
+    width: 115px;
+  }
+  .nav {
+    width: 260px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .backdrop,
+  .menuToggle span {
+    transition: none;
+  }
+}

@@ -1,0 +1,250 @@
+/* Container Background: Figma Hex #F8F6F4 */
+.kmpSection {
+  background-color: #F8F6F4;
+  width: 100%;
+  padding: 100px 200px; /* Aligned with Hero & Board section side padding */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 64px;
+  box-sizing: border-box;
+}
+
+/* Header Styles */
+.headerBox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 869px;
+  width: 100%;
+}
+
+.tagline {
+  font-family: 'Inter Bold';
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #FF0000;
+}
+
+.heading {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 110%;
+  color: #101828;
+  margin: 0;
+}
+
+.subheading {
+  font-family: 'Inter Regular';
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 140%;
+  color: #4A5565;
+  margin: 0;
+}
+
+/* List Layout */
+.listContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Card Styling */
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #ECECF0;
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Avatar Styling */
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter Semi Bold';
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  color: #FFFFFF;
+}
+
+/* Card Content Box */
+.cardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Top Row: Name/Role (Left) & Appointed Date (Right) */
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.nameRoleBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.memberName {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 120%;
+  color: #101828;
+  margin: 0;
+}
+
+.memberRole {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  color: #FF0000;
+  margin: 0;
+}
+
+.appointedBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.appointedLabel {
+  font-family: 'Inter Semi Bold';
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 100%;
+  color: #4A5565;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.appointedDate {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 120%;
+  color: #101828;
+  white-space: nowrap;
+}
+
+/* Divider Line between top & bottom rows matching Figma Specs */
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #ECECF0;
+  border: none;
+  margin: 0;
+}
+
+/* Bottom Row: Description (Left) & Meta ID (Right) */
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 24px;
+}
+
+.description {
+  font-family: 'Inter Regular';
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 145%;
+  color: #4A5565;
+  margin: 0;
+}
+
+.metaId {
+  font-family: 'Inter Semi Bold';
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+  color: #101828;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   Responsive Breakpoints
+   ========================================== */
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 1024px) {
+  .kmpSection {
+    padding: 60px 48px;
+  }
+
+  .card {
+    padding: 32px;
+    gap: 32px;
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .kmpSection {
+    padding: 40px 24px;
+    gap: 40px;
+  }
+
+  .heading {
+    font-size: 32px;
+  }
+
+  .subheading {
+    font-size: 16px;
+    line-height: 140%;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .topRow {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .appointedBox {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .bottomRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

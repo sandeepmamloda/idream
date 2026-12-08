@@ -1,0 +1,166 @@
+/* =========================================================
+   SUBSIDIARIES — page intro
+   Same layout as the "Our Businesses" intro
+   Breakpoints: ≤1280 | ≤1024 (stacks) | ≤600 | ≤400
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --muted: #4a5565;
+  --link: #1e3a8a;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  /* Space for the fixed header — set to 0px if your header is not fixed */
+  --header-offset: clamp(84px, 60px + 6vw, 170px);
+
+  background: #ffffff;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 800px) minmax(0, 628px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 48px;
+  padding: calc(var(--header-offset) + 50px) 0 72px;
+}
+
+.introLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Gradient eyebrow — gradient spans an 800px box, so short text stays blue → violet */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) 0 0 / 800px 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.pageTitle {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(56px, 40px + 3.25vw, 96px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.introRight {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 2px;
+  min-width: 0;
+}
+
+.introText {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.jumpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.jumpLink {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--link);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.jumpLink:hover,
+.jumpLink:focus-visible {
+  background-size: 100% 1px;
+}
+
+.jumpLink:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.jumpDivider {
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--link);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1280px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: calc(var(--header-offset) + 40px) 0 56px;
+  }
+
+  .introRight {
+    max-width: 640px;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro {
+    padding: calc(var(--header-offset) + 28px) 0 44px;
+  }
+
+  .jumpLink,
+  .jumpDivider {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pageTitle {
+    font-size: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jumpLink {
+    transition: none;
+  }
+}

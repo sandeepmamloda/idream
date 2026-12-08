@@ -1,0 +1,556 @@
+/* =========================================================
+   ABOUT / PIONEERING SECTION
+   Design frame: 1728 wide → 1528 content (100px side padding)
+   Breakpoints: ≤1440 | ≤1280 | ≤1024 (tablet grid) | ≤900 | ≤768 (slider) | ≤480 | ≤360
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --ink-strong: #0d0d1a;
+  --muted: rgba(13, 13, 26, 0.6);
+  --blue: #2b75ff;
+  --eyebrow: #466bff;
+  --dot: #f25c5c;
+  --card-bg: #f8f6f4;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  padding: clamp(60px, 40px + 3.5vw, 100px) 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Intro ───────────────────────────────────────────── */
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 80px);
+}
+
+.introLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 0 1 894px;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+  margin-bottom: clamp(10px, 0.8vw, 14px);
+}
+
+.heading {
+  max-width: 894px;
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* Blue → red line under the heading */
+.underline {
+  display: block;
+  width: min(830px, 100%);
+  height: 3px;
+  margin-top: clamp(10px, 1vw, 16px);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2b75ff 0%, #8a3fa0 55%, #e30613 100%);
+  transform-origin: left center;
+}
+
+.description {
+  flex: 0 1 496px;
+  max-width: 496px;
+  margin: clamp(0px, 1.6vw, 30px) 0 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(16px, 13.8px + 0.6vw, 24px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+/* ─── Before / After cards ────────────────────────────── */
+.highlights {
+  margin-top: clamp(36px, 20px + 2.6vw, 62px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.highlightCard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-height: 308px;
+  padding: 32px;
+  box-sizing: border-box;
+  border: 1px solid var(--blue);
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.highlightTitle {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(20px, 17.8px + 0.6vw, 28px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+}
+
+.highlightList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.highlightItem {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.highlightItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px; /* centred on the first line (22px line-height) */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+/* ─── Image / text grid ───────────────────────────────── */
+.grid {
+  margin-top: clamp(28px, 16px + 1.6vw, 41px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "who center report";
+  gap: 20px;
+  align-items: stretch;
+}
+
+.areaWho {
+  grid-area: who;
+}
+
+.areaCenter {
+  grid-area: center;
+}
+
+.areaReport {
+  grid-area: report;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.textCard {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: clamp(24px, 16px + 1.4vw, 32px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 250px;
+  box-sizing: border-box;
+}
+
+.cardLabel {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.2;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #6a7282;
+}
+
+.cardText {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(18px, 15px + 0.5vw, 24px);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.cardTextNarrow {
+  max-width: 11.5em; /* "2026 Strategic / Realignment investor / deck / report" */
+}
+
+.reportHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.arrowBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid #d1d5dc;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.standaloneImageWrap {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  border-radius: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cardImage {
+  object-fit: cover;
+}
+
+/* Centre card + gradient overlay */
+.cardCenter {
+  position: relative;
+  min-height: 524px;
+  border-radius: 24px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cardOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  min-height: 144px;
+  padding: clamp(20px, 14px + 1vw, 32px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 24px;
+  background: linear-gradient(
+    110deg,
+    rgba(70, 107, 255, 0.96) 0%,
+    rgba(150, 85, 165, 0.94) 55%,
+    rgba(240, 60, 65, 0.96) 100%
+  );
+}
+
+.overlayContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.overlayLabel {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.overlayText {
+  margin: 0;
+  max-width: 12em;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(17px, 15px + 0.35vw, 20px);
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.overlayArrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--blue);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.arrowBtn:focus-visible,
+.overlayArrow:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrowBtn:hover {
+    background: var(--card-bg);
+    transform: translate(1px, -1px);
+  }
+
+  .overlayArrow:hover {
+    transform: translateX(3px);
+  }
+}
+
+/* ─── Mobile slider (hidden on desktop/tablet) ────────── */
+.carouselViewport {
+  display: none;
+  width: 100%;
+}
+
+.carouselTrack {
+  display: flex;
+  width: 100%;
+}
+
+.slideItem {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardCenterMobileWrapper {
+  width: 100%;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1440px) {
+  .cardCenter {
+    min-height: 480px;
+  }
+
+  .standaloneImageWrap {
+    height: 230px;
+  }
+
+  .textCard {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .highlightCard {
+    min-height: 280px;
+    padding: 28px;
+    gap: 28px;
+  }
+}
+
+/* Tablet: intro stacks, grid → big card on top + 2 columns */
+@media (max-width: 1024px) {
+  .intro {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .introLeft {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .description {
+    flex-basis: auto;
+    max-width: 640px;
+    margin-top: 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "center center"
+      "who report";
+  }
+
+  .cardCenter {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 900px) {
+  .highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .highlightCard {
+    min-height: 0;
+  }
+
+  .highlightList {
+    max-width: none;
+  }
+}
+
+/* Mobile: swipe slider instead of the grid */
+@media (max-width: 768px) {
+  .grid {
+    display: none;
+  }
+
+  .carouselViewport {
+    display: block;
+    margin-top: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .carouselViewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carouselTrack {
+    gap: 0;
+  }
+
+  .slideItem {
+    padding: 0 4px;
+    scroll-snap-align: start;
+  }
+
+  /* Equal-height slides: 220 + 20 + 240 = 480 */
+  .textCard {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .standaloneImageWrap {
+    height: 240px;
+  }
+
+  .cardCenterMobileWrapper {
+    height: 480px;
+  }
+
+  .cardCenter {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .cardOverlay {
+    min-height: 0;
+  }
+
+  .highlightCard {
+    padding: 24px;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .highlightCard {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .highlightItem {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .highlightItem::before {
+    top: 6.5px;
+  }
+
+  .textCard {
+    height: 200px;
+    min-height: 200px;
+  }
+
+  .standaloneImageWrap {
+    height: 220px;
+  }
+
+  .cardCenterMobileWrapper {
+    height: 440px;
+  }
+}
+
+@media (max-width: 360px) {
+  .heading {
+    font-size: 25px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  .highlightTitle {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrowBtn,
+  .overlayArrow {
+    transition: none;
+  }
+
+  .arrowBtn:hover,
+  .overlayArrow:hover {
+    transform: none;
+  }
+}

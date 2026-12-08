@@ -1,0 +1,253 @@
+.sectionContainer {
+  width: 100%;
+  padding: 100px 200px;
+  background: #F8F6F4;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+}
+
+.headerGroup {
+  width: 100%;
+  max-width: 1520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 64px;
+}
+
+.redTag {
+  font-family: 'Inter Bold';
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #FF0000;
+}
+
+.title {
+  font-family: 'Inter Medium';
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #101828;
+  margin: 0;
+}
+
+.description {
+  font-family: 'Inter Regular';
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 150%;
+  color: #4A5565;
+  margin: 0;
+}
+
+.cardsGrid {
+  width: 100%;
+  max-width: 1520px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 32px;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 40px;
+  border: none;
+
+  box-shadow:
+      0 4px 18px rgba(16,24,40,.05),
+      0 1px 2px rgba(16,24,40,.04);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  transition: .25s;
+}
+
+.card:hover{
+  transform: translateY(-3px);
+}
+
+.yearTag{
+  font-family: 'Inter Bold';
+  font-size:14px;
+  font-weight:700;
+  color:#FF0000;
+  margin-bottom:18px;
+}
+
+.infoGroup{
+  margin-bottom:34px;
+}
+
+.reportName{
+  font-family: 'Inter Semi Bold';
+  margin:0;
+  font-size:24px;
+  font-weight:600;
+  line-height:130%;
+  color:#101828;
+}
+
+.fileMeta{
+  font-family: 'Inter Regular';
+  font-weight:400;
+  margin-top:10px;
+  color:#4A5565;
+  font-size:16px;
+  line-height:150%;
+}
+
+/* ===========================
+   DOWNLOAD BUTTON
+=========================== */
+
+.downloadBtn{
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  width:auto;
+  height:42px;
+
+  padding:12px 24px;
+
+  background:#FF0000;
+
+  border:1px solid #FF0000;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  transition:.25s;
+
+  font-family:"Inter",sans-serif;
+}
+
+.downloadBtn:hover{
+
+  background:#FFFFFF;
+
+  border:1px solid #FF0000;
+}
+
+.downloadIcon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: all .25s ease;
+}
+
+.downloadBtn:hover .downloadIcon {
+  stroke: #FF0000;
+}
+
+.downloadText{
+
+  font-family: 'Inter Semi Bold';
+
+
+  font-weight:600;
+
+  font-size:14px;
+
+  line-height:100%;
+
+  letter-spacing:0;
+
+  color:#FFFFFF;
+
+  transition:.25s;
+}
+
+.downloadBtn:hover .downloadText{
+
+  color:#FF0000;
+}
+
+/* ===========================
+TABLET
+=========================== */
+
+@media (max-width:1200px){
+
+.sectionContainer{
+
+padding:80px 40px;
+
+}
+
+.cardsGrid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+/* ===========================
+MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+.sectionContainer{
+
+padding:60px 24px;
+
+}
+
+.headerGroup{
+
+margin-bottom:40px;
+
+}
+
+.title{
+
+font-size:38px;
+
+}
+
+.description{
+
+font-size:16px;
+
+}
+
+.cardsGrid{
+
+grid-template-columns:1fr;
+
+gap:20px;
+
+}
+
+.card{
+
+padding:32px 24px;
+
+}
+
+.reportName{
+
+font-size:22px;
+
+}
+
+}

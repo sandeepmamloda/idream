@@ -1,0 +1,202 @@
+/* Dark Main Container matching the theme layout */
+.sectionContainer {
+    background-color: #0F192E;
+    padding: 100px 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  
+  /* Header typography group */
+  .headerGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1528px;
+    width: 100%;
+    margin-bottom: 64px;
+  }
+  
+  /* RED TAG "GOVERNANCE" */
+  .redTag {
+    font-family: 'Inter Bold';
+    color: #FF0000;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  
+  /* Header Title */
+  .title {
+    font-family: 'Inter Medium';
+    color: #FFFFFF;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 100%;
+    margin: 0;
+  }
+  
+  /* Subtext description styling */
+  .description {
+    font-family: 'Inter Medium';
+    color: #D0D5DD;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 100%;
+    margin: 0;
+  }
+  
+  /* Vertically stacked row framework matching the 1328px layout box exactly */
+  .cardsStack {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1628px;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+  
+  /* Full-width Horizontal Row Item */
+  .cardRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 140px; /* Fixed design height from Figma tokens */
+    background-color: #1A2A4A; /* Exact color spec card background */
+    border: 1px solid rgba(255, 255, 255, 0.0784); /* 7.84% white inner stroke */
+    border-radius: 24px;
+    padding: 40px;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  
+  .cardRow:hover {
+    background-color: rgba(26, 42, 74, 0.85);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  
+  /* Left structural text contents info wrapper */
+  .leftTextGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Exact 20px design gap metric */
+  }
+  
+  /* Section Category Header Label */
+  .cardTitle {
+    font-family: 'Inter Semi Bold';
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 100%;
+    margin: 0;
+  }
+  
+  /* Stat subtitle content description metrics */
+  .cardDetail {
+    font-family: 'Inter Regular';
+    color: #D0D5DD; /* Light text layout color token */
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 100%;
+    margin: 0;
+  }
+  
+  /* Far right aligned action link text elements */
+  .viewDetailsLink {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px; /* Figma specification 4px gap */
+    background: none;
+    border: none;
+    padding: 0;
+    color: #FF0000;
+    font-family: 'Inter Semi Bold';
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 100%;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+  
+  .viewDetailsLink:hover {
+    color: #E60000;
+  }
+  
+  /* Rightward placement pointer arrow asset alignment metrics */
+  .arrowIcon {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+  
+  .viewDetailsLink:hover .arrowIcon {
+    transform: translateX(4px);
+  }
+  
+  
+  /* ==========================================================
+     📱 RESPONSIVE BREAKPOINTS (Tablet and Mobile adaptation)
+     ========================================================== */
+  
+  @media (max-width: 1200px) {
+    .sectionContainer {
+      padding: 80px 48px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .sectionContainer {
+      padding: 60px 24px;
+    }
+  
+    .headerGroup {
+      margin-bottom: 40px;
+    }
+  
+    .title {
+      font-size: 32px;
+    }
+  
+    .description {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+  
+    /* Unset fixed row heights to safely stack on small device mobile wrappers */
+    .cardRow {
+      flex-direction: column;
+      align-items: flex-start;
+      height: auto;
+      padding: 24px;
+      gap: 24px;
+    }
+  
+    .leftTextGroup {
+      gap: 12px;
+    }
+  
+    .cardTitle {
+      font-size: 20px;
+    }
+  
+    .cardDetail {
+      font-size: 16px;
+    }
+  }

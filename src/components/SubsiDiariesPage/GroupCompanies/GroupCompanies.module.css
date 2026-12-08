@@ -1,0 +1,278 @@
+/* =========================================================
+   OUR GROUP COMPANIES (Subsidiaries page)
+   Design frame: 1728 wide, 100px sides, light-blue band
+   Cards: 748 × 390, gap 32, radius 16, padding 40 / 42, inner gap 22
+   Breakpoints: ≤1440 | ≤1024 | ≤900 (cards stack) | ≤600 | ≤360
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --muted: #4a5565;
+  --soft: #cdd5e3;
+  --band-bg: #ebf5ff;
+  --dark-card: #111827;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  background: var(--band-bg);
+  padding: clamp(56px, 40px + 3.2vw, 96px) 0;
+  scroll-margin-top: 80px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 20px + 1.2vw, 40px);
+}
+
+/* ─── Heading ─────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Gradient spans the 1528px row (left aligned), so this short text stays blue */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) 0 0 / 1528px 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.17;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* ─── Cards ───────────────────────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  min-height: 390px;
+  padding: 40px 42px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  min-width: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cardDark {
+  background: var(--dark-card);
+}
+
+.cardLight {
+  background: #ffffff;
+}
+
+/* Pill badge: padding 7 / 14 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 100px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cardDark .badge {
+  background: #233555;
+  color: #8db5ff;
+}
+
+.cardLight .badge {
+  background: #f8ece8;
+  color: #962323;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(26px, 21px + 0.85vw, 36px);
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+.cardDark .name {
+  color: #ffffff;
+}
+
+.cardLight .name {
+  color: var(--ink);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+}
+
+.cardDark .description {
+  color: var(--soft);
+}
+
+.cardLight .description {
+  color: var(--muted);
+}
+
+/* Divider + label/value — pushed to the bottom so both cards line up */
+.meta {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: auto 0 0;
+  padding-top: 24px;
+  border-top: 1px solid;
+}
+
+.cardDark .meta {
+  border-top-color: rgba(141, 181, 255, 0.2);
+}
+
+.cardLight .meta {
+  border-top-color: rgba(16, 24, 40, 0.1);
+}
+
+.metaLabel {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.cardDark .metaLabel {
+  color: var(--soft);
+}
+
+.cardLight .metaLabel {
+  color: var(--muted);
+}
+
+.metaValue {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(18px, 17.3px + 0.2vw, 20px);
+  line-height: 28px;
+}
+
+.cardDark .metaValue {
+  color: #ffffff;
+}
+
+.cardLight .metaValue {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(16, 24, 40, 0.1);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1440px) {
+  .card {
+    padding: 36px 38px;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cards {
+    gap: 24px;
+  }
+
+  .card {
+    padding: 30px 30px 32px;
+    gap: 18px;
+    min-height: 0;
+  }
+
+  .meta {
+    padding-top: 24px;
+  }
+}
+
+/* Cards stack */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meta {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 24px 22px 26px;
+    gap: 14px;
+    border-radius: 14px;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .meta {
+    padding-top: 18px;
+    gap: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 22px 18px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

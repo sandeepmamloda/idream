@@ -1,0 +1,135 @@
+/* White Main Container matching Figma parameters */
+.sectionContainer {
+    background-color: #FFFFFF;
+    padding: 100px 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  
+  /* Header typography layout constraints */
+  .headerGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1528px;
+    width: 100%;
+    margin-bottom: 64px;
+  }
+  
+  /* RED TAG "STOCK INFO" */
+  .redTag {
+    font-family: 'Inter Bold';
+    color: #FF0000;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  
+  /* Header Title "Stock Exchange Information" */
+  .title {
+    font-family: 'Inter Medium';
+    color: #101828;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 100%;
+    margin: 0;
+  }
+  
+  /* Main horizontal layout split matching the 1328px filled layout frame */
+  .gridContainer {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 1628px;
+    gap: 100px; /* Exact 100px gap token from Image 2 */
+    box-sizing: border-box;
+  }
+  
+  /* Individual columns taking up equal space (614px frame equivalent) */
+  .infoColumn {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 32px; /* 32px vertical gap token between row blocks from Image 3 */
+  }
+  
+  /* Individual Data Blocks */
+  .infoBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Precise 8px gap between label and data from Image 4 */
+    width: 100%;
+  }
+  
+  /* Upper gray tracking labels uppercase formatting */
+  .label {
+    font-family: 'Inter Bold';
+    color: #6A7282;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 100%;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: 0%;
+  }
+  
+  /* Lower heavy numerical or textual values output */
+  .value {
+    font-family: 'Inter Medium';
+    color: #101828;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 100%;
+    margin: 0;
+    letter-spacing: 0%;
+  }
+  
+  /* ==========================================================
+     📱 RESPONSIVE BREAKPOINTS (Tablet and Mobile adaptation)
+     ========================================================== */
+  
+  @media (max-width: 1200px) {
+    .sectionContainer {
+      padding: 80px 48px;
+    }
+    
+    .gridContainer {
+      gap: 48px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .sectionContainer {
+      padding: 60px 24px;
+    }
+  
+    .headerGroup {
+      margin-bottom: 40px;
+      gap: 16px;
+    }
+  
+    .title {
+      font-size: 32px;
+    }
+  
+    .gridContainer {
+      flex-direction: column; /* Collapses into a clean stacked list view */
+      gap: 32px;
+    }
+  
+    .infoColumn {
+      gap: 32px;
+    }
+  
+    .value {
+      font-size: 20px;
+    }
+  }

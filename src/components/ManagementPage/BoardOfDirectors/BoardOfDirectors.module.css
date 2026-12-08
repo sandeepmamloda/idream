@@ -1,0 +1,203 @@
+/* Main White Background Section */
+.boardSection {
+  background-color: #FFFFFF;
+  width: 100%;
+  padding: 100px 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 64px;
+  box-sizing: border-box;
+}
+
+/* Header Styles */
+.headerBox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 869px;
+  width: 100%;
+}
+
+.tagline {
+  font-family: 'Inter Bold';
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #FF0000;
+}
+
+.heading {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 110%;
+  color: #101828;
+  margin: 0;
+}
+
+.subheading {
+  font-family: 'Inter Regular';
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 140%;
+  color: #4A5565;
+  margin: 0;
+}
+
+/* Cards Grid Layout: Fixed 4-column grid matching Figma */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+/* Individual Card Styling */
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #ECECF0;
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Card Header (Avatar + Badge) */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter Semi Bold', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+/* Badge Base Styling */
+.badge {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 100%;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Specific Badge Variants matching Figma opacities & colors */
+.executive {
+  background-color: #EAECEF;
+  color: #101828;
+}
+
+.independent {
+  background-color: #FFE5E5;
+  color: #FF0000;
+}
+
+.nominee {
+  background-color: #E6F0FA;
+  color: #016AD2;
+}
+
+/* Card Body Text */
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.directorName {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 125%;
+  color: #101828;
+  margin: 0;
+}
+
+.directorRole {
+  font-family: 'Inter Medium';
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 130%;
+  color: #FF0000;
+  margin: 0 0 10px 0;
+}
+
+.directorDesc {
+  font-family: 'Inter Regular';
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 145%;
+  color: #4A5565;
+  margin: 0;
+}
+
+/* ==========================================
+   Responsive Breakpoints
+   ========================================== */
+
+@media (max-width: 1280px) {
+  .gridContainer {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .boardSection {
+    padding: 60px 48px;
+  }
+
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .boardSection {
+    padding: 40px 24px;
+    gap: 40px;
+  }
+
+  .heading {
+    font-size: 32px;
+  }
+
+  .subheading {
+    font-size: 16px;
+    line-height: 140%;
+  }
+
+  .gridContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}

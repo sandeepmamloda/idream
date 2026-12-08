@@ -1,0 +1,284 @@
+/* =========================================================
+   SUBSIDIARY FINANCIAL STATEMENTS (Subsidiaries page)
+   Design frame: 1728 wide, 100px sides, bg #F8F6F4
+   Table 1528 wide: header row 62 (padding 20/32), body row 82 (padding 28/32), gap 24
+   Breakpoints: ≤1280 | ≤1024 | ≤768 (rows become cards) | ≤480
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --muted: #4a5565;
+  --head-bg: #eaf5ff;
+  --pending: #962323;
+  --link: #016ad2;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  background: #f8f6f4;
+  padding: clamp(56px, 40px + 3.2vw, 100px) 0;
+  scroll-margin-top: 80px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 20px + 1.2vw, 40px);
+}
+
+/* ─── Heading block (gap 12) ──────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Gradient spans the 1528px row, so this short text stays blue */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) 0 0 / 1528px 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.17;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ─── Table ───────────────────────────────────────────── */
+.tableWrap {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Rows are grids so columns line up exactly like the design:
+   Company 290 | Document 468 | Financial year 285 | Availability rest, gap 24 */
+.headRow,
+.row {
+  display: grid;
+  grid-template-columns: 290fr 468fr 285fr 349fr;
+  column-gap: 24px;
+  align-items: center;
+  padding: 0 32px;
+}
+
+.thead {
+  display: block;
+  background: var(--head-bg);
+}
+
+.table tbody {
+  display: block;
+}
+
+.headRow {
+  min-height: 62px;
+  padding-block: 20px;
+  box-sizing: border-box;
+}
+
+.th {
+  padding: 0;
+  text-align: left;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.row {
+  min-height: 82px;
+  padding-block: 28px;
+  box-sizing: border-box;
+}
+
+.row + .row {
+  border-top: 1px solid rgba(16, 24, 40, 0.08);
+}
+
+.td {
+  padding: 0;
+  text-align: left;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.company {
+  font-weight: 600;
+}
+
+.pending {
+  color: var(--pending);
+}
+
+.docLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.docLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.docLink:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1280px) {
+  .headRow,
+  .row {
+    padding-inline: 28px;
+    column-gap: 20px;
+  }
+
+  .td {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .headRow,
+  .row {
+    grid-template-columns: 1.1fr 1.4fr 1.1fr 1.2fr;
+    padding-inline: 24px;
+    column-gap: 16px;
+  }
+
+  .row {
+    padding-block: 22px;
+    min-height: 0;
+  }
+
+  .td {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .th {
+    font-size: 14px;
+  }
+}
+
+/* Mobile: each row becomes a small card with label / value pairs */
+@media (max-width: 768px) {
+  .tableWrap {
+    border-radius: 14px;
+  }
+
+  .thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .td {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: baseline;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    color: var(--muted);
+  }
+
+  /* Company name as the card title */
+  .company {
+    display: block;
+    font-size: 18px;
+    line-height: 26px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(16, 24, 40, 0.08);
+  }
+
+  .company::before {
+    content: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .td {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .row {
+    padding: 18px 16px;
+  }
+}

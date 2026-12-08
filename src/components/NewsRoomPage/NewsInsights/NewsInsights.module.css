@@ -1,0 +1,219 @@
+/* =========================================================
+   NEWS & INSIGHTS (Newsroom page)
+   Design frame: 1728 wide, 100px sides, 3 cards × 490 (gap 28)
+   Breakpoints: ≤1280 | ≤900 (cards turn horizontal) | ≤600 (stacked)
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --muted: #4a5565;
+  --navy: #1e3a8a;
+  --line: #e4e7ec;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  background: #ffffff;
+  padding: clamp(56px, 40px + 3.2vw, 100px) 0;
+  scroll-margin-top: 80px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 20px + 1.2vw, 40px);
+}
+
+/* ─── Heading block ───────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Gradient spans the 1528px row, so short text stays blue */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) 0 0 / 1528px 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.17;
+  color: var(--ink);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ─── Cards ───────────────────────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 490 / 244;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px 30px;
+  flex: 1;
+}
+
+.category {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.cardTitle {
+  margin: 4px 0 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(20px, 17.8px + 0.5vw, 26px);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.cardText {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(15px, 13.9px + 0.24vw, 18px);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(16, 24, 40, 0.08);
+  }
+
+  .card:hover .image {
+    transform: scale(1.04);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1280px) {
+  .cards {
+    gap: 20px;
+  }
+
+  .body {
+    padding: 26px 24px 28px;
+    gap: 12px;
+  }
+}
+
+/* Cards turn horizontal: image left, text right */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .imageWrap {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 220px;
+  }
+
+  .body {
+    justify-content: center;
+  }
+}
+
+/* Phones: back to stacked */
+@media (max-width: 600px) {
+  .card {
+    display: flex;
+  }
+
+  .imageWrap {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+  }
+
+  .body {
+    padding: 22px 20px 24px;
+    gap: 10px;
+  }
+
+  .category {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .image {
+    transform: none;
+  }
+}

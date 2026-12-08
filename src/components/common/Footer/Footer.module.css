@@ -1,0 +1,401 @@
+/*
+  Content-driven breakpoints
+  --------------------------
+  Top row = brand (~280–330) + Quick Links (~150) + For Investors (~190)
+            + Contact column with grievances card (~360–480) + 3 gaps
+  -> fits on one line down to roughly 1100px.
+
+  > 1280px      : 4 columns in one row (as per design)
+  1101 – 1280px : still one row, smaller gaps/padding, narrower contact column
+  821 – 1100px  : brand on its own row, 3 columns below
+  561 – 820px   : brand row, Quick Links | For Investors, contact full width
+  <= 900px      : bottom bar stacks (copyright above legal links)
+  <= 560px      : everything in a single column
+*/
+
+.footer {
+  width: 100%;
+  background: #101828;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 56px 100px 48px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ================= TOP ================= */
+
+.top {
+  display: grid;
+  grid-template-columns:
+    minmax(240px, 330px) /* brand */
+    max-content          /* quick links */
+    max-content          /* for investors */
+    minmax(340px, 480px); /* contact + card */
+  justify-content: space-between;
+  align-items: start;
+  column-gap: 48px;
+  row-gap: 40px;
+  padding-bottom: 28px;
+  width: 100%;
+}
+
+/* ---------- Brand ---------- */
+
+.brand {
+  min-width: 0;
+}
+
+.logoWrapper {
+  display: inline-block;
+}
+
+.logoImg {
+  width: 279px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.description {
+  font-family: "Inter Regular", Inter, sans-serif;
+  margin: 16px 0 0;
+  max-width: 240px;
+  color: #99a1af;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+/* ---------- Columns ---------- */
+
+.linkColumn,
+.contactColumn {
+  min-width: 0;
+}
+
+.columnTitle {
+  font-family: "Inter Semi Bold", Inter, sans-serif;
+  margin: 0 0 20px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.linkList,
+.contactList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.linkList li {
+  margin-bottom: 12px;
+}
+
+.contactList li {
+  margin-bottom: 10px;
+}
+
+.linkList li:last-child,
+.contactList li:last-child {
+  margin-bottom: 0;
+}
+
+.footerLink,
+.contactText {
+  font-family: "Inter Regular", Inter, sans-serif;
+  color: #d1d5dc;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  font-style: normal;
+  transition: color 0.2s ease;
+}
+
+.linkList .footerLink {
+  white-space: nowrap;
+}
+
+.footerLink:hover {
+  color: #ffffff;
+}
+
+.footerLink:focus-visible,
+.legalLink:focus-visible,
+.logoWrapper:focus-visible,
+.cardEmailRow:focus-visible,
+.cardLink:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contactItem .footerLink {
+  overflow-wrap: anywhere;
+}
+
+/* Keeps the address wrapping into ~3 lines like the design */
+.contactText {
+  max-width: 250px;
+}
+
+.contactIcon {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  margin-top: 3px;
+}
+
+/* ---------- Investor grievances card ---------- */
+
+.grievanceCard {
+  margin-top: 60px;
+  background: #6e83b4;
+  border-radius: 12px;
+  padding: 16px;
+  color: #ffffff;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.cardTitle {
+  font-family: "Inter Semi Bold", Inter, sans-serif;
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.cardEmailRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Inter Regular", Inter, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.cardEmailRow span {
+  min-width: 0;
+}
+
+.cardIcon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.cardSubTitle {
+  font-family: "Inter Semi Bold", Inter, sans-serif;
+  margin: 12px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.cardText,
+.cardLink {
+  display: block;
+  margin: 0;
+  color: #f3f4f6;
+  font-family: "Inter Regular", Inter, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cardText {
+  margin-bottom: 13px;
+}
+
+.cardEmailRow:hover,
+.cardLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ================= BOTTOM ================= */
+
+.bottom {
+  border-top: 1px solid #1e2939;
+  padding-top: 32px;
+  width: 100%;
+}
+
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.copyright {
+  margin: 0;
+  color: #99a1af;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+
+.legalLink {
+  color: #d1d5dc;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.legalLink:hover {
+  color: #ffffff;
+}
+
+.bseInfo {
+  margin: 18px 0 0;
+  color: #6a7282;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1600px) {
+  .container {
+    padding: 56px 64px 48px;
+  }
+}
+
+/* Still one row, just tighter */
+@media (max-width: 1280px) {
+  .container {
+    padding: 56px 48px 40px;
+  }
+  .top {
+    grid-template-columns:
+      minmax(200px, 280px)
+      max-content
+      max-content
+      minmax(320px, 400px);
+    column-gap: 32px;
+  }
+  .logoImg {
+    width: 240px;
+  }
+  .grievanceCard {
+    margin-top: 40px;
+  }
+}
+
+/* Brand on top, 3 columns below */
+@media (max-width: 1100px) {
+  .container {
+    padding: 56px 32px 40px;
+  }
+  .top {
+    grid-template-columns: max-content max-content minmax(300px, 420px);
+    column-gap: 32px;
+    row-gap: 48px;
+    padding-bottom: 40px;
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
+  .description {
+    max-width: 360px;
+  }
+  .grievanceCard {
+    margin-top: 32px;
+  }
+}
+
+/* Two link columns side by side, contact full width */
+@media (max-width: 900px) {
+  .bottomRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 820px) {
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    column-gap: 40px;
+    row-gap: 40px;
+  }
+  .contactColumn {
+    grid-column: 1 / -1;
+  }
+  .contactText {
+    max-width: 320px;
+  }
+  .grievanceCard {
+    max-width: 480px;
+    margin-top: 28px;
+  }
+}
+
+/* Single column */
+@media (max-width: 560px) {
+  .container {
+    padding: 48px 20px 32px;
+  }
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    padding-bottom: 32px;
+  }
+  .logoImg {
+    width: 200px;
+  }
+  .description {
+    max-width: 100%;
+    margin-top: 12px;
+  }
+  .columnTitle {
+    margin-bottom: 14px;
+  }
+  .linkList .footerLink {
+    white-space: normal;
+  }
+  .contactText {
+    max-width: 100%;
+  }
+  .grievanceCard {
+    max-width: 100%;
+    margin-top: 24px;
+  }
+  .legalLinks {
+    gap: 10px 20px;
+  }
+  .bseInfo {
+    margin-top: 16px;
+  }
+}

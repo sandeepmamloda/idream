@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import styles from "./SubsidiariesHero.module.css";
+import styles from "./SubsiDiariesHero.module.css";
 
 // Same serif as the "Our Businesses" page title
 const displaySerif = Instrument_Serif({

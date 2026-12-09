@@ -1,0 +1,220 @@
+/* =========================================================
+   GROUP STRUCTURE
+   Design frame: 1728 wide, everything centred
+     header  → title 48px/500, gradient line 655 × 4, description 20px
+     boxes   → 580 wide (listed company 671 wide, blue filled),
+               radius 16, label 12px red caps, name 28px/600, meta 16px
+     lines   → 1px black, arrow head at the bottom, 64px tall
+               (ownership line: line → red pill → line)
+     footnote→ 20px grey
+   Breakpoints: ≤768 | ≤480 | ≤360
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --muted: #4a5565;
+  --meta: #6a7282;
+  --blue-line: #3b6cff;
+  --blue-fill: #3d5bdb;
+  --label-red: #f25c5c;
+  --pill-red: #ff0000;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  width: 100%;
+  padding: clamp(60px, 40px + 3.5vw, 100px) 0;
+  background: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(32px, 24px + 1.4vw, 48px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.gradientLine {
+  display: block;
+  width: min(655px, 85%);
+  height: 4px;
+  margin-top: clamp(14px, 1.2vw, 22px);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #106efa 0%, #8a3fa0 55%, #e60000 100%);
+  transform-origin: center;
+}
+
+.description {
+  max-width: 34em;
+  margin: clamp(16px, 1.2vw, 22px) 0 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14px + 0.35vw, 20px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ─── Chart ───────────────────────────────────────────── */
+.chart {
+  width: 100%;
+  margin-top: clamp(40px, 24px + 3.5vw, 82px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Entity box */
+.box {
+  width: min(580px, 100%);
+  padding: clamp(20px, 1.6vw, 26px) clamp(16px, 2vw, 32px) clamp(20px, 1.4vw, 24px);
+  box-sizing: border-box;
+  border: 1px solid var(--blue-line);
+  border-radius: 16px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+}
+
+.boxHighlight {
+  width: min(671px, 100%);
+  border-color: var(--blue-fill);
+  background: var(--blue-fill);
+}
+
+.boxLabel {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--label-red);
+}
+
+.boxHighlight .boxLabel {
+  color: #ff7b7b; /* a touch lighter so it reads on blue */
+}
+
+.boxName {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(20px, 15px + 0.75vw, 28px);
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.boxHighlight .boxName {
+  color: #ffffff;
+}
+
+.boxMeta {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(14px, 13px + 0.15vw, 16px);
+  line-height: 1.3;
+  color: var(--meta);
+}
+
+.boxHighlight .boxMeta {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Connector: line(s) + optional pill + arrow head */
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #000000;
+}
+
+.line {
+  display: block;
+  width: 1px;
+  height: clamp(44px, 3.7vw, 64px);
+  background: currentColor;
+  transform-origin: top center;
+}
+
+.lineShort {
+  height: clamp(28px, 2.8vw, 48px);
+}
+
+.arrowHead {
+  display: block;
+  margin-top: -7px; /* tip sits exactly on the end of the line */
+  margin-bottom: -1px; /* touches the box border below */
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(38px, 2.7vw, 46px);
+  padding: 0 clamp(14px, 1.1vw, 18px);
+  border-radius: 999px;
+  background: var(--pill-red);
+  color: #ffffff;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(16px, 14px + 0.3vw, 20px);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow:
+    2px 4px 6px rgba(0, 0, 0, 0.25),
+    6px 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ─── Footnote ────────────────────────────────────────── */
+.footnote {
+  margin: clamp(32px, 20px + 2.4vw, 56px) 0 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(15px, 13px + 0.35vw, 20px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 480px) {
+  .box,
+  .boxHighlight {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 28px;
+  }
+
+  .boxName {
+    font-size: 18px;
+  }
+}

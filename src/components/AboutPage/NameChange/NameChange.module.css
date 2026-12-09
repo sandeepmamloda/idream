@@ -1,0 +1,134 @@
+/* =========================================================
+   OLD AND NEW NAME
+   Design frame: 1728 × 594, padding 80 / 100, bg #FAF5FF
+     title  → "// OLD AND NEW NAME", Inter 32px, gradient
+     cards  → 1528 × 280, two halves (~763 each)
+              left  "New name"    → pink  #FFADAF
+              right "Former name" → blue  #EFF7FF
+              each: padding 32, gap 32 — "+" mark, label 32px/500, name 32px/400
+   Breakpoints: ≥700 (side by side) | <700 (stacked)
+   ========================================================= */
+
+.section {
+  --ink: rgba(0, 0, 0, 1);
+  --ink-70: rgba(20, 20, 20, 0.7);
+  --line: rgba(0, 0, 0, 0.08);
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  width: 100%;
+  padding: clamp(48px, 30px + 2.9vw, 80px) 0;
+  background: rgba(250, 245, 255, 1);
+  box-sizing: border-box;
+}
+
+/* Same container as the other sections (1528 content at 1728) */
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+}
+
+/* ─── Title: "// OLD AND NEW NAME" ────────────────────── */
+.title {
+  margin: 0;
+  display: inline-block;
+  white-space: nowrap;
+
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(20px, 14px + 1.05vw, 32px);
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  color: #7a4fd0; /* fallback if gradient text isn't supported */
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .title {
+    background: linear-gradient(90deg, #466bff 0%, #f63333 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+/* ─── Cards ───────────────────────────────────────────── */
+.grid {
+  /* design: title at the top, cards at the bottom (≈115px apart at 1728) */
+  margin: clamp(32px, 10px + 6vw, 115px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.85vw, 32px);
+  min-height: 280px;
+  padding: clamp(24px, 1.85vw, 32px);
+  box-sizing: border-box;
+}
+
+.cardNew {
+  background: #ffadaf;
+}
+
+.cardOld {
+  background: #eff7ff;
+}
+
+.plus {
+  flex-shrink: 0;
+  color: rgba(20, 20, 20, 0.4);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(24px, 18px + 0.8vw, 32px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.cardText {
+  margin: 0;
+  max-width: 13em; /* "iDream Film Infrastructure / Company Limited" */
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(22px, 15px + 1vw, 32px);
+  line-height: 1.22;
+  color: var(--ink-70);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Phones: stacked */
+@media (max-width: 699px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .cardText {
+    max-width: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 18px;
+  }
+
+  .cardText {
+    font-size: 20px;
+  }
+}

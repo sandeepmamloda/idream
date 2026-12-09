@@ -1,135 +1,192 @@
 .overviewContainer {
-    width: 100%;
-    max-width: 1785px; /* Standardized outer boundary box limit */
-    margin: 0 auto;
-    /* INCREASED TOP PADDING: Creates a distinct gap below your navigation bar on mobile */
-    padding: 100px 24px 80px 24px; 
-    box-sizing: border-box;
+  width: 100%;
+  max-width: 1728px; /* same outer limit as the other sections */
+  margin: 0 auto;
+  /* Top padding leaves room below the absolute header on mobile */
+  padding: 110px 24px 56px 24px;
+  box-sizing: border-box;
+}
+
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  align-items:center;
+}
+
+/* ---------- Left column ---------- */
+.leftContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2b75ff; /* blue label from the design */
+  margin-bottom: 14px;
+}
+
+.mainHeading {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #0c111d; /* Deep slate rich tone */
+  margin: 0;
+}
+
+.desktopOnly {
+  display: none;
+}
+
+.reachWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  border-top: 1px solid #e4e7ec; /* thin divider right under the heading */
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.reachTitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94a3b8; /* muted gray-blue title tone */
+  margin: 0;
+}
+
+.officesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* stacked on phones */
+  gap: 20px;
+}
+
+.officeBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.officeTitle {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.1;
+  color: #0c111d;
+  margin: 0;
+}
+
+.officeAddress {
+  font-family: 'Inter', sans-serif;
+  font-style: normal; /* <address> is italic by default */
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #475467;
+}
+
+/* ---------- Right column ---------- */
+.rightContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #475467;
+  margin: 0;
+}
+
+/* --- Tablet: offices side by side --- */
+@media (min-width: 600px) {
+  .officesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
   }
-  
-  .gridContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
+}
+
+@media (min-width: 768px) {
+  .overviewContainer {
+    padding: 130px 40px 64px 40px;
   }
-  
+
   .mainHeading {
-    font-family: 'Instrument Serif', serif;
-    font-weight: 400;
-    font-size: 48px;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: #0c111d; /* Deep slate rich tone */
-    margin: 0;
+    font-size: 64px;
   }
-  
+}
+
+/* --- Responsive Desktop Media Query --- */
+@media (min-width: 1024px) {
+  .overviewContainer {
+    /* big white-space gap below the header, like the design */
+    padding: 180px clamp(40px, 5.79vw, 100px) 80px;
+  }
+
+  .gridContainer {
+    flex-direction: row;
+    align-items: flex-start;
+    /* gap: clamp(40px, 4vw, 80px); */
+  }
+
+  .leftContent {
+    width: 52%;
+    max-width: 860px;
+  }
+
+  .eyebrow {
+    font-size: 14px;
+  }
+
+  .mainHeading {
+    font-size: clamp(64px, 3.2vw + 32px, 96px); /* 2 clean rows */
+  }
+
   .desktopOnly {
-    display: none;
+    display: inline;
   }
-  
-  .rightContent {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    width: 100%;
-  }
-  
-  .description {
-    font-family: 'Inter', sans-serif;
-    font-family: 'Inter Regular';
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 1.6; /* Generous line gaps for description */
-    color: #475467;
-    margin: 0;
-  }
-  
-  .reachWrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    border-top: 1px solid #e4e7ec; /* Clean, thin divider rule */
-    padding-top: 24px;
-  }
-  
+
   .reachTitle {
-    font-family: 'Inter', sans-serif;
-    font-family: 'Inter Semi Bold';
-    font-weight: 600;
-    font-size: 24px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #94a3b8; /* Exact muted gray-blue title tone from image_c7d400.png */
-    margin: 0;
+    font-size: 20px;
   }
-  
-  .statsGrid {
-    display: flex;
-    gap: 64px; /* Clear structural horizontal separation */
+
+  .officesGrid {
+    gap: clamp(24px, 3vw, 56px);
   }
-  
-  .statBox {
-    display: flex;
-    flex-direction: column;
-    gap: 6px; /* Vertical stacked gap alignment */
+
+  .officeTitle {
+    font-size: clamp(24px, 0.6vw + 18px, 30px);
   }
-  
-  .statNumber {
-    font-family: 'Instrument Serif', serif;
-    font-family: 'Instrument Serif';
-    font-weight: 400;
-    font-size: 32px;
-    line-height: 1;
-    color: #0c111d;
+
+  .officeAddress {
+    font-size: clamp(13px, 0.3vw + 9px, 16px);
   }
-  
-  .statLabel {
-    font-family: 'Inter', sans-serif;
-    font-family: 'Inter Regular';
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 1.2;
-    color: #667085;
+
+  .rightContent {
+    width: 44%;
+    max-width: 640px;
+    margin-top: 28px; /* lines the paragraph up with the heading's first line */
   }
-  
-  /* --- Responsive Desktop Media Query --- */
-  @media (min-width: 1024px) {
-    .overviewContainer {
-      /* SIGNIFICANTLY INCREASED TOP PADDING (220px): 
-         This pushes the section down, creating a massive, clean white-space gap 
-         between your header/navbar and the main title text just like the original design. */
-      padding: 220px 100px 140px 100px; 
-    }
-  
-    .gridContainer {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 80px;
-    }
-  
-    .mainHeading {
-      font-size: 96px; /* Dialed down slightly so it maps exactly into 2 clean rows */
-      width: 52%;
-      max-width: 760px;
-    }
-  
-    .desktopOnly {
-      display: inline;
-    }
-  
-    .rightContent {
-      width: 44%;
-      max-width: 580px;
-      margin-top: 12px; /* Pulls paragraph down to sit evenly across from the header's first line */
-    }
-  
-    .description {
-      font-size: 21px;
-      line-height: 1.55; /* Perfectly proportioned paragraph readability layout gaps */
-    }
-  
-    .statNumber {
-      font-size: 32px; /* Crisp high contrast serif sizing */
-    }
+
+  .description {
+    font-size: clamp(17px, 0.45vw + 12px, 21px);
+    line-height: 1.3;
   }
+}

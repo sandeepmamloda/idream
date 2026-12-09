@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -16,70 +17,85 @@ const CLEAR = "transform,opacity,visibility";
 /* Same feel as the old Framer easing [0.16, 1, 0.3, 1] */
 const EASE = "expo.out";
 
-const tabs = ["Overview", "Financial", "News", "Governance"] as const;
+/* ─── Contact links — change here ─────────────────────── */
+const INVESTOR_EMAIL = "investors@idreamfilm.com"; // TODO: confirm the real address
+const INVESTOR_PAGE = "/investors";
+
+/* ─── Tabs & their panels ─────────────────────────────── */
+const tabs = [
+  "Financial Results",
+  "Shareholding Pattern",
+  "Stock Exchange Disclosures",
+  "Policies & Disclosures",
+] as const;
 type Tab = (typeof tabs)[number];
 
-const tabContent: Record<
-  Tab,
-  {
-    cards: { label: string; mainValue: string; subValue: string }[];
-    whyInvestTitle: string;
-    highlights: { title: string; subtitle: string }[];
-  }
-> = {
-  Overview: {
+type MetricCard = { label: string; value: string; sub?: string };
+type NewsItem = { date: string; title: string; description: string };
+
+type Panel =
+  | { kind: "cards"; cards: MetricCard[] }
+  | { kind: "documents"; title: string; items: string[] }
+  | { kind: "news"; title: string; items: NewsItem[] };
+
+const panels: Record<Tab, Panel> = {
+  "Financial Results": {
+    kind: "cards",
     cards: [
-      { label: "STOCK EXCHANGE", mainValue: "BSE", subValue: "Bombay Stock Exchange" },
-      { label: "INCORPORATED", mainValue: "1981", subValue: "45+ Years of Excellence" },
-      { label: "SECTOR", mainValue: "Media", subValue: "Film & Entertainment" },
-    ],
-    whyInvestTitle: "Why Invest in IDream?",
-    highlights: [
-      { title: "Established Track Record", subtitle: "Over 45 years of industry leadership and expertise" },
-      { title: "Strategic Position", subtitle: "Well-positioned in high-growth entertainment sector" },
-      { title: "Transformation Focus", subtitle: "Active strategic realignment for enhanced value" },
-      { title: "Strong Governance", subtitle: "Commitment to transparency and best practices" },
+      { label: "Stock Exchange", value: "BSE LIMITED", sub: "Bombay Stock Exchange" },
+      {
+        label: "Scrip Code / ISIN",
+        value: "Scrip Code 504375 / Scrip ID IDREAM / ISIN INE459E01012",
+      },
+      { label: "Incorporated", value: "3 October 1981", sub: "45+ Years" },
+      { label: "Segments", value: "Film Infrastructure Technology & Security Solutions" },
     ],
   },
-  Financial: { cards: [], whyInvestTitle: "", highlights: [] },
-  News: { cards: [], whyInvestTitle: "", highlights: [] },
-  Governance: { cards: [], whyInvestTitle: "", highlights: [] },
+  "Shareholding Pattern": {
+    kind: "documents",
+    title: "Shareholding Pattern",
+    items: [
+      "Quarterly Shareholding Pattern",
+      "Promoter & Promoter Group Holding",
+      "Public Shareholding",
+      "Shareholder Information",
+    ],
+  },
+  "Stock Exchange Disclosures": {
+    kind: "news",
+    title: "Latest Announcements",
+    items: [
+      {
+        date: "April 24, 2026",
+        title: "Strategic Realignment Initiative Announced",
+        description:
+          "Company announces comprehensive strategic realignment to enhance stakeholders value.",
+      },
+      {
+        date: "April 24, 2026",
+        title: "Strategic Realignment Initiative Announced",
+        description:
+          "Company announces comprehensive strategic realignment to enhance stakeholders value.",
+      },
+      {
+        date: "April 24, 2026",
+        title: "Strategic Realignment Initiative Announced",
+        description:
+          "Company announces comprehensive strategic realignment to enhance stakeholders value.",
+      },
+    ],
+  },
+  "Policies & Disclosures": {
+    kind: "documents",
+    title: "Policies & Disclosures",
+    items: [
+      "Board of Directors",
+      "Code of Conduct",
+      "Policies & Procedures",
+      "Shareholder Information",
+    ],
+  },
 };
-
-const financialDocuments = [
-  "Annual Reports",
-  "Quarterly Reports",
-  "Financial Statements",
-  "Investor Presentations",
-];
-
-const governanceDocuments = [
-  "Board of Directors",
-  "Code of Conduct",
-  "Policies & Procedures",
-  "Shareholder Information",
-];
-
-const newsItems = [
-  {
-    date: "April 24, 2026",
-    title: "Strategic Realignment Initiative Announced",
-    description:
-      "Company announces comprehensive strategic realignment to enhance stakeholders value.",
-  },
-  {
-    date: "April 24, 2026",
-    title: "Strategic Realignment Initiative Announced",
-    description:
-      "Company announces comprehensive strategic realignment to enhance stakeholders value.",
-  },
-  {
-    date: "April 24, 2026",
-    title: "Strategic Realignment Initiative Announced",
-    description:
-      "Company announces comprehensive strategic realignment to enhance stakeholders value.",
-  },
-];
 
 /* ─── Hover effects (replace Framer's whileHover / whileTap) ───────────────
    Put data-hover="…" on an element:
@@ -98,8 +114,7 @@ type HoverType = keyof typeof HOVER;
 
 /* Some elements have `transition: all` in the CSS. If GSAP moves them while
    CSS is also transitioning `transform`, the two fight and it stutters.
-   This swaps `all` for the same list minus `transform` (same duration and
-   easing), so colours/borders still fade exactly as before. */
+   This swaps `all` for the same list minus `transform`. */
 function keepCssTransitionsOffTransform(el: HTMLElement) {
   const cs = getComputedStyle(el);
   const props = cs.transitionProperty;
@@ -118,8 +133,67 @@ function keepCssTransitionsOffTransform(el: HTMLElement) {
   };
 }
 
+/* Attaches hover listeners to every [data-hover] inside `root` */
+function bindHover(root: Element, contextSafe: (fn: () => void) => () => void) {
+  const offs: Array<() => void> = [];
+
+  root.querySelectorAll<HTMLElement>("[data-hover]").forEach((el) => {
+    const type = el.dataset.hover as HoverType;
+    const vars = HOVER[type];
+    if (!vars) return;
+    const isPress = type === "press";
+
+    const enter = contextSafe(() => {
+      gsap.to(el, {
+        ...vars,
+        duration: 0.25,
+        ease: isPress ? "back.out(2)" : "power2.out",
+        overwrite: "auto",
+      });
+    });
+    const leave = contextSafe(() => {
+      gsap.to(el, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        duration: 0.25,
+        ease: "power2.out",
+        overwrite: "auto",
+        clearProps: "transform",
+      });
+    });
+    const down = contextSafe(() => {
+      gsap.to(el, { scale: 0.98, duration: 0.12, ease: "power2.out", overwrite: "auto" });
+    });
+    const up = contextSafe(() => {
+      gsap.to(el, { scale: 1.02, duration: 0.25, ease: "back.out(2)", overwrite: "auto" });
+    });
+
+    el.addEventListener("mouseenter", enter);
+    el.addEventListener("mouseleave", leave);
+    if (isPress) {
+      el.addEventListener("pointerdown", down);
+      el.addEventListener("pointerup", up);
+    }
+
+    offs.push(() => {
+      el.removeEventListener("mouseenter", enter);
+      el.removeEventListener("mouseleave", leave);
+      if (isPress) {
+        el.removeEventListener("pointerdown", down);
+        el.removeEventListener("pointerup", up);
+      }
+    });
+  });
+
+  return () => offs.forEach((off) => off());
+}
+
+const tabId = (i: number) => `ir-tab-${i}`;
+const PANEL_ID = "ir-panel";
+
 export default function InvestorRelations() {
-  const [activeTab, setActiveTab] = useState<Tab>("Overview");
+  const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [menuMounted, setMenuMounted] = useState(false); // stays mounted while the close animation plays
 
@@ -129,9 +203,11 @@ export default function InvestorRelations() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
   const firstContentRun = useRef(true);
 
-  const content = tabContent[activeTab];
+  const panel = panels[activeTab];
+  const activeIndex = tabs.indexOf(activeTab);
 
   const handleTabSelect = (tab: Tab) => {
     setActiveTab(tab);
@@ -147,71 +223,39 @@ export default function InvestorRelations() {
     }
   };
 
-  /* Attaches hover listeners to every [data-hover] inside `root` */
-  const bindHover = (
-    root: Element,
-    contextSafe: (fn: () => void) => () => void
-  ) => {
-    const offs: Array<() => void> = [];
-
-    root.querySelectorAll<HTMLElement>("[data-hover]").forEach((el) => {
-      const type = el.dataset.hover as HoverType;
-      const vars = HOVER[type];
-      if (!vars) return;
-      const isPress = type === "press";
-
-      const enter = contextSafe(() => {
-        gsap.to(el, {
-          ...vars,
-          duration: 0.25,
-          ease: isPress ? "back.out(2)" : "power2.out",
-          overwrite: "auto",
-        });
-      });
-      const leave = contextSafe(() => {
-        gsap.to(el, {
-          x: 0,
-          y: 0,
-          scale: 1,
-          duration: 0.25,
-          ease: "power2.out",
-          overwrite: "auto",
-          clearProps: "transform",
-        });
-      });
-      const down = contextSafe(() => {
-        gsap.to(el, { scale: 0.98, duration: 0.12, ease: "power2.out", overwrite: "auto" });
-      });
-      const up = contextSafe(() => {
-        gsap.to(el, { scale: 1.02, duration: 0.25, ease: "back.out(2)", overwrite: "auto" });
-      });
-
-      el.addEventListener("mouseenter", enter);
-      el.addEventListener("mouseleave", leave);
-      if (isPress) {
-        el.addEventListener("pointerdown", down);
-        el.addEventListener("pointerup", up);
-      }
-
-      offs.push(() => {
-        el.removeEventListener("mouseenter", enter);
-        el.removeEventListener("mouseleave", leave);
-        if (isPress) {
-          el.removeEventListener("pointerdown", down);
-          el.removeEventListener("pointerup", up);
-        }
-      });
-    });
-
-    return () => offs.forEach((off) => off());
+  /* Arrow keys move between tabs (standard tablist behaviour) */
+  const onTabKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>, i: number) => {
+    let next = -1;
+    if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+    if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = tabs.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setActiveTab(tabs[next]);
+    document.getElementById(tabId(next))?.focus();
   };
 
-  /* ── 1. Static parts: header, tab bar, dropdown trigger (scroll-based) ── */
+  /* Close the mobile dropdown on outside click / Escape */
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!dropdownRef.current?.contains(e.target as Node)) setDropdownOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDropdownOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [dropdownOpen]);
+
+  /* ── 1. Static parts: header, tab bar, dropdown, contact banner ── */
   useGSAP(
     (_context, contextSafe) => {
       const mm = gsap.matchMedia();
 
-      // Tab buttons have `transition: all` in the CSS — keep it off `transform`
       const tabButtons = gsap.utils.toArray<HTMLElement>("[data-tab-button]");
       const restoreTransitions = tabButtons.map(keepCssTransitionsOffTransform);
 
@@ -219,16 +263,13 @@ export default function InvestorRelations() {
         const trigger = (el: Element | null, start = "top 80%") => ({
           trigger: el,
           start,
-          once: true, // plays a single time — never replays or reverses
+          once: true,
         });
 
         const header = headerRef.current;
         if (header) {
           gsap
-            .timeline({
-              scrollTrigger: trigger(header),
-              defaults: { ease: EASE },
-            })
+            .timeline({ scrollTrigger: trigger(header), defaults: { ease: EASE } })
             .from(header.querySelector("[data-ir='eyebrow']"), {
               y: 24,
               autoAlpha: 0,
@@ -242,12 +283,7 @@ export default function InvestorRelations() {
             )
             .from(
               header.querySelector("[data-ir='line']"),
-              {
-                scaleX: 0, // grows out from the centre
-                duration: 1,
-                ease: "power2.inOut",
-                clearProps: "transform",
-              },
+              { scaleX: 0, duration: 1, ease: "power2.inOut", clearProps: "transform" },
               "-=0.6"
             )
             .from(
@@ -268,14 +304,27 @@ export default function InvestorRelations() {
             scrollTrigger: trigger(el, "top 90%"),
           });
         });
+
+        const contact = contactRef.current;
+        if (contact) {
+          gsap
+            .timeline({ scrollTrigger: trigger(contact, "top 85%"), defaults: { ease: EASE } })
+            .from(contact, { y: 40, autoAlpha: 0, duration: 0.9, clearProps: CLEAR })
+            .from(
+              contact.querySelectorAll("[data-contact]"),
+              { y: 16, autoAlpha: 0, duration: 0.7, stagger: 0.1, clearProps: CLEAR },
+              "-=0.5"
+            );
+        }
       });
 
-      // Hover on the desktop tab buttons (mouse devices only)
       mm.add(
         "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
         () => {
-          const tabBar = tabBarRef.current;
-          return tabBar ? bindHover(tabBar, contextSafe!) : undefined;
+          const offs: Array<() => void> = [];
+          if (tabBarRef.current) offs.push(bindHover(tabBarRef.current, contextSafe!));
+          if (contactRef.current) offs.push(bindHover(contactRef.current, contextSafe!));
+          return () => offs.forEach((off) => off());
         }
       );
 
@@ -292,7 +341,6 @@ export default function InvestorRelations() {
 
       const mm = gsap.matchMedia();
 
-      // Rows/buttons with `transition: all` in the CSS — keep it off `transform`
       const restoreTransitions = gsap.utils
         .toArray<HTMLElement>("[data-hover]", root)
         .map(keepCssTransitionsOffTransform);
@@ -311,17 +359,11 @@ export default function InvestorRelations() {
         };
 
         if (firstContentRun.current) {
-          // first load: wait until the panel scrolls into view (plays once)
           gsap.from(items, {
             ...vars,
-            scrollTrigger: {
-              trigger: root,
-              start: "top 85%",
-              once: true, // plays a single time — never replays or reverses
-            },
+            scrollTrigger: { trigger: root, start: "top 85%", once: true },
           });
         } else {
-          // tab switch: play straight away
           gsap.from(items, vars);
         }
       });
@@ -338,7 +380,7 @@ export default function InvestorRelations() {
     { dependencies: [activeTab], scope: contentRef, revertOnUpdate: true }
   );
 
-  /* ── 3. Mobile dropdown open / close (replaces AnimatePresence) ── */
+  /* ── 3. Mobile dropdown open / close ── */
   useGSAP(
     (_context, contextSafe) => {
       const menu = menuRef.current;
@@ -378,62 +420,89 @@ export default function InvestorRelations() {
   );
 
   return (
-    <section ref={sectionRef} id="investor-relations" className={styles.section}>
+    <section
+      ref={sectionRef}
+      id="investor-relations"
+      className={styles.section}
+      aria-labelledby="ir-heading"
+    >
       <div className={styles.container}>
-        {/* Header Section */}
-        <div ref={headerRef} className={styles.headerWrapper}>
-          <span className={styles.subTitleText} data-ir="eyebrow">
-            INVESTORS
+        {/* ── Header ── */}
+        <div ref={headerRef} className={styles.header}>
+          <span className={styles.eyebrow} data-ir="eyebrow">
+            Investors
           </span>
-          <h2 className={styles.mainTitleText} data-ir="title">
+          <h2 id="ir-heading" className={styles.title} data-ir="title">
             Investor Relations
           </h2>
-          <div className={styles.gradientLineTracker} data-ir="line" />
-          <p className={styles.descriptionText} data-ir="desc">
-            Committed to transparency and creating long-term stakeholder value
+          <div className={styles.gradientLine} data-ir="line" aria-hidden="true" />
+          <p className={styles.description} data-ir="desc">
+            Committed to transparency and creating long-term stakeholder value.
           </p>
         </div>
 
-        {/* Desktop Tab Selector Layout */}
-        <div ref={tabBarRef} className={styles.tabBarContainer}>
-          <div className={styles.tabGrid}>
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                className={`${styles.tabItemButton} ${activeTab === tab ? styles.tabActive : ""}`}
-                onClick={() => handleTabSelect(tab)}
-                data-tab-button
-                data-hover="press"
-              >
-                {tab}
-              </button>
-            ))}
+        {/* ── Desktop / tablet tabs ── */}
+        <div ref={tabBarRef} className={styles.tabBar}>
+          <div className={styles.tabList} role="tablist" aria-label="Investor information">
+            {tabs.map((tab, i) => {
+              const active = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  id={tabId(i)}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls={PANEL_ID}
+                  tabIndex={active ? 0 : -1}
+                  className={`${styles.tab} ${active ? styles.tabActive : ""}`}
+                  onClick={() => handleTabSelect(tab)}
+                  onKeyDown={(e) => onTabKeyDown(e, i)}
+                  data-tab-button
+                  data-hover="press"
+                >
+                  {tab}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Mobile Dropdown Layout */}
-        <div ref={dropdownRef} className={styles.mobileDropdownContainer}>
+        {/* ── Mobile dropdown ── */}
+        <div ref={dropdownRef} className={styles.mobileDropdown}>
           <button
-            className={styles.dropdownSelectorTrigger}
+            className={styles.dropdownTrigger}
             onClick={toggleDropdown}
             type="button"
             aria-expanded={dropdownOpen}
+            aria-haspopup="listbox"
           >
             <span>{activeTab}</span>
-            <div className={`${styles.dropdownArrowIcon} ${dropdownOpen ? styles.arrowRotate : ""}`}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 9L12 15L18 9" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <span
+              className={`${styles.dropdownArrow} ${dropdownOpen ? styles.arrowRotate : ""}`}
+              aria-hidden="true"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 9L12 15L18 9"
+                  stroke="white"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
-            </div>
+            </span>
           </button>
 
           {menuMounted && (
-            <div ref={menuRef} className={styles.dropdownFloatingMenu}>
+            <div ref={menuRef} className={styles.dropdownMenu} role="listbox">
               {tabs.map((tab) => (
                 <button
                   key={`drop-${tab}`}
-                  className={`${styles.dropdownOptionRow} ${activeTab === tab ? styles.optionActive : ""}`}
+                  type="button"
+                  role="option"
+                  aria-selected={activeTab === tab}
+                  className={`${styles.dropdownOption} ${activeTab === tab ? styles.optionActive : ""}`}
                   onClick={() => handleTabSelect(tab)}
                 >
                   {tab}
@@ -443,75 +512,32 @@ export default function InvestorRelations() {
           )}
         </div>
 
-        {/* Main Content Wrapper Panels */}
-        <div ref={contentRef} className={styles.contentBodyWrapper}>
-          {activeTab === "Overview" && (
-            <>
-              {/* Desktop view Grid */}
-              <div className={styles.cardsLayoutGrid}>
-                {content.cards.map((card, idx) => (
-                  <div
-                    key={idx}
-                    className={styles.metricCard}
-                    data-reveal
-                    data-hover="lift"
-                  >
-                    <span className={styles.cardExchangeLabel}>{card.label}</span>
-                    <span className={styles.cardBseHeading}>{card.mainValue}</span>
-                    <span className={styles.cardBombaySubtext}>{card.subValue}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Mobile Native Swipeable Metrics View */}
-              <div className={styles.mobileCardsSlider}>
-                <div className={styles.sliderClip}>
-                  <div className={styles.sliderTrack}>
-                    {content.cards.map((card, idx) => (
-                      <div key={`slide-${idx}`} className={styles.metricCard}>
-                        <span className={styles.cardExchangeLabel}>{card.label}</span>
-                        <span className={styles.cardBseHeading}>{card.mainValue}</span>
-                        <span className={styles.cardBombaySubtext}>{card.subValue}</span>
-                      </div>
-                    ))}
-                  </div>
+        {/* ── Active tab panel ── */}
+        <div
+          ref={contentRef}
+          id={PANEL_ID}
+          role="tabpanel"
+          aria-labelledby={tabId(activeIndex)}
+          className={styles.panel}
+        >
+          {panel.kind === "cards" && (
+            <div className={styles.cardsGrid}>
+              {panel.cards.map((card) => (
+                <div key={card.label} className={styles.metricCard} data-reveal data-hover="lift">
+                  <span className={styles.cardLabel}>{card.label}</span>
+                  <span className={styles.cardValue}>{card.value}</span>
+                  {card.sub && <span className={styles.cardSub}>{card.sub}</span>}
                 </div>
-              </div>
-
-              {/* Why Invest Feature Blocks */}
-              <div className={styles.whyInvestBlock} data-reveal>
-                <h3 className={styles.whyInvestTitle} data-reveal>
-                  {content.whyInvestTitle}
-                </h3>
-                <div className={styles.highlightsGridDisplay}>
-                  {content.highlights.map((highlight, index) => (
-                    <div
-                      key={index}
-                      className={styles.highlightRowItem}
-                      data-reveal
-                      data-hover="nudge"
-                    >
-                      <div className={styles.checkboxContainerSquare}>
-                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M1 5L4.5 8.5L11 1.5" stroke="#06257E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <div className={styles.highlightTextDetails}>
-                        <h4 className={styles.highlightHeadingTitle}>{highlight.title}</h4>
-                        <p className={styles.highlightParagraphDesc}>{highlight.subtitle}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </>
+              ))}
+            </div>
           )}
 
-          {activeTab === "Financial" && (
+          {panel.kind === "documents" && (
             <div className={styles.documentSection} data-reveal>
-              <h3 className={styles.documentTitle}>Financial Information</h3>
-              {financialDocuments.map((item) => (
+              <h3 className={styles.documentTitle}>{panel.title}</h3>
+              {panel.items.map((item) => (
                 <button
+                  type="button"
                   className={styles.documentRow}
                   key={item}
                   data-reveal
@@ -520,7 +546,7 @@ export default function InvestorRelations() {
                   <span>{item}</span>
                   <Image
                     src="/icons/Arrow.png"
-                    alt="Arrow"
+                    alt=""
                     width={24}
                     height={24}
                     className={styles.arrowIcon}
@@ -530,45 +556,18 @@ export default function InvestorRelations() {
             </div>
           )}
 
-          {activeTab === "Governance" && (
-            <div className={styles.documentSection} data-reveal>
-              <h3 className={styles.documentTitle}>Corporate Governance</h3>
-              {governanceDocuments.map((item) => (
-                <button
-                  className={styles.documentRow}
-                  key={item}
-                  data-reveal
-                  data-hover="nudge-lg"
-                >
-                  <span>{item}</span>
-                  <Image
-                    src="/icons/Arrow.png"
-                    alt="Arrow"
-                    width={24}
-                    height={24}
-                    className={styles.arrowIcon}
-                  />
-                </button>
-              ))}
-            </div>
-          )}
-
-          {activeTab === "News" && (
+          {panel.kind === "news" && (
             <div className={styles.newsSection} data-reveal>
-              <h2 className={styles.newsHeading}>Latest Announcements</h2>
-              {newsItems.map((news, index) => (
-                <div
-                  className={styles.newsCard}
-                  key={index}
-                  data-reveal
-                  data-hover="lift-sm"
-                >
+              <h3 className={styles.newsHeading}>{panel.title}</h3>
+              {panel.items.map((news, index) => (
+                <article className={styles.newsCard} key={index} data-reveal data-hover="lift-sm">
                   <p className={styles.newsDate}>{news.date}</p>
-                  <h3 className={styles.newsTitle}>{news.title}</h3>
+                  <h4 className={styles.newsTitle}>{news.title}</h4>
                   <p className={styles.newsDescription}>{news.description}</p>
-                </div>
+                </article>
               ))}
               <button
+                type="button"
                 className={styles.allAnnouncementsBtn}
                 data-reveal
                 data-hover="press"
@@ -577,6 +576,25 @@ export default function InvestorRelations() {
               </button>
             </div>
           )}
+        </div>
+
+        {/* ── Investor contact banner ── */}
+        <div ref={contactRef} className={styles.contact}>
+          <h3 className={styles.contactTitle} data-contact>
+            Investor Contact
+          </h3>
+          <p className={styles.contactText} data-contact>
+            For investor relations inquiries, financial information, or corporate
+            governance questions, please contact our investor relations team.
+          </p>
+          <div className={styles.contactActions} data-contact>
+            <a href={`mailto:${INVESTOR_EMAIL}`} className={styles.contactBtn} data-hover="press">
+              Email Investor Relations
+            </a>
+            <Link href={INVESTOR_PAGE} className={styles.contactBtn} data-hover="press">
+              Go to Investor Relations
+            </Link>
+          </div>
         </div>
       </div>
     </section>

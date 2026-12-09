@@ -1,263 +1,221 @@
+/* =========================================================
+   INVESTOR RELATIONS
+   Design frame: 1728 wide → 1528 content (100px side padding)
+   Header → tabs → active panel (4 metric cards / documents / news)
+   → "Investor Contact" gradient banner
+   Breakpoints: ≤1280 | ≤1200 (2 cards per row) | ≤1024 | ≤768 (dropdown +
+                swipe cards) | ≤480 | ≤360
+   ========================================================= */
+
 .section {
-  padding: 80px 0;
-  background: #ffffff;
-  font-family: 'Inter', sans-serif;
+  --ink: #101828;
+  --muted: #4a5565;
+  --label: #6a7282;
+  --blue: #2b75ff;
+  --font: var(--font-inter), "Inter", sans-serif;
+
   width: 100%;
+  padding: clamp(60px, 40px + 3.5vw, 100px) 0;
+  background: #ffffff;
+  font-family: var(--font);
   overflow-x: hidden;
 }
 
-/* CHANGED: max-width 1645px -> 1728px (Header & standard sections se align karne ke liye) */
+/* Same container as the other sections */
 .container {
-  max-width: 1700px;
+  --pad-x: clamp(20px, 5.79vw, 100px);
+
   width: 100%;
+  max-width: 1728px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 var(--pad-x);
   box-sizing: border-box;
 }
 
-/* Header Text formatting */
-.headerWrapper {
+/* ─── Header ──────────────────────────────────────────── */
+.header {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 40px;
-  width: 100%;
+  margin-bottom: clamp(28px, 16px + 1.4vw, 40px);
 }
 
-.subTitleText {
-  font-family: 'Inter Regular';
+.eyebrow {
   font-weight: 400;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: clamp(16px, 14px + 0.35vw, 20px);
+  line-height: 1.4;
   letter-spacing: 2px;
-  color: rgba(74, 85, 101, 1);
+  text-transform: uppercase;
+  color: var(--muted);
   margin-bottom: 12px;
 }
 
-.mainTitleText {
-  font-family: 'Inter Medium', Medium;
+.title {
+  margin: 0 0 clamp(14px, 1.2vw, 20px);
   font-weight: 500;
-  font-size: 48px;
-  line-height: 56px;
-  color: rgba(16, 24, 40, 1);
-  margin: 0 0 20px 0;
+  font-size: clamp(32px, 24px + 1.4vw, 48px);
+  line-height: 1.17;
+  color: var(--ink);
 }
 
-.gradientLineTracker {
-  width: min(594px, 100%); /* 594px on desktop, shrinks on small screens */
+.gradientLine {
+  width: min(655px, 85%);
   height: 4px;
-  background: linear-gradient(90deg, #106efa 0%, #e60000 100%);
-  margin-bottom: 24px;
+  margin-bottom: clamp(18px, 1.4vw, 24px);
   border-radius: 4px;
+  background: linear-gradient(90deg, #106efa 0%, #8a3fa0 55%, #e60000 100%);
   flex-shrink: 0;
 }
 
-.descriptionText {
-  font-family: 'Inter Regular';
-  max-width: 655px;
-  width: 100%;
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 28px;
-  color: rgba(74, 85, 101, 1);
+.description {
+  max-width: 30em;
   margin: 0;
+  font-weight: 400;
+  font-size: clamp(16px, 14px + 0.35vw, 20px);
+  line-height: 1.4;
+  color: var(--muted);
 }
 
-/* Tab container controls */
-.tabBarContainer {
+/* ─── Tabs (desktop / tablet) ─────────────────────────── */
+.tabBar {
   display: flex;
   justify-content: center;
-  margin-bottom: 48px;
-  width: 100%;
+  margin-bottom: clamp(28px, 16px + 1.6vw, 44px);
 }
 
-.tabGrid {
-  width: 784px;
-  height: 52px;
+.tabList {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: rgba(236, 236, 240, 1);
-  border-radius: 16px;
+  /* equal widths when there's room, grow to fit the label when there isn't */
+  grid-template-columns: repeat(4, minmax(max-content, 1fr));
+  width: min(1054px, 100%);
+  max-width: 100%;
   padding: 4px;
+  gap: 4px;
   box-sizing: border-box;
+  border-radius: 16px;
+  background: #ececf0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.tabItemButton {
-  width: 100%;
-  height: 100%;
+.tabList::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  height: 36px;
+  padding: 0 clamp(14px, 1.2vw, 24px);
   border: none;
-  background: transparent;
-  font-family: 'Inter', sans-serif;
-  font-family: 'Inter Medium', Medium;
-  font-weight: 500;
-  font-size: 18.67px;
-  color: rgba(10, 10, 10, 0.6);
-  cursor: pointer;
   border-radius: 12px;
-  transition: all 0.2s ease-in-out;
+  background: transparent;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(15px, 13px + 0.3vw, 18px);
+  white-space: nowrap;
+  color: rgba(10, 10, 10, 0.85);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tab:hover {
+  color: #0a0a0a;
 }
 
 .tabActive {
-  background: #ffffff !important;
-  color: rgba(10, 10, 10, 1) !important;
-  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-/* Hide Mobile layout trigger box by default */
-.mobileDropdownContainer {
-  display: none;
+.tab:focus-visible,
+.dropdownTrigger:focus-visible,
+.dropdownOption:focus-visible,
+.documentRow:focus-visible,
+.allAnnouncementsBtn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
-.mobileCardsSlider {
+
+/* Mobile dropdown hidden on desktop */
+.mobileDropdown {
   display: none;
 }
 
-/* Content wrapper styling */
-.contentBodyWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+/* ─── Panel ───────────────────────────────────────────── */
+.panel {
   width: 100%;
 }
 
-.cardsLayoutGrid {
+/* 4 metric cards */
+.cardsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .metricCard {
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 36px 32px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.06);
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  min-height: 204px;
+  min-height: clamp(280px, 30vw, 520px);
+  padding: 32px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
   text-align: left;
 }
 
-.cardExchangeLabel {
-  font-family: 'Inter Bold', Bold;
+.cardLabel {
   font-weight: 700;
   font-size: 14px;
   line-height: 16px;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: rgba(106, 114, 130, 1);
-  margin-bottom: 24px;
+  color: var(--label);
 }
 
-.cardBseHeading {
-  font-family: 'Inter Semi Bold', Bold;
+/* Value: centred when a sub-line follows, sits at the bottom when it doesn't */
+.cardValue {
+  margin-top: auto;
+  padding-top: 24px;
   font-weight: 600;
-  font-size: 36px;
-  line-height: 48px;
-  color: rgba(16, 24, 40, 1);
-  margin-bottom: 16px;
+  font-size: clamp(22px, 14px + 1.3vw, 36px);
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
-.cardBombaySubtext {
-  font-family: 'Inter Regular';
+.cardValue:not(:last-child) {
+  margin-bottom: auto;
+}
+
+.cardSub {
+  padding-top: 16px;
   font-weight: 400;
   font-size: 16px;
   line-height: 22px;
-  color: rgba(106, 114, 130, 1);
-  margin-top: auto;
+  color: var(--label);
 }
 
-/* Bottom Highlight Section styling configs */
-.whyInvestBlock {
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 48px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.06);
-  box-sizing: border-box;
-  width: 100%;
-}
-
-.whyInvestTitle {
-  font-family: 'Inter Medium', Medium;
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 40px;
-  color: rgba(16, 24, 40, 1);
-  margin: 0 0 40px 0;
-  text-align: left;
-}
-
-.highlightsGridDisplay {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 48px;
-  row-gap: 32px;
-  width: 100%;
-}
-
-.highlightRowItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  width: 100%;
-}
-
-.checkboxContainerSquare {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  background: rgba(224, 235, 255, 1);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.highlightTextDetails {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-  min-width: 0;
-}
-
-.highlightHeadingTitle {
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 26px;
-  color: rgba(16, 24, 40, 1);
-  margin: 0;
-}
-
-.highlightParagraphDesc {
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: rgba(74, 85, 101, 1);
-  margin: 0;
-}
-
-/* FINANCIAL + GOVERNANCE SUB MODULES */
+/* Documents (Shareholding / Policies) */
 .documentSection {
   width: 100%;
-  background: #fff;
   padding: 40px;
   box-sizing: border-box;
   border-radius: 16px;
   border: 1px solid rgba(16, 24, 40, 0.08);
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.03);
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .documentTitle {
-  margin: 0 0 34px;
-  font-size: 30px;
+  margin: 0 0 32px;
   font-weight: 600;
-  line-height: 40px;
-  color: #101828;
+  font-size: clamp(24px, 18px + 0.7vw, 30px);
+  line-height: 1.33;
+  color: var(--ink);
   text-align: left;
 }
 
@@ -269,11 +227,13 @@
   justify-content: space-between;
   padding: 0 20px;
   margin-bottom: 14px;
-  background: #F8F9FA;
-  border: 1px solid rgba(0, 0, 0, .06);
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 10px;
+  background: #f8f9fa;
+  font-family: var(--font);
   cursor: pointer;
-  transition: .2s;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .documentRow:last-child {
@@ -281,14 +241,15 @@
 }
 
 .documentRow:hover {
-  background: #F1F3F5;
-  border-color: rgba(0,0,0,.12);
+  background: #f1f3f5;
+  border-color: rgba(0, 0, 0, 0.12);
 }
 
 .documentRow span {
   font-size: 16px;
   font-weight: 500;
   color: #111827;
+  text-align: left;
 }
 
 .arrowIcon {
@@ -297,51 +258,53 @@
   flex-shrink: 0;
 }
 
-/* NEWS SECTION LAYOUT MODULE */
+/* News (Stock Exchange Disclosures) */
 .newsSection {
-  background: #ffffff;
+  width: 100%;
+  padding: 40px;
+  box-sizing: border-box;
   border-radius: 16px;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  padding: 40px;
+  background: #ffffff;
   text-align: left;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .newsHeading {
-  font-size: 32px;
+  margin: 0 0 32px;
   font-weight: 600;
-  line-height: 40px;
-  color: #000;
-  margin-bottom: 32px;
+  font-size: clamp(24px, 18px + 0.8vw, 32px);
+  line-height: 1.25;
+  color: #000000;
 }
 
 .newsCard {
-  border-left: 6px solid rgba(43, 117, 255, 1);
-  padding: 4px 0 4px 24px;
   margin-bottom: 32px;
+  padding: 4px 0 4px 24px;
+  border-left: 6px solid var(--blue);
 }
 
 .newsDate {
+  margin: 0 0 8px;
   font-size: 14px;
   font-weight: 500;
-  margin-bottom: 8px;
-  color: #6A7282;
+  color: var(--label);
 }
 
 .newsTitle {
-  font-size: 24px;
+  margin: 0 0 12px;
+  font-size: clamp(18px, 15px + 0.45vw, 24px);
   font-weight: 600;
-  margin-bottom: 12px;
-  color: #101828;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .newsDescription {
+  max-width: 800px;
+  margin: 0;
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
-  color: #4A5565;
-  max-width: 800px;
+  color: var(--muted);
 }
 
 .allAnnouncementsBtn {
@@ -351,6 +314,7 @@
   border-radius: 10px;
   background: linear-gradient(90deg, #ff0000 0%, #106efa 100%);
   color: #ffffff;
+  font-family: var(--font);
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
@@ -361,96 +325,133 @@
   opacity: 0.95;
 }
 
-/* ================= RESPONSIVE MEDIA BREAKPOINTS ================= */
+/* ─── Investor Contact banner ─────────────────────────── */
+.contact {
+  margin-top: clamp(28px, 16px + 1.4vw, 36px);
+  padding: clamp(28px, 16px + 1.6vw, 40px) clamp(20px, 4vw, 64px)
+    clamp(28px, 16px + 1.6vw, 36px);
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    #ff0000 0%,
+    #d42445 28%,
+    #a84f9e 58%,
+    #8a6ad6 78%,
+    #6a85ff 100%
+  );
+  color: #ffffff;
+  text-align: center;
+}
 
-/* ADDED: Missing 1600px breakpoint for laptop alignment */
-@media (max-width: 1600px) {
-  .container {
-    padding: 0 64px;
+.contactTitle {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(24px, 18px + 0.9vw, 34px);
+  line-height: 1.2;
+}
+
+.contactText {
+  max-width: 38em;
+  margin: clamp(20px, 12px + 1.4vw, 40px) auto 0;
+  font-weight: 400;
+  font-size: clamp(15px, 13px + 0.4vw, 20px);
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.contactActions {
+  margin-top: clamp(24px, 14px + 1.4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.contactBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--blue);
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.contactBtn:hover {
+  color: #06257e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.contactBtn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1280px) {
+  .metricCard {
+    padding: 28px;
   }
 }
 
+/* 2 cards per row */
 @media (max-width: 1200px) {
-  .container {
-    padding: 0 32px;
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
-  .highlightsGridDisplay {
-    column-gap: 32px;
-  }
-  .cardsLayoutGrid {
-    gap: 24px;
+
+  .metricCard {
+    min-height: clamp(260px, 28vw, 340px);
   }
 }
 
-@media (max-width: 992px) {
-  .cardsLayoutGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .highlightsGridDisplay {
-    grid-template-columns: 1fr;
-    row-gap: 24px;
-  }
-}
-
-/* Mobile Layout execution configurations */
+/* Phones: dropdown instead of tabs, cards become a swipe row */
 @media (max-width: 768px) {
-  .section {
-    padding: 48px 0;
-  }
-  .container {
-    padding: 0 20px;
-  }
-
-  .mainTitleText {
-    font-size: 32px;
-    line-height: 40px;
-  }
-  .subTitleText {
-    font-size: 16px;
-  }
-  .gradientLineTracker {
-    width: min(594px, 85%);
-    height: 3px;
-  }
-  .descriptionText {
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .tabBarContainer {
+  .tabBar {
     display: none;
   }
 
-  .mobileDropdownContainer {
+  .mobileDropdown {
     display: block;
     position: relative;
-    width: 100%;
-    margin-bottom: 32px;
     z-index: 50;
+    width: 100%;
+    margin-bottom: 28px;
   }
 
-  .dropdownSelectorTrigger {
+  .dropdownTrigger {
     width: 100%;
     height: 48px;
-    background: #2b75ff;
-    border: none;
-    border-radius: 24px;
     padding: 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    border: none;
+    border-radius: 24px;
+    background: var(--blue);
+    box-shadow: 0 4px 12px rgba(43, 117, 255, 0.3);
     cursor: pointer;
-    box-shadow: 0px 4px 12px rgba(43, 117, 255, 0.3);
   }
 
-  .dropdownSelectorTrigger span {
-    font-family: 'Inter', sans-serif;
+  .dropdownTrigger span:first-child {
+    font-family: var(--font);
     color: #ffffff;
     font-size: 16px;
     font-weight: 600;
+    text-align: left;
   }
 
-  .dropdownArrowIcon {
+  .dropdownArrow {
     display: flex;
     align-items: center;
     transition: transform 0.2s ease;
@@ -460,147 +461,131 @@
     transform: rotate(180deg);
   }
 
-  .dropdownFloatingMenu {
+  .dropdownMenu {
     position: absolute;
     top: 56px;
     left: 0;
     width: 100%;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.15);
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    overflow: hidden;
     padding: 6px;
     box-sizing: border-box;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
   }
 
-  .dropdownOptionRow {
+  .dropdownOption {
     width: 100%;
-    height: 44px;
-    background: transparent;
-    border: none;
-    text-align: left;
+    min-height: 44px;
     padding: 0 16px;
-    font-family: 'Inter', sans-serif;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    font-family: var(--font);
     font-size: 15px;
     font-weight: 500;
-    color: #4A5565;
-    border-radius: 10px;
+    color: var(--muted);
+    text-align: left;
     cursor: pointer;
   }
 
   .optionActive {
     background: rgba(224, 235, 255, 0.6);
-    color: #2b75ff;
+    color: var(--blue);
     font-weight: 600;
   }
 
-  .cardsLayoutGrid {
+  /* Swipe row — bleeds to the screen edges, next card peeks in */
+  .cardsGrid {
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(-1 * var(--pad-x));
+    padding: 12px var(--pad-x) 20px;
+    scroll-padding-inline: var(--pad-x);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cardsGrid::-webkit-scrollbar {
     display: none;
   }
 
-  /* Swiper Activation instead of dynamic dot translations */
-  .mobileCardsSlider {
-    display: block !important;
-    width: 100% !important;
-  }
-
-  /* Safe horizontal mask padding prevents box-shadow cuts */
-  .sliderClip {
-    width: calc(100% + 40px) !important;
-    margin-left: -20px !important;
-    margin-right: -20px !important;
-    padding: 16px 20px !important; /* Protects heavy box-shadow offsets */
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-    scroll-behavior: smooth !important;
-    -webkit-overflow-scrolling: touch !important;
-    box-sizing: border-box !important;
-  }
-
-  .sliderClip::-webkit-scrollbar {
-    display: none !important;
-  }
-
-  /* TRACK STRATEGY */
-  .sliderTrack {
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 20px !important; /* Joint gap buffer lock */
-    width: max-content !important;
-    padding-right: 20px !important; /* Tail slide boundary safety cushion */
-    transform: none !important; /* Disables dynamic matrix style updates */
-  }
-
-  /* METRIC CARD ADAPTATION RULES */
   .metricCard {
-    flex: 0 0 calc(100vw - 40px) !important;
-    width: calc(100vw - 40px) !important;
-    scroll-snap-align: center !important;
-    box-sizing: border-box !important;
-    padding: 28px 24px !important;
-    min-height: auto !important;
-    position: relative !important;
-    overflow: visible !important;
-    transform: translateZ(0);
-  }
-
-  .cardBseHeading {
-    font-size: 36px;
-    line-height: 40px;
-  }
-
-  /* Clean up legacy dot indicators container */
-  .dotsContainer {
-    display: none !important;
-  }
-
-  /* Feature highlight panels updates */
-  .whyInvestBlock {
+    flex: 0 0 82%;
+    min-height: 240px;
     padding: 24px;
+    scroll-snap-align: start;
   }
 
-  .whyInvestTitle {
-    font-size: 24px;
-    line-height: 32px;
-    margin-bottom: 24px;
-  }
-
-  /* Sections data elements adjustments */
-  .documentSection {
+  .documentSection,
+  .newsSection {
     padding: 24px 16px;
   }
-  .documentTitle {
-    font-size: 24px;
-    line-height: 32px;
+
+  .documentTitle,
+  .newsHeading {
     margin-bottom: 20px;
   }
+
   .documentRow {
-    height: 52px;
-    padding: 0 14px;
+    height: auto;
+    min-height: 52px;
+    padding: 12px 14px;
+    gap: 12px;
   }
+
   .documentRow span {
     font-size: 15px;
   }
 
-  .newsSection {
-    padding: 24px;
-  }
-  .newsHeading {
-    font-size: 24px;
-    line-height: 32px;
-    margin-bottom: 20px;
-  }
   .newsCard {
-    padding-left: 16px;
     margin-bottom: 24px;
+    padding-left: 16px;
   }
-  .newsTitle {
-    font-size: 18px;
-    line-height: 24px;
-  }
+
   .newsDescription {
     font-size: 14px;
     line-height: 22px;
-  } 
+  }
+}
+
+@media (max-width: 480px) {
+  .metricCard {
+    flex-basis: 86%;
+  }
+
+  .contactActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .contactBtn {
+    height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 28px;
+  }
+
+  .eyebrow,
+  .description {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .documentRow,
+  .dropdownArrow,
+  .contactBtn,
+  .allAnnouncementsBtn {
+    transition: none;
+  }
 }

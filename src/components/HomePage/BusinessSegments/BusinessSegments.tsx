@@ -16,29 +16,29 @@ const CLEAR = "transform,opacity,visibility";
 
 const segments = [
   {
-    title: "Film Production Infrastructure",
+    title: "Film & Media Infrastructure",
     icon: "/images/icon-film.png",
     image: "/images/studio-infrastructure.png",
     description:
-      "State-of-the-art studios, post-production facilities, and equipment rental services for filmmakers.",
+      "film and entertainment infrastructure, covering film production, distribution, exhibition, digital content and studio operations. Currently under development.",
     features: [
-      "Sound Stages",
-      "Editing Suites",
-      "Equipment Rental",
-      "Technical Support",
+      "Chips: Production ",
+      "Distribution",
+      "Exhibition",
+      "Studio operations",
     ],
   },
   {
-    title: "Media Technologies",
+    title: "Technology & Security Solutions",
     icon: "/images/icon-tv.png",
     image: "/images/studio-infrastructure.png",
     description:
-      "Advanced broadcasting solutions, digital media platforms, and content distribution infrastructure.",
+      `a "Total Security Solution" across physical and cyber security. `,
     features: [
-      "Broadcasting Tech",
-      "Digital Platform",
-      "Content Delivery",
-      "Media Storage",
+      "Chips: Finger vein devices",
+      "Biometric PC Log-on",
+      "Fingerprint smart ID cards",
+      "DocStory",
     ],
   },
 ];
@@ -193,7 +193,7 @@ export default function BusinessSegments() {
         {/* Header */}
         <div ref={headerRef}>
           <h2 className={styles.heading} data-bs="heading">
-            Our Business Segments
+            Our Two Segments
           </h2>
           <div className={styles.underline} data-bs="line" />
           <p className={styles.subHeading} data-bs="sub">
@@ -248,7 +248,7 @@ export default function BusinessSegments() {
 
         {/* CTA Button */}
         <div ref={ctaRef} className={styles.ctaWrap}>
-          <Link href="#contact" className={styles.ctaButton}>
+          <Link href="/our-bussinesses" className={styles.ctaButton}>
             Learn More
           </Link>
         </div>

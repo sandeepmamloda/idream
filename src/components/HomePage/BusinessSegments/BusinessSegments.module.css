@@ -116,7 +116,9 @@
   color: rgba(74, 85, 101, 1);
   margin-bottom: 32px;
 }
-
+.card:nth-child(even) .cardDescription{
+  text-align:center;
+}
 .featureList {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -142,7 +144,7 @@
 .dot {
   width: 10px;
   height: 10px;
-  background-color: rgba(6, 37, 126, 1);
+  background-color: rgba(43, 117, 255, 1);
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -161,7 +163,7 @@
   height: 80px;
   border-radius: 999px;
   text-decoration: none;
-  background: rgba(6, 37, 126, 1);
+  background: rgba(1, 106, 210, 1);
   color: rgba(255, 255, 255, 1);
   font-family: 'Inter', sans-serif;
   font-family: 'Inter Semi Bold', SemiBold;

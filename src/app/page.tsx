@@ -11,7 +11,8 @@ import OurSubsidary from "@/components/HomePage/OurSubsidary/OurSubsidary";
 import TechnologyMoat from "@/components/HomePage/TechnologyMoat/TechnologyMoat";
 // import Careers from "@/components/Careers/Careers";
 import Contact from "@/components/HomePage/Contact/Contact";
-import Introduction from "@/components/HomePage/Introduction/Introduction"
+import Introduction from "@/components/HomePage/Introduction/Introduction";
+import ContactCta from "@/components/HomePage/ContactCta/ContactCta";
 
 export default function Home() {
   return (
@@ -27,9 +28,10 @@ export default function Home() {
       <Statistics />
       <StrategicRealignment />
       <InvestorRelations />
-      <CTABanner />
+      {/* <CTABanner /> */}
       {/* <Careers /> */}
-      <Contact />
+      {/* <Contact /> */}
+      <ContactCta/>
     </>
   );
 }

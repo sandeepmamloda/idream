@@ -1,102 +1,100 @@
+/* =========================================================
+   OUR FOCUS (Mission component)
+   Design frame: 1728 × 364
+     title     → x 100, 231 × 39, Inter 32px, gradient
+     statement → x 453, 1175 wide, Inter 28px, #BD1E1E
+   Desktop: [title] ←space→ [statement], aligned to the same
+            100px side padding as every other section.
+   ≤1023px: title on top, statement below.
+   ========================================================= */
+
 .missionSection {
-    width: 100%;
-    background: rgba(234, 245, 255, 1);
-    box-sizing: border-box;
-    padding: 60px 24px;
-  }
-  
-  .container {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    max-width: 1728px;
-    margin: 0 auto;
-  }
-  
-  .titleColumn {
-    width: 100%;
-  }
-  
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  width: 100%;
+  padding: clamp(48px, 30px + 2.9vw, 80px) 0;
+  background: rgba(234, 245, 255, 1);
+  box-sizing: border-box;
+}
+
+/* Same container as the other sections (1528 content at 1728) */
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── Title: "// OUR FOCUS" ───────────────────────────── */
+.title {
+  margin: 0;
+  display: inline-block;
+  align-self: flex-start;
+  white-space: nowrap;
+
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(20px, 14px + 1.05vw, 32px);
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  color: #7a4fd0; /* fallback if gradient text isn't supported */
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .title {
-    font-family: 'Inter', sans-serif;
-    font-family: 'Inter Regular';
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 100%;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 0;
-    background: linear-gradient(90deg, #466BFF 0%, #F63333 100%);
-    background-clip: text;
+    background: linear-gradient(90deg, #466bff 0%, #f63333 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
-    display: inline-block;
-    white-space: nowrap;
+    color: transparent;
   }
-  
-  .statementColumn {
-    width: 100%;
+}
+
+/* ─── Statement ───────────────────────────────────────── */
+.statement {
+  margin: 0;
+  max-width: 1175px;
+
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(18px, 12px + 0.93vw, 28px);
+  line-height: 1.22; /* ≈34px at 28px, matches the design's line spacing */
+  letter-spacing: 0;
+  color: rgba(189, 30, 30, 1);
+}
+
+/* ================= DESKTOP ================= */
+@media (min-width: 1024px) {
+  .container {
+    display: grid;
+    /* title takes its own width, statement takes the rest (up to 1175px),
+       any spare space goes between them — 122px at 1728, like the design */
+    grid-template-columns: max-content minmax(0, 1175px);
+    justify-content: space-between;
+    align-items: start;
+    column-gap: clamp(40px, 4vw, 122px);
   }
-  
+
+  .title {
+    padding-top: 0.1em; /* optical: title cap-height lines up with the text's first line */
+  }
+}
+
+/* ================= SMALL PHONES ================= */
+@media (max-width: 360px) {
+  .title {
+    font-size: 18px;
+  }
+
   .statement {
-    font-family: 'Inter', sans-serif;
-    font-family: 'Inter Regular';
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 1.4;
-    color: rgba(0, 0, 0, 1);
-    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
   }
-  
-  .highlightText {
-    color: rgba(189, 30, 30, 1);
-  }
-  
-  /* --- Tablets --- */
-  @media (min-width: 768px) {
-    .title {
-      font-size: 26px;
-    }
-    .statement {
-      font-size: 28px;
-    }
-  }
-  
-  /* --- Figma Parity Desktops --- */
-  @media (min-width: 1024px) {
-    .missionSection {
-      padding: 100px 100px;
-    }
-  
-    .container {
-      flex-direction: row;
-      /* Aligns left item closer to the right content column */
-      justify-content: flex-end; 
-      align-items: flex-start;
-      /* Controlled gap to adjust exactly how close the title sits to the paragraph */
-      gap: 500px; 
-    }
-  
-    .titleColumn {
-      width: auto;
-      display: flex;
-      /* Shifts the text inside the wrapper right-aligned */
-      justify-content: flex-end; 
-      flex-shrink: 0;
-    }
-  
-    .title {
-      font-size: 24px;
-      white-space: nowrap;
-    }
-  
-    .statementColumn {
-      max-width: 938px;
-      width: 100%;
-    }
-  
-    .statement {
-      font-size: 32px;
-      line-height: 1.4;
-    }
-  }
+}

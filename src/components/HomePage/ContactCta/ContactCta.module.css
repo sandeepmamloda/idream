@@ -1,0 +1,182 @@
+/* =========================================================
+   CONTACT CTA SECTION
+   Centred: eyebrow → 2-line heading → gradient line → button
+   Design frame: 1728 wide (block ≈ 800px wide)
+   Breakpoints: ≤768 | ≤480 | ≤360
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --muted: #4a5565;
+  --red: #e30613;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  padding: clamp(60px, 40px + 3.5vw, 100px) 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+}
+
+.inner {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ─── Text ────────────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14px + 0.3vw, 20px);
+  line-height: 1.4;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.heading {
+  margin: clamp(10px, 0.9vw, 16px) 0 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.75vw, 50px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-wrap: balance; /* evens out the two lines on any width */
+}
+
+/* Each word slides up out of this mask */
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.word {
+  display: inline-block;
+}
+
+/* Blue → red line, full width of the block */
+.underline {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: clamp(16px, 1.4vw, 24px);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #106efa 0%, #8a3fa0 55%, #e60000 100%);
+  transform-origin: center;
+}
+
+/* ─── Button ──────────────────────────────────────────── */
+.btn {
+  margin-top: clamp(32px, 20px + 2vw, 44px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.6vw, 28px);
+  min-height: clamp(54px, 44px + 1.2vw, 66px);
+  padding: 0 clamp(22px, 1.8vw, 28px);
+  box-sizing: border-box;
+
+  border-radius: 14px;
+  background: #f7f7f7;
+  color: var(--red);
+  text-decoration: none;
+  white-space: nowrap;
+
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(17px, 14px + 0.5vw, 22px);
+  line-height: 1.2;
+
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    2px 6px 10px rgba(0, 0, 0, 0.18),
+    6px 10px 18px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.arrowIcon {
+  flex-shrink: 0;
+  width: clamp(18px, 14px + 0.5vw, 24px);
+  height: clamp(18px, 14px + 0.5vw, 24px);
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.06),
+      3px 10px 16px rgba(0, 0, 0, 0.18),
+      8px 16px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn:hover .arrowIcon {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .underline {
+    height: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .heading {
+    font-size: 25px;
+  }
+
+  .eyebrow {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .arrowIcon {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .btn:hover .arrowIcon {
+    transform: none;
+  }
+}

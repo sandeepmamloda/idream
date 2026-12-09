@@ -40,16 +40,16 @@ const MODALITIES = [
 
 const PRODUCTS = [
   {
-    name: "Vein + fingerprint smart-locks",
-    text: "Next-generation residential & enterprise access control devices with on-edge authentication.",
+    name: "Products · Biometric PC Log-on",
+    text: "biometric login for workstations",
   },
   {
-    name: "Secure PC logon devices",
-    text: "Passwordless, phishing-resistant corporate workforce authentication using vein scanners.",
+    name: "DocStory",
+    text: "endpoint and data access control platform",
   },
   {
-    name: "Biometric ID smart cards",
-    text: "Flagship UN/ITU contract deployment — servicing 1M end-users across 193 member nations.",
+    name: " Fingerprint smart cards",
+    text: "supplied to the ITU, Geneva",
   },
 ];
 
@@ -274,7 +274,7 @@ export default function TechnologyMoat() {
           <div ref={portfolioRef} className={styles.portfolio}>
             <div className={styles.portfolioHead} data-tm="portfolio-head">
               <span className={styles.portfolioEyebrow}>
-                Hardware &amp; Platforms
+                Hardware & Platforms
               </span>
               <h3 className={styles.portfolioTitle}>
                 Product Portfolio In-Market Today

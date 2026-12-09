@@ -1,9 +1,18 @@
-/* Hero Container Main Section (Matching Investor Page padding structure) */
+/* =========================================================
+   BOARD OF DIRECTORS — hero
+   (matches the Investor page hero padding structure)
+   Stats: each number is centred over its own label;
+          cards sit left / centre / right across the row
+   Breakpoints: ≤1024 | ≤768 | ≤600 (stats stack)
+   ========================================================= */
+
 .heroSection {
-  background-color: #0F192E;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  background-color: #0f192e;
   margin-top: 100px;
   width: 100%;
-  padding: 62px 200px 78px 200px; /* Exact side/top paddings from Investor Hero */
+  padding: 120px 200px 78px 200px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -20,93 +29,91 @@
 }
 
 .tagline {
-  font-family: 'Inter Bold';
+  font-family: var(--font);
   font-weight: 700;
   font-size: 14px;
   line-height: 100%;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #FF0000;
+  color: #ff0000;
 }
 
 .heading {
-  font-family: 'Inter Bold';
+  font-family: var(--font);
   font-weight: 700;
   font-size: 72px;
   line-height: 1.1;
-  letter-spacing: 0%;
-  color: #FFFFFF;
+  letter-spacing: 0;
+  color: #ffffff;
   margin: 0;
 }
 
 .description {
-  font-family: 'Inter Regular';
+  font-family: var(--font);
   font-weight: 400;
   font-size: 24px;
   line-height: 1.4;
-  letter-spacing: 0%;
-  color: #FFFFFF;
+  letter-spacing: 0;
+  color: #ffffff;
   opacity: 0.8;
   margin: 0;
   max-width: 800px;
 }
 
-
-/* Stats Row */
+/* ─── Stats Row ───────────────────────────────────────── */
 .statsContainer {
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 72px;
+  margin: 72px 0 0;
   padding-top: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   box-sizing: border-box;
+
+  /* 3 equal columns → first card left, second exactly centred, last right */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
 }
 
+/* Card hugs its content; number + label are centred on each other */
 .statCard {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  flex-direction: column-reverse; /* number shows above label; label stays first for screen readers */
+  align-items: center;
+  text-align: center;
   gap: 8px;
-  /* min-width: 166px; */
+  min-width: 0;
 }
 
-/* NEW */
-
-.statCard:first-child{
-  align-items:flex-start;
-  text-align:left;
+.statCard:nth-child(3n + 1) {
+  justify-self: start;
 }
 
-.statCard:nth-child(2){
-  align-items:center;
-  text-align:center;
+.statCard:nth-child(3n + 2) {
+  justify-self: center;
 }
 
-.statCard:last-child{
-  align-items:flex-end;
-  text-align:right;
+.statCard:nth-child(3n) {
+  justify-self: end;
 }
 
 .statValue {
-  font-family: 'Inter Bold';
+  font-family: var(--font);
   font-weight: 700;
   font-size: 32px;
   line-height: 100%;
-  color: #FFFFFF;
+  color: #ffffff;
   margin: 0;
 }
 
 .statLabel {
-  font-family: 'Inter Semi Bold';
+  font-family: var(--font);
   font-weight: 600;
   font-size: 14px;
-  line-height: 100%;
-  letter-spacing: 0%;
+  line-height: 1.2;
+  letter-spacing: 0;
   text-transform: uppercase;
-  color: #FF0000;
+  color: #ff0000;
 }
 
 /* ==========================================
@@ -125,12 +132,6 @@
 
   .statsContainer {
     margin-top: 60px;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-
-  .statCard {
-    flex: 1 1 calc(50% - 32px);
   }
 }
 
@@ -154,15 +155,27 @@
 
   .statsContainer {
     margin-top: 48px;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .statCard {
-    width: 100%;
+    padding-top: 36px;
+    gap: 16px;
   }
 
   .statValue {
     font-size: 28px;
+  }
+
+  .statLabel {
+    font-size: 12px;
+  }
+}
+
+/* Small phones: stats stack, each still number-over-label */
+@media (max-width: 600px) {
+  .statsContainer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .statCard:nth-child(n) {
+    justify-self: center;
   }
 }

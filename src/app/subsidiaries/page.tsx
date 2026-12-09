@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import SubsidiariesHero from "@/components/SubsiDiariesPage/SubsiDiariesHero/SubsiDiariesHero";
 import GroupCompanies from "@/components/SubsiDiariesPage/GroupCompanies/GroupCompanies";
 import FinancialResults from "@/components/SubsiDiariesPage/FinacialStatements/FinacialStatements";
-import InvestorInfo from "@/components/SubsiDiariesPage/InvestorInfo/InvestorInfo"
+import InvestorInfo from "@/components/SubsiDiariesPage/InvestorInfo/InvestorInfo";
+import ForShareholders from "@/components/SubsiDiariesPage/ForShareholders/ForShareholders"
 
 export const metadata: Metadata = {
   title: "Subsidiaries | Idream",
@@ -15,8 +16,9 @@ export default function SubsidiariesPage() {
     <>
       <SubsidiariesHero />
       <GroupCompanies/>
-      <FinancialResults/>
+      {/* <FinancialResults/> */}
       <InvestorInfo/>
+      <ForShareholders/>
     </>
   );
 }

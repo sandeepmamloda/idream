@@ -1,16 +1,24 @@
 /* =========================================================
    OUR GROUP COMPANIES (Subsidiaries page)
    Design frame: 1728 wide, 100px sides, light-blue band
-   Cards: 748 × 390, gap 32, radius 16, padding 40 / 42, inner gap 22
+   Row 1: two cards side by side (gap 32, radius 16)
+          left  → dark ETUNNEL card (padding 40 / 42)
+          right → white "How the acquisition was made" card
+                  (stats, note, regulatory milestone timeline)
+   Row 2: full-width white "Corporate Information" card
    Breakpoints: ≤1440 | ≤1024 | ≤900 (cards stack) | ≤600 | ≤360
    ========================================================= */
 
 .section {
   --ink: #101828;
+  --ink-strong: #141414;
   --muted: #4a5565;
   --soft: #cdd5e3;
   --band-bg: #ebf5ff;
   --dark-card: #111827;
+  --blue: #2b75ff;
+  --navy: #26468f;
+  --label-red: #a3201f;
   --font: var(--font-inter), "Inter", sans-serif;
 
   background: var(--band-bg);
@@ -63,7 +71,7 @@
   color: var(--ink);
 }
 
-/* ─── Cards ───────────────────────────────────────────── */
+/* ─── Card grid ───────────────────────────────────────── */
 .cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -76,7 +84,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 22px;
-  min-height: 390px;
   padding: 40px 42px;
   border-radius: 16px;
   box-sizing: border-box;
@@ -92,6 +99,7 @@
   background: #ffffff;
 }
 
+/* ─── Left: dark company card ─────────────────────────── */
 /* Pill badge: padding 7 / 14 */
 .badge {
   display: inline-flex;
@@ -104,16 +112,8 @@
   line-height: 18px;
   letter-spacing: 1px;
   text-transform: uppercase;
-}
-
-.cardDark .badge {
   background: #233555;
   color: #8db5ff;
-}
-
-.cardLight .badge {
-  background: #f8ece8;
-  color: #962323;
 }
 
 .name {
@@ -123,14 +123,7 @@
   font-size: clamp(26px, 21px + 0.85vw, 36px);
   line-height: 1.22;
   letter-spacing: 0;
-}
-
-.cardDark .name {
   color: #ffffff;
-}
-
-.cardLight .name {
-  color: var(--ink);
 }
 
 .description {
@@ -139,33 +132,18 @@
   font-weight: 400;
   font-size: clamp(16px, 14.5px + 0.35vw, 20px);
   line-height: 1.5;
-}
-
-.cardDark .description {
   color: var(--soft);
 }
 
-.cardLight .description {
-  color: var(--muted);
-}
-
-/* Divider + label/value — pushed to the bottom so both cards line up */
+/* Divider + Headquarters block (sits right under the description) */
 .meta {
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin: auto 0 0;
+  gap: 8px;
+  margin: 2px 0 0;
   padding-top: 24px;
-  border-top: 1px solid;
-}
-
-.cardDark .meta {
-  border-top-color: rgba(141, 181, 255, 0.2);
-}
-
-.cardLight .meta {
-  border-top-color: rgba(16, 24, 40, 0.1);
+  border-top: 1px solid rgba(141, 181, 255, 0.2);
 }
 
 .metaLabel {
@@ -174,30 +152,284 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 22px;
-}
-
-.cardDark .metaLabel {
   color: var(--soft);
-}
-
-.cardLight .metaLabel {
-  color: var(--muted);
 }
 
 .metaValue {
   margin: 0;
-  font-family: var(--font);
-  font-weight: 600;
-  font-size: clamp(18px, 17.3px + 0.2vw, 20px);
-  line-height: 28px;
 }
 
-.cardDark .metaValue {
+.address {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-style: normal; /* <address> is italic by default */
+  font-weight: 500;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.4;
   color: #ffffff;
 }
 
-.cardLight .metaValue {
-  color: var(--ink);
+.address b {
+  font-weight: 700;
+}
+
+.metaLink {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.metaLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.metaLink:focus-visible {
+  outline: 2px solid #8db5ff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ─── Right: acquisition card ─────────────────────────── */
+.cardAcquisition {
+  gap: 0;
+  padding: clamp(20px, 1.6vw, 28px) clamp(18px, 1.3vw, 22px);
+}
+
+.acqLabel {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+  color: var(--label-red);
+}
+
+.acqTitle {
+  margin: 10px 0 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(20px, 17px + 0.4vw, 24px);
+  line-height: 1.3;
+  color: var(--ink-strong);
+}
+
+.stats {
+  align-self: stretch;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.statBox {
+  padding: 14px 14px 12px;
+  border-radius: 8px;
+  background: #eaf4ff;
+}
+
+.statValue {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(28px, 22px + 0.8vw, 36px);
+  line-height: 1.1;
+  color: var(--ink-strong);
+}
+
+.statValueSmall {
+  font-size: clamp(18px, 16px + 0.25vw, 20px);
+  line-height: 1.2;
+}
+
+.statCaption {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink-strong);
+}
+
+.swapIcon {
+  color: var(--ink-strong);
+  margin-bottom: 2px;
+}
+
+.acqNote {
+  margin: 14px 0 0;
+  max-width: 54em;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-strong);
+}
+
+/* Divider + milestones */
+.milestones {
+  align-self: stretch;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-strong);
+}
+
+.timeline {
+  list-style: none;
+  margin: clamp(24px, 2.4vw, 40px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Each item: dot on the left, line running down to the next dot */
+.milestone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 25px;
+}
+
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.milestone:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5.5px;
+  top: 14px;
+  bottom: -18px; /* reaches the next dot */
+  width: 1px;
+  background: #6b7280;
+}
+
+.milestoneDate {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--ink-strong);
+}
+
+.milestoneTitle {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(18px, 16px + 0.25vw, 20px);
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.milestoneText {
+  max-width: 30em;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(14px, 13px + 0.15vw, 16px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ─── Bottom: corporate information card ─────────────── */
+.cardInfo {
+  grid-column: 1 / -1;
+  gap: 0;
+  align-items: stretch;
+  padding: clamp(22px, 1.6vw, 28px) clamp(18px, 1.3vw, 22px) clamp(16px, 1.2vw, 22px);
+}
+
+.infoName {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(26px, 20px + 0.7vw, 32px);
+  line-height: 1.2;
+  color: var(--blue);
+}
+
+.infoSubtitle {
+  margin: 10px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #9ca3af;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-strong);
+}
+
+.infoList {
+  margin: clamp(20px, 2vw, 40px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 59px;
+}
+
+.infoLabel {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-strong);
+}
+
+.infoValue {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(15px, 14px + 0.15vw, 16px);
+  line-height: 1.4;
+  text-align: right;
+  color: var(--navy);
+}
+
+/* Policy link row */
+.policyRow {
+  margin-top: clamp(12px, 1.2vw, 20px);
+  min-height: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.policyArrow {
+  flex-shrink: 0;
+  color: #e30613;
+  transition: transform 0.3s ease;
+}
+
+.policyRow:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -205,14 +437,22 @@
     transform: translateY(-4px);
     box-shadow: 0 18px 40px rgba(16, 24, 40, 0.1);
   }
+
+  .policyRow:hover .infoLabel {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .policyRow:hover .policyArrow {
+    transform: translate(3px, -3px);
+  }
 }
 
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 1440px) {
-  .card {
+  .cardDark {
     padding: 36px 38px;
-    min-height: 360px;
   }
 }
 
@@ -221,14 +461,9 @@
     gap: 24px;
   }
 
-  .card {
+  .cardDark {
     padding: 30px 30px 32px;
     gap: 18px;
-    min-height: 0;
-  }
-
-  .meta {
-    padding-top: 24px;
   }
 }
 
@@ -237,17 +472,17 @@
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .meta {
-    margin-top: 6px;
-  }
 }
 
 @media (max-width: 600px) {
-  .card {
+  .card,
+  .cardDark {
+    border-radius: 14px;
+  }
+
+  .cardDark {
     padding: 24px 22px 26px;
     gap: 14px;
-    border-radius: 14px;
   }
 
   .badge {
@@ -257,22 +492,45 @@
 
   .meta {
     padding-top: 18px;
-    gap: 3px;
+    gap: 4px;
+  }
+
+  /* stats stack */
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .infoRow {
+    min-height: 48px;
   }
 }
 
 @media (max-width: 360px) {
-  .card {
+  .cardDark {
     padding: 22px 18px 24px;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 0;
+  }
+
+  .infoValue {
+    text-align: left;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card,
+  .policyArrow {
     transition: none;
   }
 
-  .card:hover {
+  .card:hover,
+  .policyRow:hover .policyArrow {
     transform: none;
   }
 }

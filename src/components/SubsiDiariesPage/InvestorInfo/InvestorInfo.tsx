@@ -1,8 +1,35 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import styles from "./InvestorInfo.module.css";
+
+/* ─── Content — change here ───────────────────────────── */
+type Statement = {
+  company: string;
+  document: string;
+  year: string;
+  /* Shown in red while there is no file yet */
+  status: string;
+  /* Add the PDF link here once it's uploaded — the cell becomes a download link */
+  href?: string;
+};
+
+const STATEMENTS: Statement[] = [
+  {
+    company: "ETUNNEL Inc.",
+    document: "Audited financial statements",
+    year: "Year to be confirmed",
+    status: "Document link pending",
+  },
+  {
+    company: "AHA Parks Private Limited",
+    document: "Audited financial statements",
+    year: "FY 2025 - 26",
+    status: "In preparation",
+  },
+];
+
+const COLUMNS = ["Company", "Document", "Financial year", "Availability"] as const;
 
 export default function InvestorInfoCta() {
   const reduce = useReducedMotion();
@@ -28,36 +55,90 @@ export default function InvestorInfoCta() {
   };
 
   return (
-    <section className={styles.section} aria-labelledby="investor-info-cta-heading">
+    <section
+      id="subsidiary-financials"
+      className={styles.section}
+      aria-labelledby="subsidiary-financials-heading"
+    >
       <motion.div
         className={styles.container}
         variants={stagger}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false, amount: 0.3 }}
+        viewport={{ once: false, amount: 0.2 }}
       >
+        {/* ── Header ── */}
         <motion.span className={styles.eyebrow} variants={fadeUp}>
-          For Shareholders
+          Investor Disclosures
         </motion.span>
 
         <motion.h2
-          id="investor-info-cta-heading"
+          id="subsidiary-financials-heading"
           className={styles.heading}
           variants={fadeUp}
         >
-          More investor information
+          Subsidiary Financial Statements
         </motion.h2>
 
         <motion.p className={styles.description} variants={fadeUp}>
-          Find iDream’s annual reports, financial results and corporate
-          governance disclosures.
+          Audited financial statements of each subsidiary, uploaded at least 21 days before
+          the AGM that considers the Company&rsquo;s accounts. Korean-language accounts are
+          provided with an English translation.
         </motion.p>
 
-        <motion.div className={styles.buttonWrap} variants={fadeUp}>
-          {/* Change href if your Investors page uses a different route */}
-          <Link href="/investors" className={styles.button}>
-            Investor Relations
-          </Link>
+        {/* ── Table ── */}
+        <motion.div className={styles.tableWrap} variants={fadeUp}>
+          <table className={styles.table}>
+            <caption className={styles.srOnly}>
+              Audited financial statements of subsidiaries and their availability
+            </caption>
+            <colgroup>
+              <col className={styles.colCompany} />
+              <col className={styles.colDocument} />
+              <col className={styles.colYear} />
+              <col className={styles.colStatus} />
+            </colgroup>
+
+            <thead>
+              <tr>
+                {COLUMNS.map((col) => (
+                  <th key={col} scope="col" className={styles.th}>
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+
+            <tbody>
+              {STATEMENTS.map((row) => (
+                <tr key={row.company} className={styles.row}>
+                  <th scope="row" className={`${styles.td} ${styles.company}`} data-label={COLUMNS[0]}>
+                    {row.company}
+                  </th>
+                  <td className={styles.td} data-label={COLUMNS[1]}>
+                    {row.document}
+                  </td>
+                  <td className={styles.td} data-label={COLUMNS[2]}>
+                    {row.year}
+                  </td>
+                  <td className={`${styles.td} ${styles.status}`} data-label={COLUMNS[3]}>
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        className={styles.statusLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Download PDF
+                      </a>
+                    ) : (
+                      row.status
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </motion.div>
       </motion.div>
     </section>

@@ -1,18 +1,24 @@
 /* =========================================================
-   INVESTOR INFO CTA ("More investor information")
-   Same layout as the Transformation CTA:
-   padding 90 / 100, gap 20, centred
-   Breakpoints: ≤1024 | ≤600 | ≤360
+   SUBSIDIARY FINANCIAL STATEMENTS (InvestorInfoCta component)
+   Design frame: 1728 wide, 100px sides, warm grey band
+     header → eyebrow (gradient), heading 48px/500, description 20px
+     table  → 1528 wide, white, radius 16
+              head row light blue, 4 columns
+              (Company / Document / Financial year / Availability)
+   Breakpoints: ≤1024 | ≤768 (rows become cards) | ≤360
    ========================================================= */
 
 .section {
   --ink: #101828;
+  --ink-strong: #141414;
   --muted: #4a5565;
-  --blue: #016ad2;
+  --head-bg: #eaf4ff;
+  --red: #a3201f;
+  --blue: #2b75ff;
   --font: var(--font-inter), "Inter", sans-serif;
 
-  background: #ffffff;
-  padding: clamp(60px, 44px + 2.6vw, 90px) 0;
+  background: #f7f6f4;
+  padding: clamp(60px, 40px + 3.5vw, 100px) 0;
 }
 
 .container {
@@ -23,24 +29,20 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  text-align: center;
+  align-items: flex-start;
 }
 
-/* Gradient runs across the full 1528px row, so the centred
-   text picks up the purple middle of #466BFF → #F63333 */
+/* ─── Header ──────────────────────────────────────────── */
+/* Gradient spans the 1528px row (left aligned), so this short text stays blue */
 .eyebrow {
-  display: block;
-  width: 100%;
+  display: inline-block;
   font-family: var(--font);
   font-weight: 700;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  /* fixed 1528px gradient, centred — same purple on every screen size */
-  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) center / 1528px 100% no-repeat;
+  background: linear-gradient(90deg, #466bff 0%, #f63333 100%) 0 0 / 1528px 100% no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -48,19 +50,18 @@
 }
 
 .heading {
-  margin: 0;
+  margin: clamp(10px, 0.8vw, 14px) 0 0;
   font-family: var(--font);
   font-weight: 500;
-  font-size: clamp(28px, 21px + 1.35vw, 44px);
-  line-height: 1.18;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.2;
   letter-spacing: 0;
   color: var(--ink);
-  text-wrap: balance;
 }
 
 .description {
-  margin: 0;
-  max-width: 900px; /* one line on desktop, as in the design */
+  max-width: 62em; /* ≈1240px at 20px — two lines like the design */
+  margin: clamp(8px, 0.6vw, 12px) 0 0;
   font-family: var(--font);
   font-weight: 400;
   font-size: clamp(16px, 14.5px + 0.35vw, 20px);
@@ -68,113 +69,196 @@
   color: var(--muted);
 }
 
-/* Wrapper — full width on very small screens so the button can stretch */
-.buttonWrap {
-  display: flex;
-  justify-content: center;
+/* ─── Table ───────────────────────────────────────────── */
+.tableWrap {
+  width: 100%;
+  margin-top: clamp(28px, 20px + 1.6vw, 44px);
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
 }
 
-/* 63px pill, padding 12 / 48 */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-height: 63px;
-  padding: 12px 48px;
-  border-radius: 72px;
-  background: var(--blue);
-  color: #ffffff;
-  text-decoration: none;
-  white-space: nowrap;
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
 
+/* Column widths from the design (314 / 492 / 309 / 413 of 1528) */
+.colCompany {
+  width: 20.5%;
+}
+
+.colDocument {
+  width: 32.2%;
+}
+
+.colYear {
+  width: 20.2%;
+}
+
+.colStatus {
+  width: 27.1%;
+}
+
+.th {
+  height: 62px;
+  padding: 0 clamp(16px, 1.85vw, 32px);
+  background: var(--head-bg);
   font-family: var(--font);
   font-weight: 600;
-  font-size: clamp(18px, 16.5px + 0.35vw, 24px);
-  line-height: 39px;
-  letter-spacing: 0;
-
-  box-shadow:
-    -0.5px -0.5px 0 0 rgba(1, 106, 210, 0.686),
-    14px 14px 21.21px -3.75px rgba(1, 106, 210, 0.2),
-    5.9px 5.9px 8.35px -3px rgba(1, 106, 210, 0.192),
-    2.66px 2.66px 3.76px -2.25px rgba(1, 106, 210, 0.23),
-    1.21px 1.21px 1.71px -1.5px rgba(1, 106, 210, 0.247),
-    0.44px 0.44px 0.63px -0.75px rgba(1, 106, 210, 0.26),
-    inset -1px -1px 1px 0 rgba(1, 106, 210, 0.23),
-    inset 1px 1px 1px 0 rgba(83, 172, 245, 0.7);
-
-  transition:
-    transform 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.3s ease;
-  -webkit-tap-highlight-color: transparent;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--ink-strong);
 }
 
-.button:focus-visible {
+.td {
+  height: 82px;
+  padding: 12px clamp(16px, 1.85vw, 32px);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(15px, 14px + 0.25vw, 18px);
+  line-height: 1.4;
+  text-align: left;
+  vertical-align: middle;
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+
+.company {
+  font-weight: 600;
+}
+
+.status {
+  color: var(--red);
+}
+
+.statusLink {
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.statusLink:focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: 4px;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-.button:active {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .button:hover {
-    background: #0160c0;
-    transform: translateY(-2px);
-    box-shadow:
-      -0.5px -0.5px 0 0 rgba(1, 106, 210, 0.686),
-      18px 18px 28px -4px rgba(1, 106, 210, 0.26),
-      6px 6px 10px -3px rgba(1, 106, 210, 0.22),
-      inset -1px -1px 1px 0 rgba(1, 106, 210, 0.23),
-      inset 1px 1px 1px 0 rgba(83, 172, 245, 0.7);
-  }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 1024px) {
-  .container {
-    gap: 16px;
+  .colCompany {
+    width: 24%;
   }
 
-  .button {
-    margin-top: 4px;
+  .colDocument {
+    width: 28%;
+  }
+
+  .colYear {
+    width: 22%;
+  }
+
+  .colStatus {
+    width: 26%;
+  }
+
+  .td {
+    height: 72px;
   }
 }
 
-@media (max-width: 600px) {
-  .container {
-    gap: 14px;
+/* Phones & small tablets: each row becomes a small card,
+   column names appear as labels inside it */
+@media (max-width: 768px) {
+  .tableWrap {
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
   }
 
-  .button {
-    min-height: 54px;
-    padding: 10px 36px;
-    line-height: 1.3;
+  .table,
+  .table tbody,
+  .row,
+  .td {
+    display: block;
+    width: 100%;
+  }
+
+  .table colgroup,
+  .table thead {
+    display: none;
+  }
+
+  .row {
+    padding: 8px 18px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-sizing: border-box;
+  }
+
+  .row:last-child {
+    margin-bottom: 0;
+  }
+
+  .td {
+    height: auto;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    text-align: right;
+    box-sizing: border-box;
+  }
+
+  .td + .td {
+    border-top: 1px solid rgba(16, 24, 40, 0.06);
+  }
+
+  .td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  /* company name as the card title */
+  .company {
+    display: block;
+    text-align: left;
+    font-size: 17px;
+    padding-top: 12px;
+  }
+
+  .company::before {
+    display: none;
   }
 }
 
 @media (max-width: 360px) {
-  .buttonWrap {
-    width: 100%;
-  }
-
-  .button {
-    width: 100%;
-    padding-inline: 24px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button {
-    transition: none;
-  }
-
-  .button:hover,
-  .button:active {
-    transform: none;
+  .td {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
   }
 }

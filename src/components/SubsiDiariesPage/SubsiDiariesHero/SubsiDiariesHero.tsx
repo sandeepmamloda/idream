@@ -46,7 +46,7 @@ export default function SubsidiariesHero() {
         >
           <div className={styles.introLeft}>
             <motion.span className={styles.eyebrow} variants={fadeUp}>
-              Group Structure
+              GROUP STRUCTURE
             </motion.span>
             <motion.h1
               id="subsidiaries-heading"
@@ -59,9 +59,7 @@ export default function SubsidiariesHero() {
 
           <div className={styles.introRight}>
             <motion.p className={styles.introText} variants={fadeUp}>
-              Meet ETUNNEL Inc., iDream’s wholly owned subsidiary in the
-              Republic of Korea, and learn about the proposed Etunnel
-              Technologies Limited.
+              Meet ETUNNEL Inc.,iDream's subsidiary in the Republic of Korea.
             </motion.p>
 
             <motion.nav
@@ -76,7 +74,7 @@ export default function SubsidiariesHero() {
                 /
               </span>
               <Link href="#financial-statements" className={styles.jumpLink}>
-                Subsidiary Financial Statements
+                 Subsidiary Financial Statements
               </Link>
             </motion.nav>
           </div>

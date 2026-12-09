@@ -18,7 +18,7 @@ const CLEAR = "transform,opacity,visibility";
 const EASE = "expo.out";
 
 /* ─── Contact links — change here ─────────────────────── */
-const INVESTOR_EMAIL = "investors@idreamfilm.com"; // TODO: confirm the real address
+const INVESTOR_EMAIL = "investor.relations@idreamfilminfra.in"; // TODO: confirm the real address
 const INVESTOR_PAGE = "/investors";
 
 /* ─── Tabs & their panels ─────────────────────────────── */

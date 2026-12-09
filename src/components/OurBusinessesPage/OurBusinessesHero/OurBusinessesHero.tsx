@@ -12,35 +12,37 @@ const displaySerif = Instrument_Serif({
   weight: "400",
   display: "swap",
 });
-
 /* ─── Content ─────────────────────────────────────────── */
 const BUSINESSES = [
   {
     id: "film-infrastructure",
     theme: "light" as const,
-    eyebrow: "Heritage Business",
+    eyebrow: "SEGMENT 1",
     title: "Film Infrastructure",
     description:
-      "iDream’s film and media business has its roots in Mumbai, where it provided production facilities and equipment through a leasing model.",
+      "iDream's business interests span film and entertainment infrastructure, covering film production, distribution, exhibition, digital content and studio operations. Its broader business scope also extends to amusement parks, theatres and entertainment facilities. The Film Infrastructure segment is currently under development, as the Company explores opportunities across these diverse business areas.",
     points: [
-      "Sound stages and equipment rental",
-      "Editing suites and technical support",
+      "Film production, distribution and exhibition",
+      "Digital content and studio operations",
+      "Amusement parks, theatres and entertainment facilities"
     ],
-    image: "/images/business-film.jpg",
+    image: "/images/our-bussinesses/film-infrastructure.jpg",
     imageAlt: "Film crew working on a production set",
   },
   {
     id: "technology-security",
     theme: "dark" as const,
-    eyebrow: "Technology Business",
-    title: "Technology & Security Solutions (ETUNNEL)",
+    eyebrow: "TECHNOLOGY BUSINESS",
+    title: "Technology & Security Solutions (through ETUNNEL Inc.)",
     description:
-      "ETUNNEL develops biometric identity and access solutions powered by P2N2, its proprietary AI engine that combines multiple biometric signals.",
+      `Through its subsidiary, ETUNNEL Inc., based in Seoul, South Korea, iDream has expanded into biometric authentication and digital security solutions. It develops and supplies a "Total Security Solution" across physical and cyber security.`,
     points: [
-      "Physical and digital access",
-      "Biometric credentials and technology licensing",
+      "Finger vein authentication devices and card readers",
+      "Biometric login solutions and DocStory",
+      "Fingerprint-enabled smart ID cards",
+      "Multimodal identity verificationsystems"
     ],
-    image: "/images/business-etunnel.jpg",
+    image: "/images/our-bussinesses/technology-and-security-solutions.jpg",
     imageAlt: "Glowing digital fingerprint on a fingertip",
   },
 ];
@@ -83,7 +85,7 @@ export default function BusinessOverview() {
           >
             <div className={styles.introLeft}>
               <motion.span className={styles.eyebrow} variants={fadeUp}>
-                Business Segments
+                BUSINESS SEGMENTS
               </motion.span>
               <motion.h1
                 id="our-businesses-heading"
@@ -96,9 +98,12 @@ export default function BusinessOverview() {
 
             <div className={styles.introRight}>
               <motion.p className={styles.introText} variants={fadeUp}>
-                iDream’s roots are in film and media infrastructure. Today,
-                ETUNNEL brings biometric identity and security technology to
-                the business.
+                The Company operates
+                in two segments: Film
+                Infrastructure, and
+                Technology & Security
+                Solutions through its subsidiary ETUNNEL
+                Inc.
               </motion.p>
 
               <motion.nav
@@ -110,10 +115,10 @@ export default function BusinessOverview() {
                   Film Infrastructure
                 </Link>
                 <span className={styles.jumpDivider} aria-hidden="true">
-                  /
+                   / 
                 </span>
                 <Link href="#technology-security" className={styles.jumpLink}>
-                  Technology &amp; Security Solutions
+                   Technology & Security Solutions
                 </Link>
               </motion.nav>
             </div>
@@ -136,7 +141,7 @@ export default function BusinessOverview() {
                 Our Business Segments
               </motion.span>
               <motion.h2 className={styles.segmentsHeading} variants={fadeUp}>
-                Film infrastructure and biometric security
+                Film Infrastructure and Technology & Security Solutions
               </motion.h2>
             </motion.div>
 

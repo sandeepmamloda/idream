@@ -24,9 +24,9 @@ export default function Home() {
       <OurSubsidary/>
       <TechnologyMoat/>
       <BusinessSegments />
-      <StrategicInterventions />
-      <Statistics />
-      <StrategicRealignment />
+      {/* <StrategicInterventions /> */}
+      {/* <Statistics /> */}
+      {/* <StrategicRealignment /> */}
       <InvestorRelations />
       {/* <CTABanner /> */}
       {/* <Careers /> */}

@@ -1,7 +1,9 @@
 /* =========================================================
    ABOUT / PIONEERING SECTION
    Design frame: 1728 wide → 1528 content (100px side padding)
-   Breakpoints: ≤1440 | ≤1280 | ≤1024 (tablet grid) | ≤900 | ≤768 (slider) | ≤480 | ≤360
+   Breakpoints: ≤1440 | ≤1280 | ≤1024 (tablet) | ≤900 | ≤768 (slider) | ≤480 | ≤360
+   Grid is auto-fit: 1 item = full width, 2 = halves, 3 = thirds,
+   and it wraps on its own when a column would get narrower than --grid-min.
    ========================================================= */
 
 .section {
@@ -29,19 +31,20 @@
   flex-direction: column;
 }
 
-/* ─── Intro ───────────────────────────────────────────── */
+/* ─── Intro (stacked: eyebrow → heading → line → description) ── */
 .intro {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
-  gap: clamp(24px, 4vw, 80px);
+  gap: clamp(20px, 12px + 1.6vw, 40px);
 }
 
 .introLeft {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  flex: 0 1 894px;
+  width: 100%;
+  max-width: 894px;
   min-width: 0;
 }
 
@@ -80,9 +83,8 @@
 }
 
 .description {
-  flex: 0 1 496px;
-  max-width: 496px;
-  margin: clamp(0px, 1.6vw, 30px) 0 0;
+  max-width: 52em; /* ≈1250px at 24px — 4 lines like the design */
+  margin: 0;
   font-family: var(--font);
   font-weight: 500;
   font-size: clamp(16px, 13.8px + 0.6vw, 24px);
@@ -126,7 +128,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 400px;
+  max-width: 600px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -154,26 +156,16 @@
   background: var(--dot);
 }
 
-/* ─── Image / text grid ───────────────────────────────── */
+/* ─── Image / text grid (dynamic) ─────────────────────── */
 .grid {
+  --grid-min: 320px; /* narrowest a column may get before items wrap */
+
   margin-top: clamp(28px, 16px + 1.6vw, 41px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-areas: "who center report";
+  /* auto-fit collapses empty tracks, so the items always share the full width */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min)), 1fr));
   gap: 20px;
   align-items: stretch;
-}
-
-.areaWho {
-  grid-area: who;
-}
-
-.areaCenter {
-  grid-area: center;
-}
-
-.areaReport {
-  grid-area: report;
 }
 
 .column {
@@ -217,7 +209,7 @@
 }
 
 .cardTextNarrow {
-  max-width: 11.5em; /* "2026 Strategic / Realignment investor / deck / report" */
+  max-width: 13em; /* "2026 Strategic / Realignment investor / deck / report" */
 }
 
 .reportHeader {
@@ -388,6 +380,10 @@
 }
 
 @media (max-width: 1280px) {
+  .description {
+    max-width: none;
+  }
+
   .highlightCard {
     min-height: 280px;
     padding: 28px;
@@ -395,32 +391,10 @@
   }
 }
 
-/* Tablet: intro stacks, grid → big card on top + 2 columns */
+/* Tablet: a centre (image) card takes its own full row above the others */
 @media (max-width: 1024px) {
-  .intro {
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .introLeft {
-    flex-basis: auto;
-    width: 100%;
-  }
-
-  .description {
-    flex-basis: auto;
-    max-width: 640px;
-    margin-top: 0;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "center center"
-      "who report";
-  }
-
-  .cardCenter {
+  .grid > .cardCenter {
+    grid-column: 1 / -1;
     min-height: 0;
     aspect-ratio: 16 / 9;
   }

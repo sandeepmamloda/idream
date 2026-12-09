@@ -13,28 +13,28 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const CLEAR = "transform,opacity,visibility";
 
 /* ─── Content ─────────────────────────────────────────── */
-const HEADING = "The P2N2 Engine — A Real Moat in a Noisy Market";
+const HEADING = "P2N2 Core Technology · ETUNNEL's products combine advanced biometric recognition with secure and convenient digital access.";
 
 const MODALITIES = [
   {
     no: "01",
-    title: "Fingerprint",
-    text: "Industry-standard reliability with eTunnel's proprietary secure anti-spoof layer.",
+    title: "Finger vein authentication devices",
+    text: "For secure access, identity verification and authentication across enterprise and government environments.",
   },
   {
     no: "02",
-    title: "Vein",
-    text: "Subdermal biometric map — virtually impossible to forge, duplicate, or photograph.",
+    title: "Biometric login solutions",
+    text: "For secure access, identity verification and authentication across enterprise and government environments.",
   },
   {
     no: "03",
-    title: "Iris",
-    text: "High-confidence one-shot identification at distance, fully operational even with masks.",
+    title: "Fingerprint-enabled smart ID cards and card readers",
+    text: "For secure access, identity verification and authentication across enterprise and government environments.",
   },
   {
     no: "04",
-    title: "Face",
-    text: "Liveness-checked facial recognition fused dynamically with secondary modalities.",
+    title: "Multimodal identity verification systems.",
+    text: "For secure access, identity verification and authentication across enterprise and government environments.",
   },
 ];
 
@@ -234,7 +234,7 @@ export default function TechnologyMoat() {
           {/* ── Header block ── */}
           <header ref={headerRef} className={styles.header}>
             <span className={styles.eyebrow} data-tm="eyebrow">
-              Proprietary Moat
+              P2N2 Core Technology
             </span>
 
             <h2 id="technology-heading" className={styles.heading} aria-label={HEADING}>
@@ -253,8 +253,7 @@ export default function TechnologyMoat() {
             <span className={styles.underline} data-tm="line" aria-hidden="true" />
 
             <p className={styles.description} data-tm="desc">
-              Most biometric vendors do one modality well. eTunnel fuses four —
-              and ships it inside locks, terminals and ID cards.
+              Most biometric vendors do one modality well. eTunnel fuses four — and ships it inside locks, terminals and ID cards.
             </p>
           </header>
 

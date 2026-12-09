@@ -1,0 +1,139 @@
+/* =========================================================
+   INTRODUCTION SECTION
+   Design frame: 1728 wide → 1528 content (100px side padding)
+   Layout: heading + gradient line, paragraph 1 left-aligned,
+           paragraph 2 pushed right and right-aligned (staggered).
+   Breakpoints: ≤1280 | ≤1024 | ≤768 (both paragraphs left) | ≤480 | ≤360
+   ========================================================= */
+
+.section {
+  --ink: #101828;
+  --text: #1a1a1a;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  padding: clamp(60px, 40px + 3.5vw, 100px) 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+}
+
+/* ─── Heading + gradient line ─────────────────────────── */
+.headingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 20px + 1.6vw, 48px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* Word slides up out of this mask */
+.headingMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.headingWord {
+  display: inline-block;
+}
+
+/* Blue → red line (same as About section) */
+.underline {
+  display: block;
+  width: min(830px, 100%);
+  height: 3px;
+  margin-top: clamp(10px, 1vw, 16px);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2b75ff 0%, #8a3fa0 55%, #e30613 100%);
+  transform-origin: left center;
+}
+
+/* ─── Paragraphs ──────────────────────────────────────── */
+.body {
+  margin-top: clamp(32px, 16px + 3vw, 60px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 16px + 2.2vw, 58px);
+}
+
+.para {
+  margin: 0;
+  max-width: 41em; /* ≈1240px at 32px — matches the design line breaks */
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(17px, 12px + 1.16vw, 32px);
+  line-height: 1.375;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.paraLeft {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.paraRight {
+  align-self: flex-end;
+  text-align: right;
+}
+
+/* "|" separators in the scrip line — a touch lighter */
+.sep {
+  color: rgba(26, 26, 26, 0.55);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1280px) {
+  .para {
+    max-width: 44em;
+  }
+}
+
+@media (max-width: 1024px) {
+  .para {
+    max-width: 46em;
+  }
+}
+
+/* Phones & small tablets: right-aligned text is hard to read when
+   narrow, so both paragraphs become left-aligned and full width. */
+@media (max-width: 768px) {
+  .para,
+  .paraRight {
+    align-self: stretch;
+    max-width: none;
+    text-align: left;
+  }
+
+  .para {
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 360px) {
+  .heading {
+    font-size: 25px;
+  }
+
+  .para {
+    font-size: 16px;
+  }
+}

@@ -9,7 +9,13 @@ import styles from "./Hero.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const HEADING = "From Film Sets to Finger Vein Fingerprints.";
+const HEADING = "iDream Film Infrastructure Company Limited";
+
+/* Bottom news strip — change text / link here */
+const NEWS = {
+  text: "iDream Film Infrastructure acquires ETUNNEL Inc., South Korea",
+  href: "/news-room",
+};
 
 /* Each heading word sits in a clipping "mask" and slides up into view.
    Inline styles so Hero.module.css stays exactly the same. */
@@ -33,6 +39,7 @@ export default function Hero() {
   const mediaWrapRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const newsRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
@@ -119,6 +126,20 @@ export default function Hero() {
               ease: "power2.out",
             },
             0.35
+          )
+
+          // 7. News strip rises from the bottom edge (hero clips it)
+          .fromTo(
+            newsRef.current,
+            { yPercent: 100, autoAlpha: 0 },
+            {
+              yPercent: 0,
+              autoAlpha: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              clearProps: "transform",
+            },
+            0.9
           );
       });
 
@@ -149,7 +170,7 @@ export default function Hero() {
 
       /* ── Reduced motion: just show everything ───────── */
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(containerRef.current, { autoAlpha: 1 });
+        gsap.set([containerRef.current, newsRef.current], { autoAlpha: 1 });
         videoRef.current?.pause();
       });
     },
@@ -196,22 +217,20 @@ export default function Hero() {
             ))}
           </h1>
 
-          <p className={styles.lead} data-hero="text">
+          {/* <p className={styles.lead} data-hero="text">
             From a Mumbai studio house to a Seoul biometric champion.
-          </p>
+          </p> */}
 
           <p className={styles.body} data-hero="text">
-            iDream Film Infrastructure has completed a 100% acquisition of
-            eTunnel Inc., a Seoul-based biometric security pioneer — pivoting a
-            45-year-old listed company into a cross-border identity platform.
+            Building infrastructure for creative industries and trusted digital identity, now with ETUNNEL, Korea’s biometric and data-security specialist.
           </p>
 
           <div className={styles.buttons}>
-            <Link href="#transformation" className={styles.btn} data-hero="btn">
-              Explore the Transformation
+            <Link href="/our-bussinesses" className={styles.btn} data-hero="btn">
+              Our Businesses
             </Link>
 
-            <Link href="#investors" className={styles.btn} data-hero="btn">
+            <Link href="/investors" className={styles.btn} data-hero="btn">
               Investor Relations
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -256,9 +275,33 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* ── Bottom: news strip ── */}
+      <aside
+        ref={newsRef}
+        className={styles.news}
+        style={{ visibility: "hidden" }}
+        aria-label="Latest news"
+      >
+        <div className={styles.newsInner}>
+          <p className={styles.newsText}>{NEWS.text}</p>
+          <Link
+            href="/about"
+            className={styles.newsLink}
+            aria-label={`Read more: ${NEWS.text}`}
+          >
+            <span aria-hidden="true">[</span>
+            Read more
+            <span className={styles.newsArrow} aria-hidden="true">
+              →
+            </span>
+            <span aria-hidden="true">]</span>
+          </Link>
+        </div>
+      </aside>
+
       {/* If JavaScript is off, still show the content */}
       <noscript>
-        <style>{`.${styles.container}{visibility:visible !important}`}</style>
+        <style>{`.${styles.container},.${styles.news}{visibility:visible !important}`}</style>
       </noscript>
     </section>
   );

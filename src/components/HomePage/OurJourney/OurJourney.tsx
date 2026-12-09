@@ -16,30 +16,48 @@ const CLEAR = "transform,opacity,visibility";
 const milestones = [
   {
     icon: "/images/journey-1981.png",
-    year: "1981",
-    label: "Company Incorporation",
-    cardTitle: "Our Mission",
-    description:
-      "To provide cutting-edge infrastructure solutions that empower the film and entertainment industry to create exceptional content and experiences.",
-    borderColorClass: styles.borderBlue,
+    year: "03.10.1981",
+    label: "Incorporated as Softbpo Global Services Limited.",
+    // cardTitle: "Our Mission",
+    // description:
+    //   "To provide cutting-edge infrastructure solutions that empower the film and entertainment industry to create exceptional content and experiences.",
+    // borderColorClass: styles.borderBlue,
+  },
+  {
+    icon: "/images/journey-1981.png",
+    year: "17.12.2009",
+    label: "Renamed iDream Film Infrastructure Company Limited ",
+    // cardTitle: "Our Mission",
+    // description:
+    //   "To provide cutting-edge infrastructure solutions that empower the film and entertainment industry to create exceptional content and experiences.",
+    // borderColorClass: styles.borderBlue,
   },
   {
     icon: "/images/journey-bse.png",
-    year: "BSE Listed",
-    label: "Public Market Success",
-    cardTitle: "Our Vision",
-    description:
-      "To be the most trusted and innovative infrastructure partner for the global entertainment industry, driving growth through strategic excellence.",
-    borderColorClass: styles.borderRed,
+    year: "22.12.2025",
+    label: "Share Purchase Agreement with Northvale Capital Partners",
+    // cardTitle: "Our Vision",
+    // description:
+    //   "To be the most trusted and innovative infrastructure partner for the global entertainment industry, driving growth through strategic excellence.",
+    // borderColorClass: styles.borderRed,
   },
   {
     icon: "/images/journey-2026.png",
-    year: "2026",
-    label: "Strategic Realignment",
-    cardTitle: "Our Values",
-    description:
-      "Excellence, innovation, integrity, and stakeholder value creation form the cornerstone of everything we do.",
-    borderColorClass: styles.borderDarkBlue,
+    year: "21.05.2026",
+    label: "ETUNNEL Inc. becomes a subsidiary",
+    // cardTitle: "Our Values",
+    // description:
+    //   "Excellence, innovation, integrity, and stakeholder value creation form the cornerstone of everything we do.",
+    // borderColorClass: styles.borderDarkBlue,
+  },
+  {
+    icon: "/images/journey-2026.png",
+    year: "24.06.2026",
+    label: "Board and KMP reconstituted",
+    // cardTitle: "Our Values",
+    // description:
+    //   "Excellence, innovation, integrity, and stakeholder value creation form the cornerstone of everything we do.",
+    // borderColorClass: styles.borderDarkBlue,
   },
 ];
 
@@ -173,7 +191,7 @@ export default function OurJourney() {
         {/* Mission Vision Values Cards Row */}
         <div ref={cardsRef} className={styles.cardsRowViewport}>
           <div className={styles.cardsRow}>
-            {milestones.map((item) => (
+            {/* {milestones.map((item) => (
               <div
                 key={item.cardTitle}
                 className={`${styles.card} ${item.borderColorClass}`}
@@ -182,7 +200,7 @@ export default function OurJourney() {
                 <h3 className={styles.cardTitle}>{item.cardTitle}</h3>
                 <p className={styles.cardText}>{item.description}</p>
               </div>
-            ))}
+            ))} */}
           </div>
         </div>
       </div>

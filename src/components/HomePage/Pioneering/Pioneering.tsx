@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,23 +14,22 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const CLEAR = "transform,opacity,visibility";
 
 /* ─── Content ─────────────────────────────────────────── */
-const HEADING = "A 45-Year-Old Listed Company — Reborn as a Biometric Platform";
+const HEADING = "About the Company";
 
 const HIGHLIGHTS = [
   {
-    title: "Before · 2009–2025",
+    title: "BEFORE · 1981–2025",
     points: [
-      "Incorporated 1981 as Softbpo Global Services Ltd.",
-      "Rebranded iDream Film Infrastructure (Dec 2009)",
-      "Asset-light leasing model for the media industry",
+      "Incorporated on 3 October 1981 as Softbpo Global Services Limited",
+      "Name changed to iDream Film Infrastructure Company Limited on 17.12.2009",
     ],
   },
   {
     title: "After · 2026 Onwards",
     points: [
-      "100% acquisition of eTunnel Inc, Seoul — biometric security pioneer",
-      "Proprietary P2N2 AI engine: face, vein, iris & fingerprint",
-      "Cross-border biometric identity platform — Korea, US, Middle East and UN member states",
+      "Promoted by Northvale Capital Partners Pte. Ltd., Singapore",
+      "ETUNNEL Inc., Seoul subsidiary from 21.05.2026",
+      "Biometric authentication and cyber-security for governments and enterprises",
     ],
   },
 ];
@@ -86,7 +85,7 @@ function Recognition({ sizes }: { sizes: string }) {
         <div className={styles.overlayContent}>
           <span className={styles.overlayLabel}>Recognition</span>
           <p className={styles.overlayText}>
-            IDream Recognized as Industry Pioneer
+            iDream Recognized as Industry Pioneer
           </p>
         </div>
         <button type="button" className={styles.overlayArrow} aria-label="Read more">
@@ -124,7 +123,7 @@ function Report({ sizes }: { sizes: string }) {
           </button>
         </div>
         <p className={`${styles.cardText} ${styles.cardTextNarrow}`}>
-          2026 Strategic Realignment investor deck / report
+          Annual Report 2025–26 →
         </p>
       </div>
       <div className={styles.standaloneImageWrap} data-reveal-img>
@@ -139,6 +138,31 @@ function Report({ sizes }: { sizes: string }) {
     </>
   );
 }
+
+/* ─── Grid items ──────────────────────────────────────────
+   Add / remove / reorder items here — the grid adapts on its own:
+   1 item = full width, 2 = halves, 3 = thirds (wraps when narrow).
+   The mobile slider uses this same list.
+   variant "column" → text card + image stacked
+   variant "center" → tall image card with gradient overlay
+   ──────────────────────────────────────────────────────── */
+type GridItem = {
+  key: string;
+  variant: "column" | "center";
+  render: (sizes: string) => ReactNode;
+};
+
+const GRID_ITEMS: GridItem[] = [
+  // { key: "who", variant: "column", render: (s) => <WhoWeAre sizes={s} /> },
+  // { key: "recognition", variant: "center", render: (s) => <Recognition sizes={s} /> },
+  { key: "report", variant: "column", render: (s) => <Report sizes={s} /> },
+];
+
+/* Image `sizes` hint follows the number of columns actually shown */
+const gridCols = Math.max(1, Math.min(GRID_ITEMS.length, 3));
+const GRID_SIZES = `(max-width: 768px) 100vw, (max-width: 1024px) ${
+  gridCols > 1 ? 50 : 100
+}vw, ${Math.round(100 / gridCols)}vw`;
 
 /* ─── Section ─────────────────────────────────────────── */
 export default function Pioneering() {
@@ -236,57 +260,72 @@ export default function Pioneering() {
             );
         }
 
-        /* ── 3. Image grid: columns rise, images wipe in, overlay slides up ── */
+        /* ── 3. Image grid: columns rise, images wipe in, overlay slides up ──
+           Each step only runs if that kind of element exists, so the grid
+           works with any mix / number of items. */
         const grid = gridRef.current;
         if (grid) {
+          const cols = grid.querySelectorAll("[data-grid-col]");
           const imageBlocks = grid.querySelectorAll("[data-reveal-img]");
           const images = grid.querySelectorAll("[data-reveal-img] img");
+          const overlays = grid.querySelectorAll("[data-overlay]");
 
-          gsap
-            .timeline({
-              scrollTrigger: trigger(grid, "top 75%"),
-              defaults: { ease: "power3.out" },
-            })
-            .from(grid.querySelectorAll("[data-grid-col]"), {
-              y: 50,
-              autoAlpha: 0,
-              duration: 0.9,
-              stagger: 0.15,
-              clearProps: CLEAR,
-            })
-            .fromTo(
-              imageBlocks,
-              { clipPath: "inset(100% 0% 0% 0% round 24px)" },
-              {
-                clipPath: "inset(0% 0% 0% 0% round 24px)",
-                duration: 1.1,
-                ease: "power3.inOut",
-                stagger: 0.15,
-                clearProps: "clipPath",
-              },
-              0.15
-            )
-            .from(
-              images,
-              {
-                scale: 1.2,
-                duration: 1.4,
-                ease: "power2.out",
-                stagger: 0.15,
-                clearProps: "transform", // only transform — next/image keeps its own inline styles
-              },
-              0.15
-            )
-            .from(
-              grid.querySelector("[data-overlay]"),
-              {
-                yPercent: 100,
+          if (cols.length) {
+            const tl = gsap
+              .timeline({
+                scrollTrigger: trigger(grid, "top 75%"),
+                defaults: { ease: "power3.out" },
+              })
+              .from(cols, {
+                y: 50,
                 autoAlpha: 0,
-                duration: 0.8,
+                duration: 0.9,
+                stagger: 0.15,
                 clearProps: CLEAR,
-              },
-              "-=0.7"
-            );
+              });
+
+            if (imageBlocks.length) {
+              tl.fromTo(
+                imageBlocks,
+                { clipPath: "inset(100% 0% 0% 0% round 24px)" },
+                {
+                  clipPath: "inset(0% 0% 0% 0% round 24px)",
+                  duration: 1.1,
+                  ease: "power3.inOut",
+                  stagger: 0.15,
+                  clearProps: "clipPath",
+                },
+                0.15
+              );
+            }
+
+            if (images.length) {
+              tl.from(
+                images,
+                {
+                  scale: 1.2,
+                  duration: 1.4,
+                  ease: "power2.out",
+                  stagger: 0.15,
+                  clearProps: "transform", // only transform — next/image keeps its own inline styles
+                },
+                0.15
+              );
+            }
+
+            if (overlays.length) {
+              tl.from(
+                overlays,
+                {
+                  yPercent: 100,
+                  autoAlpha: 0,
+                  duration: 0.8,
+                  clearProps: CLEAR,
+                },
+                "-=0.7"
+              );
+            }
+          }
         }
 
         /* ── 4. Mobile slider (only visible ≤768px) ── */
@@ -340,9 +379,12 @@ export default function Pioneering() {
           </div>
 
           <p className={styles.description} data-intro="desc">
-            New engine. A complete pivot from passive film-infrastructure
-            leasing into one of the world&apos;s fastest-growing security
-            categories.
+            iDream Film Infrastructure Company Limited (formerly Softbpo Global
+            Services Limited) is a public company listed on BSE Limited (Scrip
+            Code: 504375 | Scrip ID: IDREAM | ISIN: INE459E01012). Incorporated
+            on 3&nbsp;October&nbsp;1981, the Company is promoted by Northvale
+            Capital Partners Pte. Ltd., Singapore, a cross-border investment
+            holding group.
           </p>
         </div>
 
@@ -366,45 +408,46 @@ export default function Pioneering() {
           ))}
         </div>
 
-        {/* ── Desktop & tablet grid ── */}
-        <div ref={gridRef} className={styles.grid}>
-          <div className={`${styles.column} ${styles.areaWho}`} data-grid-col>
-            <WhoWeAre sizes="(max-width: 1024px) 50vw, 33vw" />
-          </div>
-
-          <div
-            className={`${styles.cardCenter} ${styles.areaCenter}`}
-            data-grid-col
-            data-reveal-img
-          >
-            <Recognition sizes="(max-width: 1024px) 100vw, 34vw" />
-          </div>
-
-          <div className={`${styles.column} ${styles.areaReport}`} data-grid-col>
-            <Report sizes="(max-width: 1024px) 50vw, 33vw" />
-          </div>
-        </div>
-
-        {/* ── Mobile swipe slider ── */}
-        <div ref={carouselRef} className={styles.carouselViewport}>
-          <div className={styles.carouselTrack}>
-            <div className={styles.slideItem}>
-              <WhoWeAre sizes="100vw" />
-            </div>
-
-            <div className={styles.slideItem}>
-              <div className={styles.cardCenterMobileWrapper}>
-                <div className={styles.cardCenter}>
-                  <Recognition sizes="100vw" />
+        {/* ── Desktop & tablet grid (auto-fit: fills the width with any count) ── */}
+        {GRID_ITEMS.length > 0 && (
+          <div ref={gridRef} className={styles.grid}>
+            {GRID_ITEMS.map((item) =>
+              item.variant === "center" ? (
+                <div
+                  key={item.key}
+                  className={styles.cardCenter}
+                  data-grid-col
+                  data-reveal-img
+                >
+                  {item.render(GRID_SIZES)}
                 </div>
-              </div>
-            </div>
+              ) : (
+                <div key={item.key} className={styles.column} data-grid-col>
+                  {item.render(GRID_SIZES)}
+                </div>
+              )
+            )}
+          </div>
+        )}
 
-            <div className={styles.slideItem}>
-              <Report sizes="100vw" />
+        {/* ── Mobile swipe slider (same items) ── */}
+        {GRID_ITEMS.length > 0 && (
+          <div ref={carouselRef} className={styles.carouselViewport}>
+            <div className={styles.carouselTrack}>
+              {GRID_ITEMS.map((item) => (
+                <div key={item.key} className={styles.slideItem}>
+                  {item.variant === "center" ? (
+                    <div className={styles.cardCenterMobileWrapper}>
+                      <div className={styles.cardCenter}>{item.render("100vw")}</div>
+                    </div>
+                  ) : (
+                    item.render("100vw")
+                  )}
+                </div>
+              ))}
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

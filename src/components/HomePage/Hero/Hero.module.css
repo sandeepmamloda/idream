@@ -3,6 +3,8 @@
    Design frame: 1728 × 1117
    Breakpoints: ≥1729 | ≤1440 | ≤1280 | ≤1024 (stack) | ≤768 | ≤600 | ≤480 | ≤360
    + short-landscape phones + hover/touch + reduced motion
+   Bottom news strip sits in normal flow under the grid, so it can
+   never overlap the content (even when its text wraps on phones).
    Sizes use clamp() so they scale smoothly between breakpoints.
    ========================================================= */
 
@@ -24,6 +26,7 @@
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
+  flex-direction: column; /* grid on top, news strip pinned to the bottom */
   align-items: center;
   overflow: hidden;
   background: var(--hero-bg);
@@ -60,6 +63,7 @@
   width: 100%;
   max-width: 1728px;
   margin-inline: auto;
+  margin-block: auto; /* vertically centred in the space above the strip */
   padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
   box-sizing: border-box;
 
@@ -227,6 +231,88 @@
   object-position: center;
 }
 
+/* ─── Bottom: news strip ─────────────────────────────── */
+.news {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.03);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-image-slice: 1;
+   box-shadow:
+    -1px 3px 6px 0px rgba(0, 0, 0, 0.08),
+    -3px 11px 11px 0px rgba(0, 0, 0, 0.07),
+    -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
+    -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
+    -20px 68px 20px 0px rgba(0, 0, 0, 0);
+}
+
+.newsInner {
+  width: 100%;
+  max-width: 1728px;
+  margin-inline: auto;
+  padding: clamp(10px, 6px + 0.5vw, 16px) var(--pad-x);
+  box-sizing: border-box;
+  
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+
+}
+
+.newsText,
+.newsLink {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-weight: 500;
+  font-size: clamp(12px, 10.4px + 0.33vw, 16px);
+  line-height: 1.35;
+}
+
+.newsText {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #14306f;
+}
+
+.newsLink {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  color: var(--hero-blue);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.newsArrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.newsLink:focus-visible {
+  outline: 2px solid var(--hero-blue);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .newsLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .newsLink:hover .newsArrow {
+    transform: translateX(3px);
+  }
+}
+
 /* ================= RESPONSIVE ================= */
 
 /* Desktop: both buttons always on ONE row.
@@ -354,6 +440,13 @@
   .body {
     max-width: none;
   }
+
+  /* News strip: text on top, link below */
+  .newsInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
 }
 
 /* Small phones */
@@ -408,13 +501,15 @@
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .arrowIcon {
+  .arrowIcon,
+  .newsArrow {
     transition: none;
   }
 
   .btn:hover,
   .btn:active,
-  .btn:hover .arrowIcon {
+  .btn:hover .arrowIcon,
+  .newsLink:hover .newsArrow {
     transform: none;
   }
 }

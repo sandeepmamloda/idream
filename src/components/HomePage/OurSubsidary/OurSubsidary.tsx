@@ -4,7 +4,7 @@ import { useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import styles from "./GlobalExpentions.module.css";
+import styles from "./OurSubsidary.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -13,30 +13,30 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const CLEAR = "transform,opacity,visibility";
 
 /* ─── Content ─────────────────────────────────────────── */
-const HEADING = "Meet eTunnel — Korea's Biometric Quiet Champion";
+const HEADING = "ETUNNEL Inc., Republic of Korea · Biometric authentication and cyber-security software.";
 
 const PROFILE = [
-  { label: "Headquarters", value: "Seoul, South Korea" },
-  { label: "Founded", value: "2021" },
-  { label: "CEO", value: "Yungkug Kim" },
-  { label: "Category", value: "Biometric security · vein + multimodal AI" },
-  { label: "Product Range", value: "Door locks · PC logon · ID smart cards" },
-  { label: "Reach", value: "Korea, US, Middle East (incl. UAE expansion)" },
-  { label: "Marquee Client", value: "ITU (UN) — 193 member nations" },
+  { label: "Headquarters", value: "#1011–1015, Building C, H Business Park, 26 Beopwon-ro 9-gil, Songpa-gu, Seoul 05836" },
+  { label: "Status:", value: "Subsidiary from 21.05.2026 " },
+  { label: "Business:", value: "Biometric authentication & cybersecurity" },
+  { label: "Products:", value: "Finger vein devices " },
+  { label: "Biometric PC Log-on", value: "Fingerprint smart ID cards · Card readers · DocStory" },
+  { label: " Website:", value: "www.etunnel.net." },
+  // { label: "Marquee Client", value: "ITU (UN) — 193 member nations" },
 ];
 
 const HIGHLIGHTS = [
   {
     tone: "red" as const,
-    eyebrow: "Featured Highlight",
-    title: "P2N2 AI Engine",
-    text: "Proprietary multi-modal biometric recognition: face, palm vein, iris, fingerprint — in a single fused model.",
+    eyebrow: "FEATURED HIGHLIGHT",
+    title: "P2N2 core technology",
+    text: "combining advanced biometric recognition with secure and convenient digital access.",
   },
   {
     tone: "blue" as const,
-    eyebrow: "Featured Highlight",
-    title: "United Nations / ITU",
-    text: "5-year supply contract for biometric smart cards across UN agencies, 1M end-users.",
+    eyebrow: "Certifications:",
+    title: "Mastercard BSOC (2022) for the fingerprint card",
+    text: "KISA fingerprint performance certification · ISO 9001:2015NIS Security Function Verification for DocStory. ETUNNEL has supplied fingerprint smart cards to the International Telecommunication Union (ITU), Geneva.",
   },
 ];
 
@@ -188,7 +188,7 @@ export default function GlobalExpansion() {
           {/* ── Header block ── */}
           <header ref={headerRef} className={styles.header}>
             <span className={styles.eyebrow} data-ge="eyebrow">
-              Global Expansion
+              Our Subsidiary
             </span>
 
             <h2 id="etunnel-heading" className={styles.heading} aria-label={HEADING}>
@@ -207,8 +207,7 @@ export default function GlobalExpansion() {
             <span className={styles.underline} data-ge="line" aria-hidden="true" />
 
             <p className={styles.description} data-ge="desc">
-              Seoul-headquartered. Founded 2021. UN-grade contracts. Already
-              expanding into the US and Middle East.
+              Seoul-headquartered. Founded 2021. UN-grade contracts. Already expanding into the US and Middle East.
             </p>
           </header>
 

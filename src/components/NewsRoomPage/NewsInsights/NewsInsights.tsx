@@ -7,23 +7,23 @@ import styles from "./NewsInsights.module.css";
 /* ─── Content ─────────────────────────────────────────── */
 const ARTICLES = [
   {
-    category: "Company Background",
-    title: "iDream’s roots in film production",
-    text: "iDream began in film and media infrastructure, providing production facilities and equipment through a leasing model. That heritage is the starting point for its shift into biometric identity.",
+    category: "COMPANY BACKGROUND",
+    title: "Two segments, one company",
+    text: "iDream operates in Film Infrastructure, currently under development, and in Technology & Security Solutions through ETUNNEL Inc.",
     image: "/images/news-room/company-background.jpg",
     imageAlt: "Film crew working on a production set",
   },
   {
-    category: "Technology Explainer",
-    title: "How multimodal biometrics works",
-    text: "ETUNNEL’s P2N2 engine brings face, vein, iris and fingerprint recognition together. Instead of relying on one type of biometric signal, the engine can combine several.",
+    category: "TECHNOLOGY EXPLAINER",
+    title: "P2N2 core technology",
+    text: "ETUNNEL's products combine advanced biometric recognition with secure and convenient digital access.",
     image: "/images/news-room/technology-explainer.jpg",
     imageAlt: "Biometric smart lock on a wooden door",
   },
   {
-    category: "Product Spotlight",
-    title: "Biometrics beyond the door",
-    text: "Biometrics can secure more than a building entrance. ETUNNEL’s product range spans smart locks, devices for secure computer sign-in and biometric ID cards.",
+    category: "PRODUCT SPOTLIGHT",
+    title: "From finger vein to DocStory",
+    text: "ETUNNEL's range spans finger vein authentication, fingerprint smart cards, Biometric PC Log-on and DocStory endpoint and data access control.",
     image: "/images/news-room/product-spotlight.jpg",
     imageAlt: "Biometric ID smart card with fingerprint sensor",
   },
@@ -69,18 +69,17 @@ export default function NewsInsights() {
           viewport={viewport}
         >
           <motion.span className={styles.eyebrow} variants={fadeUp}>
-            The Stories Behind the News
+            THE STORIES BEHIND THE NEWS
           </motion.span>
           <motion.h2
             id="news-insights-heading"
             className={styles.heading}
             variants={fadeUp}
           >
-            News &amp; insights
+            News & insights
           </motion.h2>
           <motion.p className={styles.description} variants={fadeUp}>
-            Explore iDream’s film heritage and get to know the technology
-            behind ETUNNEL.
+            Explore iDream’s film heritage and get to know the technology behind ETUNNEL.
           </motion.p>
         </motion.header>
 

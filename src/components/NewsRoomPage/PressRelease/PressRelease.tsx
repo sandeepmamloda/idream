@@ -17,9 +17,9 @@ type Release = {
 
 const RELEASES: Release[] = [
   {
-    year: "2026",
-    title: "iDream completes acquisition of ETUNNEL Inc.",
-    summary: "Acquisition of the Republic of Korea–based biometric security company.",
+    year: "Date: 2026",
+    title: "iDream Film Infrastructure acquires ETUNNEL Inc. of South Korea",
+    summary: "Share swap acquisition; ETUNNEL becomes a subsidiary from 21.05.2026.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function PressReleases() {
           viewport={viewport}
         >
           <motion.span className={styles.eyebrow} variants={fadeUp}>
-            Company Announcements
+            COMPANY ANNOUNCEMENTS
           </motion.span>
           <motion.h2
             id="press-releases-heading"
@@ -140,7 +140,7 @@ export default function PressReleases() {
                         </svg>
                       </a>
                     ) : (
-                      <span className={styles.pending}>Release link pending</span>
+                      <span className={styles.pending}>[Press release PDF]</span>
                     )}
                   </td>
                 </tr>

@@ -7,7 +7,7 @@
 .section {
   --ink: #101828;
   --muted: #4a5565;
-  --link: #1e3a8a;
+  --topic: #1e3a8a;
   --font: var(--font-inter), "Inter", sans-serif;
 
   /* Space for the fixed header — set to 0px if your header is not fixed */
@@ -83,42 +83,28 @@
   color: var(--muted);
 }
 
-.jumpLinks {
+/* ─── Static topic labels (plain text, not links) ─────── */
+.topics {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
 }
 
-.jumpLink {
+.topicGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topic,
+.topicDivider {
   font-family: var(--font);
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  color: var(--link);
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.3s ease;
-}
-
-.jumpLink:hover,
-.jumpLink:focus-visible {
-  background-size: 100% 1px;
-}
-
-.jumpLink:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.jumpDivider {
-  font-family: var(--font);
-  font-size: 16px;
-  color: var(--link);
+  color: var(--topic);
 }
 
 /* ================= RESPONSIVE ================= */
@@ -147,8 +133,8 @@
     padding: calc(var(--header-offset) + 28px) 0 44px;
   }
 
-  .jumpLink,
-  .jumpDivider {
+  .topic,
+  .topicDivider {
     font-size: 15px;
   }
 }
@@ -156,11 +142,5 @@
 @media (max-width: 400px) {
   .pageTitle {
     font-size: 50px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .jumpLink {
-    transition: none;
   }
 }

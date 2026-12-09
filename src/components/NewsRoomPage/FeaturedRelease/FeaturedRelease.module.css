@@ -1,13 +1,20 @@
 /* =========================================================
    FEATURED PRESS RELEASE (Newsroom page)
-   Design frame: 1728 × 643 — dark text panel 850 | full-bleed image 878
-   Breakpoints: ≤1280 | ≤1024 (image on top) | ≤600
+   Top:    1728 × 643 — dark text panel 850 | full-bleed image 878
+   Bottom: white strip under the image — badge, title, divider,
+           2 stats + outlined "Read full release →" button
+   Breakpoints: ≤1280 | ≤1024 (image on top) | ≤700 | ≤600 | ≤360
    ========================================================= */
 
 .section {
   --panel: #111827;
   --eyebrow: #8db5ff;
   --soft: #cdd5e3;
+  --ink: #101828;
+  --muted: #4a5565;
+  --line: #e5e7eb;
+  --red: #e30613;
+  --blue: #2b75ff;
   --font: var(--font-inter), "Inter", sans-serif;
 
   /* left edge lines up with the 1728 container on every screen */
@@ -121,6 +128,148 @@
   object-position: center;
 }
 
+/* ─── Bottom: white summary strip ─────────────────────── */
+.summary {
+  background: #ffffff;
+}
+
+.summaryInner {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: clamp(32px, 20px + 1.6vw, 40px) clamp(20px, 5.79vw, 100px)
+    clamp(60px, 40px + 3.5vw, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.summaryBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 100px;
+  background: #f8ece8;
+  color: #962323;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.summaryTitle {
+  margin: clamp(16px, 1.4vw, 24px) 0 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(24px, 18px + 1.05vw, 36px);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.summaryDivider {
+  display: block;
+  align-self: stretch;
+  height: 1px;
+  margin-top: clamp(16px, 1.4vw, 24px);
+  background: var(--line);
+  transform-origin: left center;
+}
+
+.summaryFooter {
+  align-self: stretch;
+  margin-top: clamp(20px, 1.4vw, 24px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px 40px;
+}
+
+.summaryStats {
+  margin: 0;
+  display: grid;
+  /* second stat starts ~407px in, like the design */
+  grid-template-columns: repeat(2, minmax(0, 407px));
+  gap: 16px 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.summaryStat {
+  display: flex;
+  flex-direction: column-reverse; /* value shows above label; label stays first for screen readers */
+  gap: 4px;
+  min-width: 0;
+}
+
+.summaryStatValue {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(18px, 16px + 0.25vw, 20px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.summaryStatLabel {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Outlined button: red border, blue text + arrow */
+.summaryCta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--blue);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(17px, 15px + 0.3vw, 20px);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.summaryCtaArrow {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.summaryCta:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .summaryCta:hover {
+    background: #fff6f6;
+    box-shadow: 0 6px 18px rgba(227, 6, 19, 0.12);
+  }
+
+  .summaryCta:hover .summaryCtaArrow {
+    transform: translateX(4px);
+  }
+}
+
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 1280px) {
@@ -155,6 +304,24 @@
   .stats {
     max-width: 720px;
   }
+
+  .summaryStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 32px;
+  }
+}
+
+/* Summary button drops below the stats and goes full width */
+@media (max-width: 700px) {
+  .summaryFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .summaryCta {
+    width: 100%;
+    min-height: 54px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -168,5 +335,22 @@
 
   .stats {
     gap: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .summaryStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summaryCta,
+  .summaryCtaArrow {
+    transition: none;
+  }
+
+  .summaryCta:hover .summaryCtaArrow {
+    transform: none;
   }
 }

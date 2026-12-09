@@ -1,12 +1,29 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import styles from "./CompanyGlance.module.css";
 
-const FACTS = [
-  { label: "Incorporated", value: "1981" },
-  { label: "Listed on", value: "BSE" },
-  { label: "Based in", value: "Mumbai, India" },
+/* ─── Content — change here ───────────────────────────── */
+const DESCRIPTION =
+  "iDream Film Infrastructure Company Limited (formerly Softbpo Global Services Limited) is listed on BSE Limited and is part of the Northvale Group. It operates in Film Infrastructure and, through ETUNNEL Inc., in Technology & Security Solutions.";
+
+const FACTS: { label: string; value: ReactNode }[] = [
+  { label: "Incorporated", value: "3 October 1981" },
+  { label: "Listed on", value: "BSE Limited (504375)" },
+  {
+    label: "Based in",
+    value: (
+      <>
+        <span className={styles.valueLine}>
+          Registered office: <b>Mumbai</b>
+        </span>
+        <span className={styles.valueLine}>
+          Corporate office: <b>New Delhi</b>
+        </span>
+      </>
+    ),
+  },
 ];
 
 export default function CompanyGlance() {
@@ -60,8 +77,7 @@ export default function CompanyGlance() {
             iDream at a glance
           </motion.h2>
           <motion.p className={styles.description} variants={fadeUp}>
-            iDream Film Infrastructure Company Limited is an Indian listed
-            company with roots in film and media infrastructure.
+            {DESCRIPTION}
           </motion.p>
         </motion.div>
 

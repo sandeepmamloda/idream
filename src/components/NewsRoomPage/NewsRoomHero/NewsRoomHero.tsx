@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import styles from "./NewsRoomHero.module.css";
@@ -11,6 +10,9 @@ const displaySerif = Instrument_Serif({
   weight: "400",
   display: "swap",
 });
+
+/* Static topic labels shown under the intro text (not links) */
+const TOPICS = ["News & insights", "Press releases", "Media enquiries"];
 
 export default function NewsroomHero() {
   const reduce = useReducedMotion();
@@ -46,7 +48,7 @@ export default function NewsroomHero() {
         >
           <div className={styles.introLeft}>
             <motion.span className={styles.eyebrow} variants={fadeUp}>
-              Media Centre
+              MEDIA CENTRE
             </motion.span>
             <motion.h1
               id="newsroom-heading"
@@ -59,31 +61,23 @@ export default function NewsroomHero() {
 
           <div className={styles.introRight}>
             <motion.p className={styles.introText} variants={fadeUp}>
-              Company news, technology insights and official press releases
-              from iDream Film Infrastructure Company Limited.
+              Company news, technology insights and official press releases from iDream Film
+              Infrastructure Company Limited.
             </motion.p>
 
-            <motion.nav
-              className={styles.jumpLinks}
-              aria-label="On this page"
-              variants={fadeUp}
-            >
-              <Link href="#news-insights" className={styles.jumpLink}>
-                News &amp; insights
-              </Link>
-              <span className={styles.jumpDivider} aria-hidden="true">
-                /
-              </span>
-              <Link href="#press-releases" className={styles.jumpLink}>
-                Press releases
-              </Link>
-              <span className={styles.jumpDivider} aria-hidden="true">
-                /
-              </span>
-              <Link href="#media-enquiries" className={styles.jumpLink}>
-                Media enquiries
-              </Link>
-            </motion.nav>
+            {/* Plain text — no navigation */}
+            <motion.p className={styles.topics} variants={fadeUp}>
+              {TOPICS.map((topic, i) => (
+                <span key={topic} className={styles.topicGroup}>
+                  <span className={styles.topic}>{topic}</span>
+                  {i < TOPICS.length - 1 && (
+                    <span className={styles.topicDivider} aria-hidden="true">
+                      /
+                    </span>
+                  )}
+                </span>
+              ))}
+            </motion.p>
           </div>
         </motion.div>
       </div>

@@ -3,7 +3,9 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import styles from "./MediaEnquiries.module.css";
 
-const EMAIL = "info@idreamfilm.com";
+/* ─── Contact details — change here ───────────────────── */
+const EMAIL = "info@idreamfilminfra.in";
+const PHONE = "+91 84888 28229";
 
 export default function MediaEnquiries() {
   const reduce = useReducedMotion();
@@ -57,13 +59,18 @@ export default function MediaEnquiries() {
           For questions about iDream or its announcements, contact the company.
         </motion.p>
 
-        <motion.a
-          href={`mailto:${EMAIL}`}
-          className={styles.email}
-          variants={fadeUp}
-        >
-          {EMAIL}
-        </motion.a>
+        {/* Email + phone side by side */}
+        <motion.address className={styles.contacts} variants={fadeUp}>
+          <a href={`mailto:${EMAIL}`} className={`${styles.contactLink} ${styles.email}`}>
+            {EMAIL}
+          </a>
+          <a
+            href={`tel:${PHONE.replace(/\s+/g, "")}`}
+            className={`${styles.contactLink} ${styles.phone}`}
+          >
+            {PHONE}
+          </a>
+        </motion.address>
       </motion.div>
     </section>
   );

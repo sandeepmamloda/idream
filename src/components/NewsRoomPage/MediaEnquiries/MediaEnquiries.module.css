@@ -1,7 +1,7 @@
 /* =========================================================
    MEDIA ENQUIRIES (Newsroom page)
    Same centred layout as the Transformation / Investor CTAs,
-   with an email link instead of a button
+   with an email link + phone number instead of a button
    Breakpoints: ≤1024 | ≤600
    ========================================================= */
 
@@ -66,25 +66,54 @@
   color: var(--muted);
 }
 
-.email {
+/* ─── Email + phone row ───────────────────────────────── */
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px 20px;
+  font-style: normal; /* <address> is italic by default */
+}
+
+.contactLink {
   font-family: var(--font);
   font-weight: 600;
   font-size: clamp(17px, 15.9px + 0.25vw, 20px);
   line-height: 28px;
   color: var(--navy);
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
   transition: color 0.2s ease, text-underline-offset 0.2s ease;
   word-break: break-word;
 }
 
-.email:hover {
+/* Email is underlined, like the design */
+.email {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* Phone has no underline until hovered */
+.phone {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contactLink:hover {
   color: #016ad2;
+}
+
+.email:hover {
   text-underline-offset: 6px;
 }
 
-.email:focus-visible {
+.phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.contactLink:focus-visible {
   outline: 2px solid var(--navy);
   outline-offset: 4px;
   border-radius: 2px;
@@ -105,7 +134,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .email {
+  .contactLink {
     transition: none;
   }
 }

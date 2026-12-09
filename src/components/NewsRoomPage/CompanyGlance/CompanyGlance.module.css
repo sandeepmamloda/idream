@@ -1,7 +1,8 @@
 /* =========================================================
    iDREAM AT A GLANCE (Newsroom page)
-   Design frame: 1728 × 331, bg #EBF5FF, 100px sides
+   Design frame: 1728 × 376, bg #EBF5FF, 100px sides
    Left text ~600 | right facts list 822 (label 204 | value)
+   "Based in" value runs over two lines → rows align to the top
    Breakpoints: ≤1280 | ≤1024 (stacks) | ≤480
    ========================================================= */
 
@@ -59,7 +60,7 @@
 
 .description {
   margin: 0;
-  max-width: 600px;
+  max-width: 600px; /* 4 lines at 20px, like the design */
   font-family: var(--font);
   font-weight: 400;
   font-size: clamp(16px, 14.5px + 0.35vw, 20px);
@@ -69,22 +70,20 @@
 
 /* ─── Right: facts ────────────────────────────────────── */
 .facts {
-  margin: 0;
+  margin: 14px 0 0; /* first row lines up just below the eyebrow, as in the design */
   min-width: 0;
 }
 
 .fact {
   display: grid;
   grid-template-columns: 204px minmax(0, 1fr);
-  align-items: center;
-  min-height: 56px;
+  align-items: start; /* label sits on the first line of a 2-line value */
   padding: 16px 0;
   box-sizing: border-box;
 }
 
 .fact:first-child {
   padding-top: 0;
-  min-height: 40px;
 }
 
 .fact + .fact {
@@ -109,6 +108,15 @@
   color: var(--ink);
 }
 
+/* "Based in": one office per line, city in bold */
+.valueLine {
+  display: block;
+}
+
+.factValue b {
+  font-weight: 600;
+}
+
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 1280px) {
@@ -123,15 +131,20 @@
     gap: 32px;
   }
 
+  .description {
+    max-width: 44em;
+  }
+
   .facts {
     max-width: 640px;
+    margin-top: 0;
   }
 }
 
 @media (max-width: 480px) {
   .fact {
-    grid-template-columns: 130px minmax(0, 1fr);
-    min-height: 0;
+    grid-template-columns: 120px minmax(0, 1fr);
+    column-gap: 12px;
     padding: 14px 0;
   }
 

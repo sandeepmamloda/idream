@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -17,22 +17,65 @@ const navLinks = [
 ];
 
 const CONTACT_HREF = "/contact";
-// Must match the drawer breakpoint in Header.module.css
-const DRAWER_QUERY = "(max-width: 1024px)";
+// Extra px kept free so links never touch the logo / CTA
+const FIT_SAFETY = 8;
+
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [drawerMode, setDrawerMode] = useState(false);
+  const [ready, setReady] = useState(false);
   const pathname = usePathname();
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = () => setMenuOpen(false);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname?.startsWith(`${href}/`);
 
+  /*
+    Fit check: a hidden copy of the desktop row (links + CTA) is measured with the
+    current sizing tokens. If it is wider than the space left after padding + logo,
+    switch to the drawer. Works whatever font / zoom / scrollbar the user has.
+  */
+  const checkFit = useCallback(() => {
+    const container = containerRef.current;
+    const measure = measureRef.current;
+    if (!container || !measure) return;
+
+    const cs = getComputedStyle(container);
+    const token = (name: string) => parseFloat(cs.getPropertyValue(name)) || 0;
+
+    const available =
+      container.clientWidth - 2 * token("--pad") - token("--logo-w") - token("--row-gap");
+    const needed = measure.getBoundingClientRect().width;
+
+    setDrawerMode(needed + FIT_SAFETY > available);
+    setReady(true);
+  }, []);
+
+  useIsoLayoutEffect(() => {
+    checkFit();
+    const ro = new ResizeObserver(checkFit);
+    if (containerRef.current) ro.observe(containerRef.current);
+    if (measureRef.current) ro.observe(measureRef.current);
+    // Re-check once web fonts finish loading (text width changes)
+    document.fonts?.ready.then(checkFit);
+    return () => ro.disconnect();
+  }, [checkFit]);
+
   // Close drawer on route change
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  // Leaving drawer mode closes the drawer
+  useEffect(() => {
+    if (!drawerMode) setMenuOpen(false);
+  }, [drawerMode]);
 
   // Lock body scroll + Escape to close while drawer is open
   useEffect(() => {
@@ -47,17 +90,15 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  // If the window grows past the drawer breakpoint, close the drawer
-  useEffect(() => {
-    const mq = window.matchMedia(DRAWER_QUERY);
-    const onChange = (e: MediaQueryListEvent) => !e.matches && setMenuOpen(false);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  const headerClass = [
+    styles.header,
+    drawerMode ? styles.drawerMode : "",
+    ready ? styles.ready : "",
+  ].join(" ");
 
   return (
-    <header className={styles.header}>
-      <div className={styles.container}>
+    <header className={headerClass}>
+      <div className={styles.container} ref={containerRef}>
         <Link href="/" className={styles.logoContainer} onClick={closeMenu} aria-label="IDREAM home">
           <Image
             src="/images/logo.png"
@@ -117,6 +158,24 @@ export default function Header() {
           <span />
           <span />
         </button>
+
+        {/* Invisible measuring copy of the desktop row (links + CTA) */}
+        <div className={styles.measureBox} aria-hidden="true">
+          <div ref={measureRef} className={styles.measureRow}>
+            <ul className={styles.navList}>
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <span
+                    className={`${styles.navLink} ${isActive(link.href) ? styles.navLinkActive : ""}`}
+                  >
+                    {link.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <span className={`${styles.ctaButton} ${styles.measureCta}`}>Contact Us</span>
+          </div>
+        </div>
       </div>
 
       {/* Backdrop behind the drawer */}

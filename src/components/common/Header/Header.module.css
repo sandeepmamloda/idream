@@ -1,16 +1,25 @@
 /*
-  Content-driven breakpoints
-  --------------------------
-  Row content = logo + 7 links + 6 gaps + CTA + side padding.
-  At 16px text the links alone are ~700px wide, so the full row needs ~1350px.
+  Header layout
+  -------------
+  1) Desktop sizing tokens shrink every 50px (1650 → 1200) so the row stays
+     comfortable as the window narrows.
+  2) Header.tsx measures a hidden copy of the row. The moment links + CTA no
+     longer fit, it adds .drawerMode and the hamburger drawer takes over.
+     So links can never overlap / collapse — at any width, font or zoom.
 
-  > 1400px      : full size (logo 180, gap 32, padding 64)
-  1201 – 1400px : gap 24, padding 48
-  1101 – 1200px : text 15px, gap 18, logo 150, padding 32
-  1025 – 1100px : text 14px, gap 12, logo 130, smaller CTA, padding 24
-  <= 1024px     : hamburger + slide-in drawer (7 links no longer fit cleanly)
-  <= 768px      : shorter header bar
-  <= 360px      : narrower drawer, tighter padding
+  Tier (viewport)   pad  logo  gap  navGap  font
+  >= 1651           64   180   24   32      16
+  1601 – 1650       56   180   24   30      16
+  1551 – 1600       48   180   24   26      16
+  1501 – 1550       48   170   24   24      15.5
+  1451 – 1500       40   165   20   22      15
+  1401 – 1450       36   160   20   20      15
+  1351 – 1400       32   150   16   18      14.5
+  1301 – 1350       28   145   16   16      14
+  1251 – 1300       24   140   14   14      14
+  1201 – 1250       24   130   12   12      13.5
+  <= 1200           20   120   12   10      13
+  (drawer whenever the row doesn't fit)
 */
 
 .header {
@@ -27,17 +36,37 @@
   box-sizing: border-box;
 }
 
+/* Until the first fit check runs, hide the desktop row (prevents a flash of overlap) */
+.header:not(.ready) .nav,
+.header:not(.ready) .desktopCta {
+  visibility: hidden;
+}
+
 .container {
+  /* Desktop sizing tokens — breakpoints only change these */
+  --pad: 64px;
+  --logo-w: 180px;
+  --row-gap: 24px;
+  --nav-gap: 32px;
+  --nav-fs: 16px;
+  --cta-min: 122px;
+  --cta-px: 16px;
+  --cta-fs: 14px;
+
+  /* Drawer-mode sizing */
+  --drawer-pad: 32px;
+  --drawer-logo-w: 150px;
+
   width: 100%;
   max-width: 1728px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 64px;
-  padding-right: 64px;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--row-gap);
   box-sizing: border-box;
 }
 
@@ -48,7 +77,7 @@
 }
 
 .logoImage {
-  width: 180px;
+  width: var(--logo-w);
   height: auto;
   object-fit: contain;
 }
@@ -69,13 +98,17 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  gap: 32px;
+  gap: var(--nav-gap);
+}
+
+.navList > li {
+  flex-shrink: 0;
 }
 
 .navLink {
   color: #364153;
   font-family: "Inter Regular", Inter, system-ui, sans-serif;
-  font-size: 16px;
+  font-size: var(--nav-fs);
   font-weight: 400;
   line-height: 24px;
   text-decoration: none;
@@ -129,8 +162,36 @@
   opacity: 0.9;
 }
 
+/* Desktop CTA (and its measuring copy) follow the sizing tokens */
+.desktopCta,
+.measureCta {
+  min-width: var(--cta-min);
+  padding: 8px var(--cta-px);
+  font-size: var(--cta-fs);
+}
+
 .mobileCtaWrapper {
   display: none;
+}
+
+/* ---------- Hidden measuring row ---------- */
+
+.measureBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.measureRow {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  gap: var(--row-gap);
 }
 
 /* ---------- Hamburger ---------- */
@@ -178,144 +239,97 @@
   display: none;
 }
 
-/* ================= RESPONSIVE ================= */
+/* ================= DESKTOP TOKENS (every 50px) ================= */
+
+@media (max-width: 1650px) {
+  .container {
+    --pad: 56px;
+    --nav-gap: 30px;
+  }
+}
+
+@media (max-width: 1600px) {
+  .container {
+    --pad: 48px;
+    --nav-gap: 26px;
+  }
+}
+
+@media (max-width: 1550px) {
+  .container {
+    --logo-w: 170px;
+    --nav-gap: 24px;
+    --nav-fs: 15.5px;
+  }
+}
+
+@media (max-width: 1500px) {
+  .container {
+    --pad: 40px;
+    --logo-w: 165px;
+    --row-gap: 20px;
+    --nav-gap: 22px;
+    --nav-fs: 15px;
+  }
+}
+
+@media (max-width: 1450px) {
+  .container {
+    --pad: 36px;
+    --logo-w: 160px;
+    --nav-gap: 20px;
+    --cta-min: 0px;
+  }
+}
 
 @media (max-width: 1400px) {
   .container {
-    padding-left: 48px;
-    padding-right: 48px;
+    --pad: 32px;
+    --logo-w: 150px;
+    --row-gap: 16px;
+    --nav-gap: 18px;
+    --nav-fs: 14.5px;
+    --cta-px: 14px;
   }
-  .navList {
-    gap: 24px;
+}
+
+@media (max-width: 1350px) {
+  .container {
+    --pad: 28px;
+    --logo-w: 145px;
+    --nav-gap: 16px;
+    --nav-fs: 14px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .container {
+    --pad: 24px;
+    --logo-w: 140px;
+    --row-gap: 14px;
+    --nav-gap: 14px;
+    --cta-px: 12px;
+    --cta-fs: 13.5px;
+  }
+}
+
+@media (max-width: 1250px) {
+  .container {
+    --logo-w: 130px;
+    --row-gap: 12px;
+    --nav-gap: 12px;
+    --nav-fs: 13.5px;
+    --cta-fs: 13px;
   }
 }
 
 @media (max-width: 1200px) {
   .container {
-    padding-left: 32px;
-    padding-right: 32px;
-    gap: 20px;
-  }
-  .logoImage {
-    width: 150px;
-  }
-  .navList {
-    gap: 18px;
-  }
-  .navLink {
-    font-size: 15px;
-  }
-}
-
-@media (max-width: 1100px) {
-  .container {
-    padding-left: 24px;
-    padding-right: 24px;
-    gap: 16px;
-  }
-  .logoImage {
-    width: 130px;
-  }
-  .navList {
-    gap: 12px;
-  }
-  .navLink {
-    font-size: 14px;
-  }
-  .desktopCta {
-    min-width: 0;
-    padding: 8px 12px;
-    font-size: 13px;
-  }
-}
-
-/* ---------- Drawer mode ---------- */
-@media (max-width: 1024px) {
-  .container {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-  .logoImage {
-    width: 150px;
-  }
-
-  .menuToggle {
-    display: flex;
-  }
-
-  .desktopCta {
-    display: none;
-  }
-
-  .nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 320px;
-    max-width: 85vw;
-    height: 100vh;
-    height: 100dvh;
-    background: #ffffff;
-    padding: 100px 32px 32px;
-    box-shadow: -2px 0 16px rgba(0, 0, 0, 0.12);
-    z-index: 1050;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: stretch;
-    gap: 32px;
-    overflow-y: auto;
-    box-sizing: border-box;
-    transform: translateX(100%);
-    visibility: hidden;
-    transition: transform 0.3s ease, visibility 0s linear 0.3s;
-  }
-
-  .nav.navOpen {
-    transform: translateX(0);
-    visibility: visible;
-    transition: transform 0.3s ease, visibility 0s;
-  }
-
-  .navList {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    width: 100%;
-  }
-
-  .navLink {
-    display: block;
-    width: 100%;
-    font-size: 16px;
-    padding: 10px 0;
-    border-bottom: 1px solid #eef0f3;
-  }
-
-  .mobileCtaWrapper {
-    display: block;
-    width: 100%;
-  }
-
-  .mobileCtaWrapper .ctaButton {
-    width: 100%;
-    height: 44px;
-    font-size: 15px;
-  }
-
-  .backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.4);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    z-index: 1040;
-  }
-
-  .backdropVisible {
-    opacity: 1;
-    pointer-events: auto;
+    --pad: 20px;
+    --logo-w: 120px;
+    --nav-gap: 10px;
+    --nav-fs: 13px;
+    --cta-fs: 12.5px;
   }
 }
 
@@ -324,26 +338,116 @@
     height: 75px;
   }
   .container {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  .logoImage {
-    width: 130px;
-  }
-  .nav {
-    padding-top: 88px;
+    --drawer-pad: 24px;
+    --drawer-logo-w: 130px;
   }
 }
 
 @media (max-width: 360px) {
   .container {
-    padding-left: 16px;
-    padding-right: 16px;
+    --drawer-pad: 16px;
+    --drawer-logo-w: 115px;
   }
-  .logoImage {
-    width: 115px;
+}
+
+/* ================= DRAWER MODE (set by Header.tsx) ================= */
+
+.drawerMode .container {
+  padding-left: var(--drawer-pad);
+  padding-right: var(--drawer-pad);
+}
+
+.drawerMode .logoImage {
+  width: var(--drawer-logo-w);
+}
+
+.drawerMode .menuToggle {
+  display: flex;
+}
+
+.drawerMode .desktopCta {
+  display: none;
+}
+
+.drawerMode .nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  max-width: 85vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #ffffff;
+  padding: 100px 32px 32px;
+  box-shadow: -2px 0 16px rgba(0, 0, 0, 0.12);
+  z-index: 1050;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 32px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.drawerMode .nav.navOpen {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s ease, visibility 0s;
+}
+
+.drawerMode .nav .navList {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+}
+
+.drawerMode .nav .navLink {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.drawerMode .mobileCtaWrapper {
+  display: block;
+  width: 100%;
+}
+
+.drawerMode .mobileCtaWrapper .ctaButton {
+  width: 100%;
+  height: 44px;
+  font-size: 15px;
+}
+
+.drawerMode .backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1040;
+}
+
+.drawerMode .backdrop.backdropVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .drawerMode .nav {
+    padding-top: 88px;
   }
-  .nav {
+}
+
+@media (max-width: 360px) {
+  .drawerMode .nav {
     width: 260px;
     padding-left: 20px;
     padding-right: 20px;

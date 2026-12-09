@@ -173,15 +173,15 @@ export default function Hero() {
         {/* ── Left: text ── */}
         <div ref={contentRef} className={styles.content}>
           <p className={styles.eyebrow} data-hero="eyebrow">
-            iDream x eTunnel
+            Listed on BSE Limited · Scrip Code 504375
           </p>
 
-          <p
+          {/* <p
             className={`${styles.eyebrow} ${styles.eyebrowSecondary}`}
             data-hero="eyebrow"
           >
             The Transformation Deal · 2026
-          </p>
+          </p> */}
 
           <h1 id="hero-heading" className={styles.heading} aria-label={HEADING}>
             {words.map((word, i) => (

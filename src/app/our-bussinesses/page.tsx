@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BusinessOverview from "@/components/OurBusinessesPage/OurBusinessesHero/OurBusinessesHero";
 import Transformation from "@/components/OurBusinessesPage/Transformation/Transformation";
 import TechnologyUses from "@/components/OurBusinessesPage/TechnologyUses/TechnologyUses";
+import Certifications from "@/components/OurBusinessesPage/Certifications/Certifications";
 
 export const metadata: Metadata = {
   title: "Our Businesses | Idream",
@@ -14,7 +15,8 @@ export default function OurBusinessesPage() {
     <>
       <BusinessOverview />
       <TechnologyUses/>
-      <Transformation/>
+      {/* <Transformation/> */}
+      <Certifications/>
     </>
   );
 }

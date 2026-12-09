@@ -1,0 +1,113 @@
+/* =========================================================
+   CERTIFICATIONS
+   Design frame: 1728 wide → 1528 content (100px side padding)
+     title  → "Certifications", red, centred
+     items  → 4 across, spread edge to edge, each centred:
+              icon 42px → name 24/32 #2B75FF → detail 20/24 #364153
+   Breakpoints: ≥1025 (4 across) | 561–1024 (2 × 2) | ≤560 (stacked)
+   ========================================================= */
+
+.section {
+  --blue: rgba(43, 117, 255, 1);
+  --text: rgba(54, 65, 83, 1);
+  --red: #ff0000;
+  --font: var(--font-inter), "Inter", sans-serif;
+
+  width: 100%;
+  padding: clamp(48px, 30px + 2.9vw, 80px) 0;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+/* Same container as the other sections */
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(28px, 22px + 0.9vw, 36px);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--red);
+}
+
+/* ─── Items ───────────────────────────────────────────── */
+.grid {
+  list-style: none;
+  margin: clamp(32px, 20px + 1.6vw, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  /* each column up to ~280px, spread across the full width like the design */
+  grid-template-columns: repeat(4, minmax(0, 280px));
+  justify-content: space-between;
+  gap: 40px 24px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #141414;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.name {
+  margin: clamp(8px, 0.6vw, 12px) 0 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(20px, 17px + 0.4vw, 24px);
+  line-height: 1.33; /* 32px at 24px */
+  letter-spacing: 0;
+  color: var(--blue);
+}
+
+.detail {
+  max-width: 254px;
+  margin: clamp(16px, 1.2vw, 20px) 0 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14px + 0.3vw, 20px);
+  line-height: 1.2; /* 24px at 20px */
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet: 2 × 2 */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    justify-content: space-around;
+    row-gap: 48px;
+  }
+}
+
+/* Phones: one per row */
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
+  }
+}

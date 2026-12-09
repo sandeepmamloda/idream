@@ -7,18 +7,18 @@ import styles from "./TechnologyUses.module.css";
 const USES = [
   {
     no: "01",
-    title: "Physical access",
-    text: "Smart locks that use vein and fingerprint recognition.",
+    title: "Secure access",
+    text: "Finger vein authentication devices and card readers.",
   },
   {
     no: "02",
-    title: "Digital access",
-    text: "Biometric devices for secure PC logon.",
+    title: "Digital security",
+    text: "Biometric PC Log-on and DocStory endpoint and data access control.",
   },
   {
     no: "03",
-    title: "Biometric credentials",
-    text: "Smart ID cards that use biometric verification.",
+    title: "Identity verification",
+    text: "Fingerprint-enabled smart ID cards and multimodal identity verification for enterprise and government environments.",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function TechnologyUses() {
           viewport={viewport}
         >
           <motion.span className={styles.eyebrow} variants={fadeUp}>
-            Powered by ETUNNEL
+            POWERED BY ETUNNEL
           </motion.span>
           <motion.h2
             id="technology-uses-heading"
@@ -73,8 +73,7 @@ export default function TechnologyUses() {
             Where the technology is used
           </motion.h2>
           <motion.p className={styles.description} variants={fadeUp}>
-            P2N2 combines face, vein, iris and fingerprint recognition in one
-            identity engine.
+            Specializing in P2N2 core technology, ETUNNEL develops products that combine advanced biometric recognition with secure and convenient digital access.
           </motion.p>
         </motion.header>
 

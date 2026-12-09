@@ -25,7 +25,7 @@ export default function AboutPage() {
       <GroupStructure/>
       {/* <Committees /> */}
       {/* <Approach /> */}
-      <NameChange/>  
+      <NameChange/> 
     </>
   );
 }

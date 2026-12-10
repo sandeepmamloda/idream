@@ -14,7 +14,7 @@ export default function InvestorInquiries() {
           </p>
         </div>
 
-        <a href="#contact" className={styles.contactBtn}>
+        <a href="/contact-us" className={styles.contactBtn}>
           Contact Us
         </a>
       </div>
@@ -24,7 +24,7 @@ export default function InvestorInquiries() {
         <span className={styles.officerTag}>Compliance Officer</span>
 
         <div className={styles.personDetails}>
-          <h3 className={styles.personName}>Ms. Ananya Nair</h3>
+          <h3 className={styles.personName}>Ms. Santosee Narayan Majhi</h3>
           <p className={styles.personRole}>Company Secretary & Compliance Officer</p>
         </div>
 

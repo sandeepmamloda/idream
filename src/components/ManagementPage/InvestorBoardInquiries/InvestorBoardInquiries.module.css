@@ -101,7 +101,6 @@
   font-size: 24px;
   line-height: 100%;
   color: #FF0000;
-  text-transform: uppercase;
   letter-spacing: 1px;
 }
 
@@ -114,7 +113,7 @@
 .personName {
   font-family: 'Inter Semi Bold';
   font-weight: 600;
-  font-size: 3px;
+  font-size: 32px;
   line-height: 120%;
   color: #FFFFFF;
   margin: 0;

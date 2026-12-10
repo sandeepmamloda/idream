@@ -13,9 +13,9 @@ export default function ManagementPage() {
       <Hero />
       <BoardOfDirectors />
       <KeyManagerialPersonnel />
-      <SeniorLeadership />
+      {/* <SeniorLeadership /> */}
       <BoardCommittees />
-      <PoliciesAndCodes />
+      {/* <PoliciesAndCodes /> */}
       <InvestorInquiries />
     </main>
   );  

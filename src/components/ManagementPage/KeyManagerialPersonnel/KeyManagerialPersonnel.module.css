@@ -1,16 +1,29 @@
-/* Container Background: Figma Hex #F8F6F4 */
+/* ==========================================
+   Key Managerial Personnel (Figma-aligned)
+   ========================================== */
+
 .kmpSection {
-  background-color: #F8F6F4;
+  --kmp-bg: #F8F6F4;
+  --kmp-card-bg: #FFFFFF;
+  --kmp-border: #ECECF0;
+  --kmp-text-primary: #101828;
+  --kmp-text-secondary: #4A5565;
+  --kmp-accent: #FF0000; /* Figma red. For WCAG AA contrast, use #D0021B */
+  --kmp-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  background-color: var(--kmp-bg);
   width: 100%;
-  padding: 100px 200px; /* Aligned with Hero & Board section side padding */
+  /* 200px side padding on large screens, shrinks smoothly on smaller laptops */
+  padding: 100px clamp(24px, 11.6vw, 200px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 64px;
   box-sizing: border-box;
+  font-family: var(--kmp-font);
 }
 
-/* Header Styles */
+/* ---------- Header ---------- */
 .headerBox {
   display: flex;
   flex-direction: column;
@@ -20,45 +33,45 @@
 }
 
 .tagline {
-  font-family: 'Inter Bold';
   font-weight: 700;
   font-size: 14px;
   line-height: 100%;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #FF0000;
+  color: var(--kmp-accent);
 }
 
 .heading {
-  font-family: 'Inter Medium';
   font-weight: 500;
   font-size: 48px;
   line-height: 110%;
-  color: #101828;
+  color: var(--kmp-text-primary);
   margin: 0;
 }
 
 .subheading {
-  font-family: 'Inter Regular';
   font-weight: 400;
   font-size: 20px;
   line-height: 140%;
-  color: #4A5565;
+  color: var(--kmp-text-secondary);
   margin: 0;
 }
 
-/* List Layout */
+/* ---------- List ---------- */
 .listContainer {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
   width: 100%;
 }
 
-/* Card Styling */
+/* ---------- Card ---------- */
 .card {
-  background-color: #FFFFFF;
-  border: 1px solid #ECECF0;
+  background-color: var(--kmp-card-bg);
+  border: 1px solid var(--kmp-border);
   border-radius: 16px;
   padding: 40px;
   display: flex;
@@ -69,7 +82,6 @@
   box-sizing: border-box;
 }
 
-/* Avatar Styling */
 .avatar {
   width: 64px;
   height: 64px;
@@ -78,27 +90,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter Semi Bold';
   font-weight: 600;
   font-size: 24px;
   line-height: 100%;
   color: #FFFFFF;
 }
 
-/* Card Content Box */
 .cardContent {
   flex: 1;
+  min-width: 0; /* allows text to wrap inside flex */
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 100%;
 }
 
-/* Top Row: Name/Role (Left) & Appointed Date (Right) */
+/* Top Row: Name/Role (left) & Appointed (right) */
 .topRow {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 24px;
   width: 100%;
 }
 
@@ -106,23 +117,22 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .memberName {
-  font-family: 'Inter Medium';
   font-weight: 500;
   font-size: 24px;
   line-height: 120%;
-  color: #101828;
+  color: var(--kmp-text-primary);
   margin: 0;
 }
 
 .memberRole {
-  font-family: 'Inter Medium';
   font-weight: 500;
   font-size: 16px;
-  line-height: 100%;
-  color: #FF0000;
+  line-height: 130%;
+  color: var(--kmp-accent);
   margin: 0;
 }
 
@@ -132,61 +142,71 @@
   align-items: flex-end;
   gap: 4px;
   text-align: right;
+  flex-shrink: 0;
 }
 
 .appointedLabel {
-  font-family: 'Inter Semi Bold';
   font-weight: 600;
   font-size: 14px;
   line-height: 100%;
-  color: #4A5565;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  color: var(--kmp-text-secondary);
 }
 
 .appointedDate {
-  font-family: 'Inter Medium';
   font-weight: 500;
   font-size: 18px;
   line-height: 120%;
-  color: #101828;
+  color: var(--kmp-text-primary);
   white-space: nowrap;
 }
 
-/* Divider Line between top & bottom rows matching Figma Specs */
+/* Divider */
 .divider {
   width: 100%;
   height: 1px;
-  background-color: #ECECF0;
+  background-color: var(--kmp-border);
   border: none;
   margin: 0;
 }
 
-/* Bottom Row: Description (Left) & Meta ID (Right) */
+/* Bottom Row: Description (left) & Meta ID (right) */
 .bottomRow {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 48px;
   width: 100%;
-  gap: 24px;
 }
 
 .description {
-  font-family: 'Inter Regular';
+  flex: 1;
+  max-width: 940px; /* keeps long bios readable, matches Figma wrap width */
   font-weight: 400;
   font-size: 14px;
   line-height: 145%;
-  color: #4A5565;
+  color: var(--kmp-text-secondary);
   margin: 0;
 }
 
 .metaId {
-  font-family: 'Inter Semi Bold';
   font-weight: 600;
   font-size: 16px;
   line-height: 100%;
-  color: #101828;
+  color: var(--kmp-text-primary);
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- Footnote ---------- */
+.note {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 120%;
+  color: var(--kmp-text-secondary);
+  margin: 0;
+  width: 100%;
 }
 
 /* ==========================================
@@ -196,7 +216,13 @@
 /* Tablet & Smaller Laptops */
 @media (max-width: 1024px) {
   .kmpSection {
-    padding: 60px 48px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    gap: 48px;
+  }
+
+  .heading {
+    font-size: 40px;
   }
 
   .card {
@@ -204,8 +230,13 @@
     gap: 32px;
   }
 
-  .heading {
-    font-size: 40px;
+  .bottomRow {
+    gap: 32px;
+  }
+
+  .note {
+    font-size: 18px;
+    line-height: 140%;
   }
 }
 
@@ -222,7 +253,6 @@
 
   .subheading {
     font-size: 16px;
-    line-height: 140%;
   }
 
   .card {
@@ -230,6 +260,16 @@
     align-items: flex-start;
     padding: 24px;
     gap: 20px;
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .memberName {
+    font-size: 20px;
   }
 
   .topRow {
@@ -246,5 +286,14 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+
+  .description {
+    max-width: none;
+  }
+
+  .note {
+    font-size: 14px;
+    line-height: 150%;
   }
 }

@@ -160,16 +160,16 @@ export default function Contact() {
           whileInView="visible"
           viewport={{ once: false, amount: 0.3 }}
         >
-          <motion.span className={styles.topTag} variants={fadeUpVariants}>
+          {/* <motion.span className={styles.topTag} variants={fadeUpVariants}>
             CONTACT US
           </motion.span>
           <motion.h2 className={styles.heading} variants={fadeUpVariants}>
             Get In Touch
-          </motion.h2>
-          <motion.div className={styles.gradientLineTracker} variants={fadeUpVariants} />
+          </motion.h2> */}
+          {/* <motion.div className={styles.gradientLineTracker} variants={fadeUpVariants} />
           <motion.p className={styles.subHeading} variants={fadeUpVariants}>
             We&apos;d love to hear from you. Reach out for partnerships, inquiries, or more information.
-          </motion.p>
+          </motion.p> */}
         </motion.div>
 
         <div className={styles.grid}>

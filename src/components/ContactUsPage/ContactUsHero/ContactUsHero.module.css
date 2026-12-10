@@ -1,0 +1,162 @@
+/* =========================================================
+   CONTACT US — HERO (ContactUsHero)
+   Same pattern as "Our Businesses" hero:
+   Left  → small blue eyebrow + large serif heading
+   Right → intro paragraph + "/"-separated quick links
+   Design frame: 1728 wide, 100px sides
+   Breakpoints: ≤1024 | ≤768 (stacks) | ≤480
+   ========================================================= */
+
+.hero {
+  --ink: #101828;
+  --muted: #4a5565;
+  --eyebrow: #466bff;
+  --link: #2b4fd6;
+  --separator: #98a2b3;
+  --font: var(--font-inter), "Inter", system-ui, sans-serif;
+  /* Swap for the serif used on the Businesses hero if different */
+  --font-serif: var(--font-serif-display), "Instrument Serif", "Playfair Display", Georgia, serif;
+
+  background: #ffffff;
+  padding: clamp(48px, 32px + 4vw, 120px) 0 clamp(40px, 28px + 3vw, 96px);
+  margin-top:100px;
+  padding-bottom:0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.79vw, 100px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 4vw, 80px);
+}
+
+/* ─── Left: eyebrow + heading ─────────────────────────── */
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 1.2vw, 20px);
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 24px + 4.6vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ─── Right: intro + quick links ──────────────────────── */
+.introBlock {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.6vw, 28px);
+  max-width: 640px;
+  justify-self: end;
+  min-width: 0;
+}
+
+.intro {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14px + 0.4vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+}
+
+.linkItem {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* "/" separator between links */
+.linkItem:not(:last-child)::after {
+  content: "/";
+  margin: 0 12px;
+  font-family: var(--font);
+  font-size: clamp(14px, 13px + 0.2vw, 16px);
+  color: var(--separator);
+}
+
+.link {
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(14px, 13px + 0.2vw, 16px);
+  line-height: 1.4;
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .introBlock {
+    max-width: 520px;
+  }
+}
+
+/* Stack: heading on top, intro below */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .introBlock {
+    justify-self: start;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+  }
+
+  .linkItem:not(:last-child)::after {
+    margin: 0 8px;
+  }
+}

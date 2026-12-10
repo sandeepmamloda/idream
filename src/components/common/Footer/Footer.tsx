@@ -40,11 +40,11 @@ const quickLinks = [
 ];
 
 const investorLinks = [
-  { label: "Financial Results", href: "/investors/financial-results" },
-  { label: "Annual Reports", href: "/investors/annual-reports" },
-  { label: "Shareholding Pattern", href: "/investors/shareholding-pattern" },
-  { label: "Stock Exchange Disclosures", href: "/investors/stock-exchange-disclosures" },
-  { label: "Policies & Disclosures", href: "/investors/policies-disclosures" },
+  { label: "Financial Results", href: "/investors" },
+  { label: "Annual Reports", href: "/investors" },
+  { label: "Shareholding Pattern", href: "/investors" },
+  { label: "Stock Exchange Disclosures", href: "/investors" },
+  { label: "Policies & Disclosures", href: "/investors" },
 ];
 
 const bottomLinks = [
@@ -56,15 +56,29 @@ const bottomLinks = [
 
 const contactDetails = {
   email: "info@idreamfilminfra.in",
-  address: "A-409, Royal Sands, New Link Road, Behind City Mall, Andheri (West), Mumbai 400053",
   phoneDisplay: "+91 84888 28229",
   phoneHref: "tel:+918488828229",
 };
 
+/* Har "line" desktop par nayi line mein dikhti hai (design jaisa);
+   mobile par text normal wrap hota hai */
+const offices = [
+  {
+    label: "Registered Office:",
+    lines: ["A-409, Royal Sands, New Link Road,", "Behind City Mall, Andheri (West),", "Mumbai 400053"],
+  },
+  {
+    label: "Corporate Office:",
+    lines: ["45, Basant Lok, 3rd", "Floor, Vasant Vihar, New Delhi 110057"],
+  },
+];
+
 const grievances = {
   email: "investor.relations@idreamfilminfra.in",
   officerName: "Ms. Santosee Narayan Majhi",
-  officerEmail: "cs.compliance@norfolk.ltd",
+  officerEmail: "companysecretary@idreamfilminfra.in",
+  scoresLabel: "SEBI SCORES:",
+  scoresUrl: "https://scores.sebi.gov.in",
 };
 
 // ================= Sub-components =================
@@ -145,10 +159,20 @@ export default function Footer() {
                   {contactDetails.email}
                 </a>
               </li>
-              <li className={styles.contactItem}>
-                <Image src="/icons/office.png" alt="" aria-hidden width={19} height={20} className={styles.contactIcon} />
-                <address className={styles.contactText}>{contactDetails.address}</address>
-              </li>
+              {offices.map((office) => (
+                <li key={office.label} className={styles.contactItem}>
+                  <Image src="/icons/office.png" alt="" aria-hidden width={19} height={20} className={styles.contactIcon} />
+                  <address className={styles.contactText}>
+                    <strong className={styles.contactLabel}>{office.label}</strong>{" "}
+                    {office.lines.map((line, i) => (
+                      <span key={i} className={styles.addressLine}>
+                        {line}
+                        {i < office.lines.length - 1 ? " " : null}
+                      </span>
+                    ))}
+                  </address>
+                </li>
+              ))}
               <li className={styles.contactItem}>
                 <Image src="/icons/phone.png" alt="" aria-hidden width={19} height={20} className={styles.contactIcon} />
                 <a href={contactDetails.phoneHref} className={styles.footerLink}>
@@ -158,17 +182,28 @@ export default function Footer() {
             </ul>
 
             <div className={styles.grievanceCard}>
-              <h4 className={styles.cardTitle}>Investor grievances:</h4>
+              <h4 className={styles.cardTitle}>Investor Grievances:</h4>
               <a href={`mailto:${grievances.email}`} className={styles.cardEmailRow}>
                 <MailIcon />
                 <span>{grievances.email}</span>
               </a>
 
-              <h5 className={styles.cardSubTitle}>Compliance Officer</h5>
+              <h5 className={styles.cardSubTitle}>Compliance Officer:</h5>
               <p className={styles.cardText}>{grievances.officerName}</p>
               <a href={`mailto:${grievances.officerEmail}`} className={styles.cardLink}>
                 {grievances.officerEmail}
               </a>
+              <p className={styles.cardScores}>
+                {grievances.scoresLabel}{" "}
+                <a
+                  href={grievances.scoresUrl}
+                  className={styles.cardScoresLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {grievances.scoresUrl}
+                </a>
+              </p>
             </div>
           </motion.div>
         </div>

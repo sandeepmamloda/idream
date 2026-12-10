@@ -83,17 +83,17 @@ export default function Introduction() {
         </div>
 
         <div className={styles.body}>
-          <p className={`${styles.para} ${styles.paraLeft}`} data-intro="para">
+          <p className={styles.para} data-intro="para">
             iDream Film Infrastructure Company Limited (formerly Softbpo Global
             Services Limited) is a public company listed on BSE Limited (Scrip
             Code: 504375 <span className={styles.sep}>|</span> Scrip ID: IDREAM{" "}
             <span className={styles.sep}>|</span> ISIN: INE459E01012).
-            Incorporated on 3&nbsp;October&nbsp;1981, the Company is promoted by
-            Northvale Capital Partners Pte. Ltd., Singapore, a cross-border
+            Incorporated on 3rd&nbsp;October&nbsp;1981, the Company is promoted
+            by Northvale Capital Partners Pte. Ltd., Singapore, a cross-border
             investment holding group.
           </p>
 
-          <p className={`${styles.para} ${styles.paraRight}`} data-intro="para">
+          <p className={styles.para} data-intro="para">
             With the acquisition of ETUNNEL Inc., Seoul, Republic of Korea, the
             Company has extended its business into biometric authentication and
             cyber-security solutions for governments and enterprises. The

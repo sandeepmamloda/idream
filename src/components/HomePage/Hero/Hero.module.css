@@ -89,7 +89,7 @@
   font-size: clamp(18px, 14px + 1.04vw, 32px);
   line-height: 1.2;
   letter-spacing: 0.005em;
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
   color: var(--hero-eyebrow);
 }
 

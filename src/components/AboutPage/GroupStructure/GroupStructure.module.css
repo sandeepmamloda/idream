@@ -6,8 +6,9 @@
                radius 16, label 12px red caps, name 28px/600, meta 16px
      lines   → 1px black, arrow head at the bottom, 64px tall
                (ownership line: line → red pill → line)
+     bottom  → 2 subsidiaries side by side (stacked on phones)
      footnote→ 20px grey
-   Breakpoints: ≤768 | ≤480 | ≤360
+   Breakpoints: ≤768 (subsidiaries stack) | ≤480 | ≤360
    ========================================================= */
 
 .section {
@@ -145,6 +146,20 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* Subsidiaries row: boxes side by side, same height */
+.boxRow {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(24px, 4.7vw, 82px);
+}
+
+.boxInRow {
+  flex: 0 1 580px;
+  justify-content: center; /* content beech mein, chahe naam 1 line ho ya 2 */
+}
+
 /* Connector: line(s) + optional pill + arrow head */
 .connector {
   display: flex;
@@ -201,6 +216,20 @@
 }
 
 /* ================= RESPONSIVE ================= */
+
+/* Phones: subsidiaries ek ke neeche ek */
+@media (max-width: 768px) {
+  .boxRow {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .boxInRow {
+    flex: 0 0 auto;
+    width: min(580px, 100%);
+  }
+}
 
 @media (max-width: 480px) {
   .box,

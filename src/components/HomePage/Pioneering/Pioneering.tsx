@@ -2,6 +2,7 @@
 
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -16,19 +17,24 @@ const CLEAR = "transform,opacity,visibility";
 /* ─── Content ─────────────────────────────────────────── */
 const HEADING = "About the Company";
 
+/* "Report" (cream) card par click karne se yahan jayenge */
+const REPORT_HREF = "/investors";
+
 const HIGHLIGHTS = [
   {
     title: "BEFORE · 1981–2025",
     points: [
-      "Incorporated on 3 October 1981 as Softbpo Global Services Limited",
-      "Name changed to iDream Film Infrastructure Company Limited on 17.12.2009",
+      "Incorporated on 3rd October 1981 as Vasudha Trading & Agencies Limited",
+      "Name changed to Datamatics Global Services Limited on 19th March 2003",
+      "Name changed to Softbpo Global Services Limited on 20th January 2005",
+      "Name changed to iDream Film Infrastructure Company Limited on 17th December 2009"
     ],
   },
   {
     title: "After · 2026 Onwards",
     points: [
       "Promoted by Northvale Capital Partners Pte. Ltd., Singapore",
-      "ETUNNEL Inc., Seoul subsidiary from 21.05.2026",
+      "ETUNNEL Inc., Seoul, South Korea [wholly owned subsidiary from 21th May 2026]",
       "Biometric authentication and cyber-security for governments and enterprises",
     ],
   },
@@ -107,10 +113,11 @@ function Recognition({ sizes }: { sizes: string }) {
 function Report({ sizes }: { sizes: string }) {
   return (
     <>
-      <div className={styles.textCard}>
+      <Link href={REPORT_HREF} className={`${styles.textCard} ${styles.cardLink}`}>
         <div className={styles.reportHeader}>
           <span className={styles.cardLabel}>Report</span>
-          <button type="button" className={styles.arrowBtn} aria-label="Open report">
+          {/* Poora card link hai, isliye arrow sirf dikhawati hai (button nahi) */}
+          <span className={styles.arrowBtn} aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
                 d="M4 12L12 4M12 4H6M12 4V10"
@@ -120,12 +127,12 @@ function Report({ sizes }: { sizes: string }) {
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </span>
         </div>
         <p className={`${styles.cardText} ${styles.cardTextNarrow}`}>
           Annual Report 2025–26 →
         </p>
-      </div>
+      </Link>
       <div className={styles.standaloneImageWrap} data-reveal-img>
         <Image
           src="/images/about-studio.jpg"

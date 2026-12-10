@@ -1,9 +1,9 @@
 /* =========================================================
    INTRODUCTION SECTION
    Design frame: 1728 wide → 1528 content (100px side padding)
-   Layout: heading + gradient line, paragraph 1 left-aligned,
-           paragraph 2 pushed right and right-aligned (staggered).
-   Breakpoints: ≤1280 | ≤1024 | ≤768 (both paragraphs left) | ≤480 | ≤360
+   Layout: heading + gradient line, then two full-width,
+           justified paragraphs one below the other.
+   Breakpoints: ≤1024 | ≤768 (paragraphs left-aligned) | ≤360
    ========================================================= */
 
 .section {
@@ -11,7 +11,7 @@
   --text: #1a1a1a;
   --font: var(--font-inter), "Inter", sans-serif;
 
-  padding: clamp(60px, 40px + 3.5vw, 100px) 0;
+  padding: clamp(48px, 32px + 3vw, 80px) 0;
   background: #ffffff;
   overflow: hidden;
 }
@@ -54,7 +54,7 @@
   display: inline-block;
 }
 
-/* Blue → red line (same as About section) */
+/* Blue → red line */
 .underline {
   display: block;
   width: min(830px, 100%);
@@ -67,64 +67,50 @@
 
 /* ─── Paragraphs ──────────────────────────────────────── */
 .body {
-  margin-top: clamp(32px, 16px + 3vw, 60px);
+  margin-top: clamp(28px, 14px + 2.6vw, 56px);
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 16px + 2.2vw, 58px);
+  gap: clamp(6px, 0.6vw, 10px); /* design: paragraphs almost touch */
 }
 
 .para {
   margin: 0;
-  max-width: 41em; /* ≈1240px at 32px — matches the design line breaks */
+  max-width: 1508px; /* design text width */
   font-family: var(--font);
   font-weight: 400;
   font-size: clamp(17px, 12px + 1.16vw, 32px);
   line-height: 1.375;
   letter-spacing: 0;
   color: var(--text);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: manual;
 }
 
-.paraLeft {
-  align-self: flex-start;
-  text-align: left;
-}
-
-.paraRight {
-  align-self: flex-end;
-  text-align: right;
-}
-
-/* "|" separators in the scrip line — a touch lighter */
+/* "|" separators in the scrip line */
 .sep {
-  color: rgba(26, 26, 26, 0.55);
+  padding: 0 0.1em;
+  color: inherit;
 }
 
 /* ================= RESPONSIVE ================= */
 
-@media (max-width: 1280px) {
-  .para {
-    max-width: 44em;
-  }
-}
-
 @media (max-width: 1024px) {
-  .para {
-    max-width: 46em;
+  .body {
+    gap: 12px;
   }
 }
 
-/* Phones & small tablets: right-aligned text is hard to read when
-   narrow, so both paragraphs become left-aligned and full width. */
+/* Narrow screens: justified text leaves big gaps between words,
+   so paragraphs switch to normal left alignment. */
 @media (max-width: 768px) {
-  .para,
-  .paraRight {
-    align-self: stretch;
-    max-width: none;
+  .para {
     text-align: left;
+    line-height: 1.5;
   }
 
-  .para {
-    line-height: 1.45;
+  .body {
+    gap: 16px;
   }
 }
 

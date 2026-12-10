@@ -18,10 +18,9 @@ type Entity = {
   name: string;
   meta: string; // grey line under the name
   highlight?: boolean; // blue filled box (the listed company)
-  /* Optional pill on the line ABOVE this box, e.g. "100% Ownership*" */
-  ownership?: string;
 };
 
+/* Upar se neeche, ek ke neeche ek */
 const ENTITIES: Entity[] = [
   {
     label: "Promoter",
@@ -34,11 +33,22 @@ const ENTITIES: Entity[] = [
     meta: "India · BSE-listed",
     highlight: true,
   },
+];
+
+/* Red pill on the line above the subsidiaries */
+const OWNERSHIP = "100% Ownership*";
+
+/* Sabse neeche, saath-saath (side by side) */
+const SUBSIDIARIES: Entity[] = [
   {
     label: "Subsidiary",
     name: "ETUNNEL Inc.",
     meta: "Republic of Korea",
-    ownership: "100% Ownership*",
+  },
+  {
+    label: "Subsidiary",
+    name: "ETUNNEL Technologies Private Limited",
+    meta: "India",
   },
 ];
 
@@ -163,17 +173,7 @@ export default function GroupStructure() {
               {/* Connector from the previous box */}
               {i > 0 && (
                 <div className={styles.connector}>
-                  {entity.ownership ? (
-                    <>
-                      <span className={`${styles.line} ${styles.lineShort}`} data-gs-step="line" aria-hidden="true" />
-                      <span className={styles.pill} data-gs-step="pill">
-                        {entity.ownership}
-                      </span>
-                      <span className={`${styles.line} ${styles.lineShort}`} data-gs-step="line" aria-hidden="true" />
-                    </>
-                  ) : (
-                    <span className={styles.line} data-gs-step="line" aria-hidden="true" />
-                  )}
+                  <span className={styles.line} data-gs-step="line" aria-hidden="true" />
                   <ArrowHead />
                 </div>
               )}
@@ -189,6 +189,31 @@ export default function GroupStructure() {
               </div>
             </Fragment>
           ))}
+
+          {SUBSIDIARIES.length > 0 && (
+            <>
+              {/* Connector: line → red pill → line → arrow */}
+              <div className={styles.connector}>
+                <span className={`${styles.line} ${styles.lineShort}`} data-gs-step="line" aria-hidden="true" />
+                <span className={styles.pill} data-gs-step="pill">
+                  {OWNERSHIP}
+                </span>
+                <span className={`${styles.line} ${styles.lineShort}`} data-gs-step="line" aria-hidden="true" />
+                <ArrowHead />
+              </div>
+
+              {/* Subsidiaries side by side */}
+              <div className={styles.boxRow}>
+                {SUBSIDIARIES.map((entity) => (
+                  <div key={entity.name} className={`${styles.box} ${styles.boxInRow}`} data-gs-step="box">
+                    <span className={styles.boxLabel}>{entity.label}</span>
+                    <h3 className={styles.boxName}>{entity.name}</h3>
+                    <span className={styles.boxMeta}>{entity.meta}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         <p className={styles.footnote} data-gs="note">

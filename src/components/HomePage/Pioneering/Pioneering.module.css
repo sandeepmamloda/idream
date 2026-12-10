@@ -235,6 +235,25 @@
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+/* Report card ab link hai: design wahi rahe (koi blue colour / underline nahi) */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Arrow pehle <button> tha; browser button ko border-box deta hai,
+   isliye span ko bhi wahi diya taaki circle bilkul 40px hi rahe */
+.cardLink .arrowBtn {
+  box-sizing: border-box;
+}
+
 .standaloneImageWrap {
   position: relative;
   width: 100%;
@@ -329,7 +348,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .arrowBtn:hover {
+  .arrowBtn:hover,
+  .cardLink:hover .arrowBtn {
     background: var(--card-bg);
     transform: translate(1px, -1px);
   }
@@ -524,6 +544,7 @@
   }
 
   .arrowBtn:hover,
+  .cardLink:hover .arrowBtn,
   .overlayArrow:hover {
     transform: none;
   }

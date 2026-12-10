@@ -17,7 +17,7 @@ const HEADING = "ETUNNEL Inc., Republic of Korea · Biometric authentication and
 
 const PROFILE = [
   { label: "Headquarters", value: "#1011–1015, Building C, H Business Park, 26 Beopwon-ro 9-gil, Songpa-gu, Seoul 05836" },
-  { label: "Status:", value: "Subsidiary from 21.05.2026 " },
+  { label: "Status:", value: "Wholly Owned Subsidiary from 21st May 2026 " },
   { label: "Business:", value: "Biometric authentication & cybersecurity" },
   { label: "Products:", value: "Finger vein devices " },
   { label: "Biometric PC Log-on", value: "Fingerprint smart ID cards · Card readers · DocStory" },

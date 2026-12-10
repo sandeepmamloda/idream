@@ -13,51 +13,42 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
    so the section ends up styled only by OurJourney.module.css. */
 const CLEAR = "transform,opacity,visibility";
 
+/* Icons:  🎬 journey-1981.png  ·  📈 journey-bse.png  ·  🚀 journey-2026.png */
 const milestones = [
   {
     icon: "/images/journey-1981.png",
     year: "03.10.1981",
-    label: "Incorporated as Softbpo Global Services Limited.",
-    // cardTitle: "Our Mission",
-    // description:
-    //   "To provide cutting-edge infrastructure solutions that empower the film and entertainment industry to create exceptional content and experiences.",
-    // borderColorClass: styles.borderBlue,
+    label: "Incorporated as Vasudha Trading & Agencies Limited.",
+  },
+  {
+    icon: "/images/journey-1981.png",
+    year: "19.03.2003",
+    label: "Renamed to Datamatics Global Services Limited",
+  },
+  {
+    icon: "/images/journey-1981.png",
+    year: "21.01.2005",
+    label: "Renamed to Softbpo Global Services Limited",
   },
   {
     icon: "/images/journey-1981.png",
     year: "17.12.2009",
-    label: "Renamed iDream Film Infrastructure Company Limited ",
-    // cardTitle: "Our Mission",
-    // description:
-    //   "To provide cutting-edge infrastructure solutions that empower the film and entertainment industry to create exceptional content and experiences.",
-    // borderColorClass: styles.borderBlue,
+    label: "Renamed to iDream Film Infrastructure Company Limited",
   },
   {
     icon: "/images/journey-bse.png",
     year: "22.12.2025",
     label: "Share Purchase Agreement with Northvale Capital Partners",
-    // cardTitle: "Our Vision",
-    // description:
-    //   "To be the most trusted and innovative infrastructure partner for the global entertainment industry, driving growth through strategic excellence.",
-    // borderColorClass: styles.borderRed,
   },
   {
     icon: "/images/journey-2026.png",
     year: "21.05.2026",
-    label: "ETUNNEL Inc. becomes a subsidiary",
-    // cardTitle: "Our Values",
-    // description:
-    //   "Excellence, innovation, integrity, and stakeholder value creation form the cornerstone of everything we do.",
-    // borderColorClass: styles.borderDarkBlue,
+    label: "ETUNNEL Inc., South Korea, becomes a Wholly Owned Subsidiary",
   },
   {
     icon: "/images/journey-2026.png",
     year: "24.06.2026",
     label: "Board and KMP reconstituted",
-    // cardTitle: "Our Values",
-    // description:
-    //   "Excellence, innovation, integrity, and stakeholder value creation form the cornerstone of everything we do.",
-    // borderColorClass: styles.borderDarkBlue,
   },
 ];
 
@@ -162,14 +153,14 @@ export default function OurJourney() {
             <div className={styles.timelineRow}>
               {milestones.map((item) => (
                 <div
-                  key={item.label}
+                  key={item.year}
                   className={styles.timelineNode}
                   data-journey="node"
                 >
                   <div className={styles.iconCircle} data-journey="icon">
                     <Image
                       src={item.icon}
-                      alt={item.label}
+                      alt=""
                       width={32}
                       height={32}
                       className={styles.iconImage}

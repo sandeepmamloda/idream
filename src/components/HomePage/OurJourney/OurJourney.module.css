@@ -43,17 +43,20 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
   margin: 0 auto;
 }
 
+/* 7 milestones: sab barabar jagah lete hain (max 260px) */
 .timelineNode {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  width: 260px;
-  flex: none;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 260px;
 }
 
 .iconCircle {
@@ -165,6 +168,44 @@
     padding-inline:64px;
   }
 }
+
+@media (max-width: 1440px) {
+  .year {
+    font-size: 22px;
+  }
+
+  .label {
+    font-size: 18px;
+    line-height: 22px;
+  }
+}
+
+/* Chhoti laptop screen: 7 milestones ek line mein tight ho jaate,
+   isliye row side mein scroll hoti hai */
+@media (min-width: 992px) and (max-width: 1280px) {
+  .timelineViewportMobile {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .timelineViewportMobile::-webkit-scrollbar {
+    display: none;
+  }
+
+  .timelineRow {
+    justify-content: flex-start;
+    width: max-content;
+    gap: 24px;
+  }
+
+  .timelineNode {
+    flex: 0 0 190px;
+    max-width: none;
+    scroll-snap-align: start;
+  }
+}
 /* ─── ONLY MOBILE/TABLET RESPONSIVE SWIPING RULES ─── */
 @media (max-width: 991px) {
   .container {
@@ -205,6 +246,7 @@
   .timelineNode {
     flex: 0 0 calc(100vw - 48px); /* Container padding adjusted width */
     width: calc(100vw - 48px);
+    max-width: none;
     scroll-snap-align: start;
     box-sizing: border-box;
   }

@@ -285,7 +285,7 @@ export default function Hero() {
         <div className={styles.newsInner}>
           <p className={styles.newsText}>{NEWS.text}</p>
           <Link
-            href="/about"
+            href="/news-room"
             className={styles.newsLink}
             aria-label={`Read more: ${NEWS.text}`}
           >

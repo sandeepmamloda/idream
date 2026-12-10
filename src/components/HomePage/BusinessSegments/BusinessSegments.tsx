@@ -197,7 +197,7 @@ export default function BusinessSegments() {
           </h2>
           <div className={styles.underline} data-bs="line" />
           <p className={styles.subHeading} data-bs="sub">
-            Comprehensive solutions across the entertainment value chain
+            
           </p>
         </div>
 

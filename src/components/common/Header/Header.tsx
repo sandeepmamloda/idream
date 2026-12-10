@@ -16,7 +16,7 @@ const navLinks = [
   { label: "Newsroom", href: "/news-room" },
 ];
 
-const CONTACT_HREF = "/contact";
+const CONTACT_HREF = "/contact-us";
 // Extra px kept free so links never touch the logo / CTA
 const FIT_SAFETY = 8;
 

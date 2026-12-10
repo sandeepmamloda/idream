@@ -36,7 +36,7 @@ const quickLinks = [
   { label: "Subsidiaries", href: "/subsidiaries" },
   { label: "Board & Management", href: "/management" },
   { label: "Newsroom", href: "/newsroom" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 const investorLinks = [

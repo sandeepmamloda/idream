@@ -36,7 +36,7 @@ const BUSINESSES: Business[] = [
     key: "tech",
     tab: "Technology & Security Solutions",
     title: "Technology & Security Solutions",
-    image: "/images/business-tech.jpg",
+    image: "/images/about/technology-and-security-solutions.png",
     imageAlt: "Biometric security device",
     // TODO: replace with the final copy for this segment
     text: "With the acquisition of ETUNNEL Inc., Seoul, Republic of Korea, the Company has extended its business into biometric authentication and cyber-security solutions for governments and enterprises. The Company proposes to set up Etunnel Technologies Private Limited, a wholly owned Indian subsidiary, to manufacture, deploy and support these solutions in India.",

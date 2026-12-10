@@ -111,15 +111,15 @@ export default function BusinessOverview() {
                 aria-label="Business segments"
                 variants={fadeUp}
               >
-                <Link href="#film-infrastructure" className={styles.jumpLink}>
+                <span className={styles.jumpLink}>
                   Film Infrastructure
-                </Link>
+                </span>
                 <span className={styles.jumpDivider} aria-hidden="true">
                    / 
                 </span>
-                <Link href="#technology-security" className={styles.jumpLink}>
+                <span className={styles.jumpLink}>
                    Technology & Security Solutions
-                </Link>
+                </span>
               </motion.nav>
             </div>
           </motion.div>

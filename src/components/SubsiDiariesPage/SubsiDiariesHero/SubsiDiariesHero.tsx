@@ -67,9 +67,9 @@ export default function SubsidiariesHero() {
               aria-label="On this page"
               variants={fadeUp}
             >
-              <Link href="#company-profiles" className={styles.jumpLink}>
+              <span className={styles.jumpLink}>
                 Company profiles
-              </Link>
+              </span>
               <span className={styles.jumpDivider} aria-hidden="true">
                 /
               </span>

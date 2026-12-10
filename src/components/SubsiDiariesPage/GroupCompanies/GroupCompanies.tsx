@@ -22,9 +22,9 @@ const COMPANY = {
 const ACQUISITION = {
   label: "Strategic Acquisition",
   title: "How the acquisition was made",
-  stake: { value: "[100%]", caption: "Issued share capital of ETUNNEL Inc." },
+  stake: { value: "100%", caption: "Issued share capital of ETUNNEL Inc." },
   consideration: { value: "Share Swap", caption: "Consideration other than cash" },
-  note: "The Company acquired [100%] of the issued share capital of ETUNNEL Inc. through a share swap, issuing equity shares on a preferential basis to ETUNNEL shareholders in exchange for their ETUNNEL shares.",
+  note: "The Company acquired 100% of the issued share capital of ETUNNEL Inc. through a share swap, issuing equity shares on a preferential basis to ETUNNEL shareholders in exchange for their ETUNNEL shares.",
   milestonesLabel: "Regulatory milestones",
   milestones: [
     {
@@ -53,12 +53,22 @@ const CORPORATE_INFO = {
     { label: "Country of incorporation", value: "Republic of Korea" },
     { label: "Ownership", value: "[100%]" },
     { label: "Relationship", value: "Subsidiary" },
-    { label: "Material subsidiary", value: "[Yes/No]" },
+    { label: "Material subsidiary", value: "Yes" },
   ],
   policy: {
     label: "Material Subsidiary Policy",
     href: "#", // TODO: link to the policy PDF / page
   },
+};
+
+/* Bottom right: proposed entity card */
+const PROPOSED_ENTITY = {
+  badge: "Approved",
+  name: "Etunnel Technologies Limited",
+  description:
+    "Etunnel Technologies Limited is a proposed entity, not an operating subsidiary.",
+  statusLabel: "Entity status",
+  statusValue: "Approved",
 };
 
 /* ↗ arrow for the policy link */
@@ -237,7 +247,7 @@ export default function GroupCompanies() {
             </div>
           </motion.article>
 
-          {/* ── Bottom (full width): corporate information ── */}
+          {/* ── Bottom left: corporate information ── */}
           <motion.article
             className={`${styles.card} ${styles.cardLight} ${styles.cardInfo}`}
             variants={fadeUp}
@@ -255,7 +265,7 @@ export default function GroupCompanies() {
             </dl>
 
             <a
-              href={CORPORATE_INFO.policy.href}
+              href="/investors"
               className={styles.policyRow}
               target="_blank"
               rel="noopener noreferrer"
@@ -263,6 +273,21 @@ export default function GroupCompanies() {
               <span className={styles.infoLabel}>{CORPORATE_INFO.policy.label}</span>
               <ArrowUpRight />
             </a>
+          </motion.article>
+
+          {/* ── Bottom right: proposed entity ── */}
+          <motion.article
+            className={`${styles.card} ${styles.cardLight} ${styles.cardEntity}`}
+            variants={fadeUp}
+          >
+            <span className={styles.entityBadge}>{PROPOSED_ENTITY.badge}</span>
+            <h3 className={styles.entityName}>{PROPOSED_ENTITY.name}</h3>
+            <p className={styles.entityDescription}>{PROPOSED_ENTITY.description}</p>
+
+            <dl className={styles.entityMeta}>
+              <dt className={styles.entityMetaLabel}>{PROPOSED_ENTITY.statusLabel}</dt>
+              <dd className={styles.entityMetaValue}>{PROPOSED_ENTITY.statusValue}</dd>
+            </dl>
           </motion.article>
         </motion.div>
       </div>

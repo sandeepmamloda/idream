@@ -5,7 +5,9 @@
           left  → dark ETUNNEL card (padding 40 / 42)
           right → white "How the acquisition was made" card
                   (stats, note, regulatory milestone timeline)
-   Row 2: full-width white "Corporate Information" card
+   Row 2: two white cards side by side
+          left  → "Corporate Information" card
+          right → "Etunnel Technologies Limited" proposed entity card
    Breakpoints: ≤1440 | ≤1024 | ≤900 (cards stack) | ≤600 | ≤360
    ========================================================= */
 
@@ -349,10 +351,9 @@
 
 /* ─── Bottom: corporate information card ─────────────── */
 .cardInfo {
-  grid-column: 1 / -1;
   gap: 0;
   align-items: stretch;
-  padding: clamp(22px, 1.6vw, 28px) clamp(18px, 1.3vw, 22px) clamp(16px, 1.2vw, 22px);
+  padding: 40px 42px 28px;
 }
 
 .infoName {
@@ -367,7 +368,7 @@
 .infoSubtitle {
   margin: 10px 0 0;
   padding-bottom: 12px;
-  border-bottom: 1px solid #9ca3af;
+  border-bottom: 1px solid #f3c4c8; /* soft red divider (Figma) */
   font-family: var(--font);
   font-weight: 500;
   font-size: 16px;
@@ -432,6 +433,73 @@
   outline-offset: 4px;
 }
 
+/* ─── Bottom right: proposed entity card ─────────────── */
+.cardEntity {
+  gap: 0;
+  align-items: stretch;
+  padding: 40px 42px;
+}
+
+.entityBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 100px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+  background: #fbe9e8;
+  color: var(--label-red);
+}
+
+.entityName {
+  margin: 28px 0 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(26px, 21px + 0.85vw, 36px);
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.entityDescription {
+  margin: 28px 0 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 14.5px + 0.35vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.entityMeta {
+  margin: clamp(28px, 3vw, 52px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entityMetaLabel {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+.entityMetaValue {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(18px, 16px + 0.25vw, 20px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: translateY(-4px);
@@ -465,6 +533,11 @@
     padding: 30px 30px 32px;
     gap: 18px;
   }
+
+  .cardInfo,
+  .cardEntity {
+    padding: 30px 30px 26px;
+  }
 }
 
 /* Cards stack */
@@ -485,7 +558,18 @@
     gap: 14px;
   }
 
-  .badge {
+  .cardInfo,
+  .cardEntity {
+    padding: 24px 22px;
+  }
+
+  .entityName,
+  .entityDescription {
+    margin-top: 18px;
+  }
+
+  .badge,
+  .entityBadge {
     font-size: 12px;
     padding: 6px 12px;
   }
@@ -506,7 +590,9 @@
 }
 
 @media (max-width: 360px) {
-  .cardDark {
+  .cardDark,
+  .cardInfo,
+  .cardEntity {
     padding: 22px 18px 24px;
   }
 

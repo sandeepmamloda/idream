@@ -1,0 +1,18 @@
+import { defineTab, pdfs } from "./helpers";
+
+/* PDFs yahan hain: public/files/investor/Policies and Disclosures/ */
+const DIR = "Policies and Disclosures";
+
+export default defineTab({
+  id: "policies-disclosures",
+  label: "Policies & Disclosures",
+  subtitle: "Policies adopted by the Board of Directors.",
+  files: pdfs(DIR, [
+    ["Policy-for-determination-of-Material-Events-or-information.pdf", "Policy for Determination of Material Events or Information"],
+    ["Related-Party-Policy.pdf", "Related Party Transactions Policy"],
+    ["IFICL_Material-Subsidiary-policy.pdf", "Policy for Determining Material Subsidiary"],
+    ["Vigil-Mechanism-Policy.pdf", "Vigil Mechanism Policy"],
+    ["Preservation-of-Records-Policy.pdf", "Preservation of Records Policy"],
+    ["Archival-Policy.pdf", "Archival Policy"],
+  ], "Policy"),
+});

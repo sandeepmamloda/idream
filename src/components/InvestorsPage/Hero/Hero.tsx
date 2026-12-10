@@ -18,14 +18,14 @@ export default function Hero() {
         </div>
 
         {/* Dynamic Buttons */}
-        <div className={styles.buttonGroup}>
+        {/* <div className={styles.buttonGroup}>
           <button className={styles.btnPrimary} aria-label="Download Annual Report">
             Download Annual Report
           </button>
           <button className={styles.btnSecondary} aria-label="View Financial Results">
             View Financial Results
           </button>
-        </div>
+        </div> */}
       </div>
 
       {/* Stats Bar */}

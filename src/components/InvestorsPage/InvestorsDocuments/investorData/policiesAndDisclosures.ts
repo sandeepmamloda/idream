@@ -4,8 +4,8 @@ import { defineTab, pdfs } from "./helpers";
 const DIR = "Policies and Disclosures";
 
 export default defineTab({
-  id: "policies-disclosures",
-  label: "Policies & Disclosures",
+  id: "policies-and-disclosures",
+  label: "Policies and Disclosures",
   subtitle: "Policies adopted by the Board of Directors.",
   files: pdfs(DIR, [
     ["Policy-for-determination-of-Material-Events-or-information.pdf", "Policy for Determination of Material Events or Information"],

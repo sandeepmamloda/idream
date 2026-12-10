@@ -4,7 +4,7 @@ import { defineTab, folder, pdfs } from "./helpers";
 const DIR = "Material Subsidiary";
 
 export default defineTab({
-  id: "subsidiaries",
+  id: "material-subsidiary",
   label: "Material Subsidiary",
   subtitle: "Audited financial statements of the material subsidiary.",
   folders: [

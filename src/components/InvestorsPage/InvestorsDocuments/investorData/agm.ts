@@ -1,15 +1,12 @@
 import { defineTab, folder, pdfs } from "./helpers";
 
-/* PDFs yahan hain:
-   public/files/investor/AGM/<41st AGM ... 45th AGM>/
-   public/files/investor/Other/EGM/ */
+/* PDFs yahan hain: public/files/investor/AGM/<41st AGM ... 45th AGM>/ */
 const AGM = "AGM";
-const EGM = "Other/EGM";
 
 export default defineTab({
-  id: "agm-eogm",
-  label: "AGM / EGM",
-  subtitle: "Notices, annual reports, voting results, and proceedings of general meetings.",
+  id: "agm",
+  label: "AGM",
+  subtitle: "Notices, annual reports, voting results, and outcomes of Annual General Meetings.",
   notice: "Select a meeting to see its documents.",
   layout: "tabs", // har meeting ek tab
 
@@ -86,17 +83,5 @@ export default defineTab({
       ], "41st AGM"),
     }),
 
-    /* ===================== EGM ===================== */
-    folder("EGM 2025", {
-      files: pdfs(EGM, [
-        ["NOTICE_EGM-2025.pdf", "Notice of EGM 2025"],
-        ["CORRIGENDUM_EGM-NOTICE.pdf", "Corrigendum to EGM Notice"],
-        ["2ND-CORRIGENDUM_EGM_NOTICE.pdf", "2nd Corrigendum to EGM Notice"],
-        ["Adjournment-Of-EGM.pdf", "Adjournment of EGM"],
-        ["Intimation-of-Notice-of-adjourned_EGM.pdf", "Intimation of Notice of Adjourned EGM"],
-        ["Proceedings_EGM.pdf", "Proceedings of EGM"],
-        ["Voting-Results-_EGM.pdf", "Voting Results of EGM"],
-      ], "EGM 2025"),
-    }),
   ],
 });

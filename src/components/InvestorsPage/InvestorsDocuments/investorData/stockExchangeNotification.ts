@@ -53,8 +53,8 @@ function fyFile(fy: string, file: string, label: string): InvestorDoc {
    ========================================================= */
 
 export default defineTab({
-  id: "stock-exchange-disclosures",
-  label: "Stock Exchange Disclosures",
+  id: "stock-exchange-notification",
+  label: "Stock Exchange Notification",
   subtitle: "Intimations, outcomes, and other disclosures filed with the stock exchange.",
   notice: "Select a financial year, then open a quarter or meeting to see its filings.",
   layout: "tabs",

@@ -33,8 +33,8 @@ const result = (fy: string, month: QuarterMonth, year: number, opts: DocOptions 
 const direct = (title: string, opts: DocOptions = {}) => doc(title, { dir: DIR, ...opts });
 
 export default defineTab({
-  id: "financial-results",
-  label: "Financial Results",
+  id: "financial-information",
+  label: "Financial Information",
   subtitle: "Financial results by financial year, board meeting outcomes, and annual reports.",
   notice: "Select a tab to see its documents. Latest documents appear first.",
   layout: "tabs", // har financial year ek tab

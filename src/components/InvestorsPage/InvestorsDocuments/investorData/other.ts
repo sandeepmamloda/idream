@@ -1,13 +1,12 @@
 import { defineTab, folder, pdfs } from "./helpers";
 
-/* PDFs yahan hain: public/files/investor/Other/
-   (Other/EGM wali PDFs "AGM / EGM" tab mein hain) */
+/* PDFs yahan hain: public/files/investor/Other/ (EGM, Preferential Issue, AOA, MOA) */
 const DIR = "Other";
 
 export default defineTab({
-  id: "other-disclosures",
-  label: "Other Disclosures",
-  subtitle: "Charter documents and preferential issue related disclosures.",
+  id: "other",
+  label: "Other",
+  subtitle: "EGM, preferential issue, and charter documents.",
 
   /* Other/ folder ke andar seedhi padi PDFs */
   files: pdfs(DIR, [
@@ -16,6 +15,19 @@ export default defineTab({
   ], "Charter Document"),
 
   folders: [
+    /* ===================== EGM ===================== */
+    folder("EGM", {
+      files: pdfs(`${DIR}/EGM`, [
+        ["NOTICE_EGM-2025.pdf", "Notice of EGM 2025"],
+        ["CORRIGENDUM_EGM-NOTICE.pdf", "Corrigendum to EGM Notice"],
+        ["2ND-CORRIGENDUM_EGM_NOTICE.pdf", "2nd Corrigendum to EGM Notice"],
+        ["Adjournment-Of-EGM.pdf", "Adjournment of EGM"],
+        ["Intimation-of-Notice-of-adjourned_EGM.pdf", "Intimation of Notice of Adjourned EGM"],
+        ["Proceedings_EGM.pdf", "Proceedings of EGM"],
+        ["Voting-Results-_EGM.pdf", "Voting Results of EGM"],
+      ], "EGM 2025"),
+    }),
+
     folder("Preferential Issue", {
       files: pdfs(`${DIR}/Preferential Issue`, [
         "0.1.-Intimation-of-Deferment-of-Board-Meeting.pdf",

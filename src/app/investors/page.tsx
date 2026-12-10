@@ -1,6 +1,6 @@
 import Hero from "@/components/InvestorsPage/Hero/Hero";
 import FinancialPerformance from "@/components/InvestorsPage/FinancialPerformance/FinancialPerformance";
-import Tab from "@/components/InvestorsPage/InvestorDocuments/Tabs";
+import Tab from "@/components/InvestorsPage/InvestorsDocuments/Tabs";
 import AnnualReports from "@/components/InvestorsPage/AnnualReports/AnnualReports";
 import FinancialResults from "@/components/InvestorsPage/FinancialResults/FinancialResults";
 import CorporateGovernance from "@/components/InvestorsPage/CorporateGovernance/CorporateGovernance";

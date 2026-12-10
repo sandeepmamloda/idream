@@ -1,243 +1,264 @@
-/* Dark Container to match Dark Theme Governance section */
+/* ==========================================
+   Investor Contact (Dark Theme, Figma-aligned)
+   ========================================== */
+
 .sectionContainer {
-    background-color: #0F192E;
-    padding: 100px 200px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    align-items: center;
-    font-family: 'Inter', sans-serif;
-    box-sizing: border-box;
-    width: 100%;
+  --ic-bg: #0F192E;
+  --ic-card-bg: #1A2A4A;
+  --ic-card-border: rgba(255, 255, 255, 0.08);
+  --ic-white: #FFFFFF;
+  --ic-muted: #D0D5DD;
+  --ic-note: #6A7282;   /* Figma value. For better contrast use #99A1AF */
+  --ic-accent: #FF0000;
+  --ic-blue: #2B7FFF;
+  --ic-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  background-color: var(--ic-bg);
+  width: 100%;
+  padding: 100px clamp(24px, 11.6vw, 200px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--ic-font);
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+.headerGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 80px;
+  text-align: center;
+}
+
+.redTag {
+  color: var(--ic-accent);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--ic-white);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 110%;
+  margin: 0;
+}
+
+/* ---------- Grid: 2 columns, RTA spans full width ---------- */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: 1328px;
+  margin-bottom: 80px;
+}
+
+.contactCard {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ic-card-bg);
+  border: 1px solid var(--ic-card-border);
+  border-radius: 24px;
+  padding: 48px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.cardRoleTag {
+  color: var(--ic-accent);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 120%;
+  margin: 0 0 32px 0;
+}
+
+.nameHeading {
+  color: var(--ic-white);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 120%;
+  margin: 0 0 12px 0;
+}
+
+.roleDetail {
+  color: var(--ic-muted);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 140%;
+  margin: 0 0 32px 0;
+}
+
+/* ---------- Contact details ---------- */
+.detailsGroup {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.infoLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Multi-line address: keep icon aligned with first line */
+.addressLine {
+  align-items: flex-start;
+}
+
+.addressLine .icon {
+  margin-top: 1px;
+}
+
+.infoLink,
+.infoText {
+  color: var(--ic-white);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 125%;
+  font-style: normal; /* reset <address> italics */
+  margin: 0;
+  overflow-wrap: anywhere; /* long emails never overflow on mobile */
+}
+
+.infoLink {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.infoLink:hover,
+.infoLink:focus-visible {
+  color: var(--ic-muted);
+  text-decoration: underline;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--ic-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Grievance note ---------- */
+.grievanceNote {
+  width: 100%;
+  max-width: 1328px;
+  text-align: center;
+  color: var(--ic-note);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  margin: 0;
+}
+
+.grievanceLabel {
+  color: var(--ic-blue);
+}
+
+.grievanceLink {
+  color: var(--ic-accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: opacity 0.2s ease;
+}
+
+.grievanceLink:hover,
+.grievanceLink:focus-visible {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   Responsive Breakpoints
+   ========================================== */
+
+@media (max-width: 1200px) {
+  .sectionContainer {
+    padding-top: 80px;
+    padding-bottom: 80px;
   }
-  
-  /* Header structural layout block */
-  .headerGroup {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 1328px;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 64px;
-  }
-  
-  /* RED TAG "CONTACT" */
-  .redTag {
-    font-family: 'Inter Bold';
-    color: #FF0000;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    margin: 0;
-  }
-  
-  /* Header Title "Investor Contact" */
-  .title {
-    font-family: 'Inter Medium';
-    color: #FFFFFF;
-    font-weight: 500;
-    font-size: 48px;
-    line-height: 100%;
-    margin: 0;
-  }
-  
-  /* 2-Column Horizontal Grid Container */
-  .gridContainer {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    max-width: 1628px;
-    gap: 32px; /* Layout gap between the two contact blocks */
-    box-sizing: border-box;
-    margin-bottom: 64px; /* Space before the grievance text */
-  }
-  
-  /* Individual Contact Card Blocks */
+
   .contactCard {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    background-color: #1A2A4A;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
     padding: 40px;
-    box-sizing: border-box;
   }
-  
-  /* Red Bold Header tags inside the cards */
-  .cardRoleTag {
-    font-family: 'Inter Bold';
-    color: #FF0000;
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 100%;
-    margin: 0 0 24px 0;
+
+  .gridContainer {
+    gap: 32px;
   }
-  
-  /* Main Name Heading Element (32px from Figma specs) */
-  .nameHeading {
-    font-family: 'Inter Semi Bold';
-    color: #FFFFFF;
-    font-weight: 600;
-    font-size: 32px;
-    line-height: 120%;
-    margin: 0 0 12px 0;
+}
+
+@media (max-width: 991px) {
+  .gridContainer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 56px;
   }
-  
-  /* Role details descriptor text */
-  .roleDetail {
-    font-family: 'Inter Regular';
-    color: #D0D5DD;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 140%;
-    margin: 0 0 32px 0;
+
+  .headerGroup {
+    margin-bottom: 56px;
   }
-  
-  /* Divider Line within the cards */
-  .divider {
-    width: 100%;
-    height: 1px;
-    background-color: rgba(255, 255, 255, 0.1);
-    margin-bottom: 32px;
-    display: none;
+}
+
+@media (max-width: 768px) {
+  .sectionContainer {
+    padding: 60px 24px;
   }
-  
-  /* Contact Details Info Wrapper Block */
-  .detailsGroup {
-    display: flex;
-    flex-direction: column;
+
+  .headerGroup {
     gap: 16px;
+    margin-bottom: 40px;
   }
-  
-  /* Individual detail line wrapper */
-  .infoLine {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+
+  .title {
+    font-size: 32px;
   }
-  
-  /* Info link styles */
-  .infoLink {
-    font-family: 'Inter Regular';
-    color: #FFFFFF;
-    font-weight: 400;
+
+  .contactCard {
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  .cardRoleTag {
     font-size: 18px;
-    line-height: 100%;
-    text-decoration: none;
-    transition: color 0.2s ease;
+    margin-bottom: 20px;
   }
-  
-  .infoLink:hover {
-    color: #D0D5DD;
+
+  .nameHeading {
+    font-size: 24px;
   }
-  
-  /* Plain info text style (non-links) */
-  .infoText {
-    font-family: 'Inter Regular';
-    color: #FFFFFF;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 100%;
-    margin: 0;
-  }
-  
-  /* Custom SVG icon colors */
-  .icon {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: #FF0000;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  
-  /* ==========================================================
-     📬 GRIEVANCE REDRESSAL NOTE STYLES
-     ========================================================== */
-  .grievanceNote {
-    width: 100%;
-    max-width: 1328px;
-    text-align: center;
-    color: #6A7282; /* Base text matching Figma value background parameter mapping */
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
+
+  .roleDetail {
     font-size: 16px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    margin: 0;
-    box-sizing: border-box;
+    margin-bottom: 24px;
   }
-  
-  .grievanceLink {
-    color: #FF0000; /* Distinct red highlight matching Figma color mapping */
-    font-weight: 600; /* Semi-bold style spec */
-    text-decoration: none;
-    transition: opacity 0.2s ease;
+
+  .infoLink,
+  .infoText {
+    font-size: 16px;
   }
-  
-  .grievanceLink:hover {
-    opacity: 0.8;
+
+  .grievanceNote {
+    font-size: 14px;
+    text-align: left;
   }
-  
-  /* ==========================================================
-     📱 RESPONSIVE BREAKPOINTS (Tablet and Mobile adaptation)
-     ========================================================== */
-  
-  @media (max-width: 1200px) {
-    .sectionContainer {
-      padding: 80px 48px;
-    }
-  }
-  
-  @media (max-width: 991px) {
-    .gridContainer {
-      flex-direction: column;
-      gap: 24px;
-      margin-bottom: 48px;
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .sectionContainer {
-      padding: 60px 24px;
-    }
-  
-    .headerGroup {
-      margin-bottom: 40px;
-    }
-  
-    .title {
-      font-size: 32px;
-    }
-  
-    .nameHeading {
-      font-size: 26px;
-    }
-  
-    .contactCard {
-      padding: 24px;
-    }
-  
-    .roleDetail {
-      font-size: 16px;
-      margin-bottom: 24px;
-    }
-  
-    .divider {
-      margin-bottom: 24px;
-    }
-  
-    .infoLink, .infoText {
-      font-size: 16px;
-    }
-  
-    .grievanceNote {
-      font-size: 14px;
-      line-height: 140%; /* Wrap cleanly on small viewports */
-    }
-  }
+}

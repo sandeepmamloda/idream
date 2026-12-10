@@ -12,11 +12,11 @@ export default function InvestorsPage() {
     <>
       <Hero />
       <FinancialPerformance />
-      <AnnualReports />
-      <FinancialResults />
-      <CorporateGovernance />
-      <ShareholdingPattern />
-      <StockExchange />
+      {/* <AnnualReports /> */}
+      {/* <FinancialResults /> */}
+      {/* <CorporateGovernance /> */}
+      {/* <ShareholdingPattern /> */}
+      {/* <StockExchange /> */}
       <InvestorContact />
     </>
   );

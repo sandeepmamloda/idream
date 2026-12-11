@@ -23,15 +23,21 @@ interface ContactBlock {
 }
 
 /* ---------- Content — change here ---------- */
+/* Order: Row 1 → Designated Officials | KMP,  Row 2 → Compliance Officer | RTA */
 const contactData: ContactBlock[] = [
   {
-    id: 'compliance-officer',
-    roleTag: 'Compliance Officer',
+    id: 'designated-officials',
+    roleTag: 'Contact Information of Designated Officials',
     people: [
+      {
+        name: 'Mr. Baljit Singh',
+        subDetail: 'Non-Executive - Non Independent Director',
+        email: 'bsingh@northvalecapital.com',
+      },
       {
         name: 'Ms. Santosee Narayan Majhi',
         subDetail: 'Company Secretary & Compliance Officer',
-        email: 'investor.relations@idreamfilminfra.in',
+        email: 'companysecretary@idreamfilminfra.in',
         phones: [{ display: '+91 84888 28229', href: '+918488828229' }],
       },
     ],
@@ -53,6 +59,18 @@ const contactData: ContactBlock[] = [
     ],
   },
   {
+    id: 'compliance-officer',
+    roleTag: 'Compliance Officer',
+    people: [
+      {
+        name: 'Ms. Santosee Narayan Majhi',
+        subDetail: 'Company Secretary & Compliance Officer',
+        email: 'investor.relations@idreamfilminfra.in',
+        phones: [{ display: '+91 84888 28229', href: '+918488828229' }],
+      },
+    ],
+  },
+  {
     id: 'rta',
     roleTag: 'Registrar & Transfer Agent',
     people: [
@@ -70,7 +88,7 @@ const contactData: ContactBlock[] = [
         ],
       },
     ],
-    fullWidth: true,
+    // fullWidth: true → card poori width le leta hai (abhi 4 cards hain, isliye 2 x 2 grid)
   },
 ];
 
@@ -109,7 +127,7 @@ export default function InvestorContact() {
         </h2>
       </div>
 
-      {/* Cards Grid: 2 cards on top, RTA card full width below */}
+      {/* Cards Grid: 2 x 2 (Designated Officials | KMP, Compliance Officer | RTA) */}
       <div className={styles.gridContainer}>
         {contactData.map((item) => (
           <article

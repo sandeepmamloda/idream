@@ -1,8 +1,10 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
+import { AnimatePresence, motion, Variants } from "framer-motion";
 import styles from "./Footer.module.css";
 
 // ================= Animation Variants =================
@@ -47,12 +49,17 @@ const investorLinks = [
   { label: "Policies & Disclosures", href: "/investors" },
 ];
 
-const bottomLinks = [
+/* popup: true → link page par nahi jata, pop-up kholta hai */
+const bottomLinks: { label: string; href: string; popup?: boolean }[] = [
   { label: "Investor Relations", href: "/investors" },
-  { label: "Policies", href: "/policies" },
-  { label: "Disclaimer", href: "/disclaimer" },
+  { label: "Disclaimer", href: "/disclaimer", popup: true },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];
+
+const disclaimer = {
+  title: "Disclaimer",
+  text: "The information on this website is provided for general information only and does not constitute an offer, invitation or solicitation to subscribe for or buy any securities of iDream Film Infrastructure Company Limited. Some statements may be forward-looking. Actual results may differ materially because of risks and uncertainties, including regulatory approvals, market conditions, and integration of acquired businesses. The Company is under no obligation to update forward-looking statements except as required by law. In case of any inconsistency, disclosures filed with BSE Limited prevail.",
+};
 
 const contactDetails = {
   email: "info@idreamfilminfra.in",
@@ -117,8 +124,48 @@ function MailIcon() {
   );
 }
 
+function CloseIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 // ================= Footer =================
 export default function Footer() {
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const closeDisclaimer = useCallback(() => setShowDisclaimer(false), []);
+
+  /* Esc se band, background scroll lock, focus manage */
+  useEffect(() => {
+    if (!showDisclaimer) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeDisclaimer();
+    };
+    document.addEventListener("keydown", onKey);
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
+    const trigger = triggerRef.current;
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus();
+    };
+  }, [showDisclaimer, closeDisclaimer]);
+
   return (
     <footer className={styles.footer}>
       <motion.div
@@ -215,11 +262,27 @@ export default function Footer() {
               &copy; 2026 iDream Film Infrastructure Company Limited. All rights reserved.
             </p>
             <nav className={styles.legalLinks} aria-label="Legal">
-              {bottomLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={styles.legalLink}>
-                  {link.label}
-                </Link>
-              ))}
+              {bottomLinks.map((link) =>
+                link.popup ? (
+                  <button
+                    key={link.href}
+                    type="button"
+                    className={`${styles.legalLink} ${styles.legalBtn}`}
+                    aria-haspopup="dialog"
+                    aria-expanded={showDisclaimer}
+                    onClick={(e) => {
+                      triggerRef.current = e.currentTarget;
+                      setShowDisclaimer(true);
+                    }}
+                  >
+                    {link.label}
+                  </button>
+                ) : (
+                  <Link key={link.href} href={link.href} className={styles.legalLink}>
+                    {link.label}
+                  </Link>
+                )
+              )}
             </nav>
           </div>
           <p className={styles.bseInfo}>
@@ -228,6 +291,55 @@ export default function Footer() {
           </p>
         </motion.div>
       </motion.div>
+
+      {/* ── Disclaimer pop-up (body me render, taaki footer ka animation affect na kare) ── */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {showDisclaimer && (
+              <motion.div
+                key="disclaimer-overlay"
+                className={styles.modalOverlay}
+                onClick={closeDisclaimer}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <motion.div
+                  className={styles.modal}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="footer-disclaimer-title"
+                  onClick={(e) => e.stopPropagation()}
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 16, scale: 0.98 }}
+                  transition={{ duration: 0.28, ease: [0.25, 0.1, 0.25, 1] }}
+                >
+                  <div className={styles.modalHeader}>
+                    <h2 id="footer-disclaimer-title" className={styles.modalTitle}>
+                      {disclaimer.title}
+                    </h2>
+                    <button
+                      ref={closeBtnRef}
+                      type="button"
+                      className={styles.modalClose}
+                      onClick={closeDisclaimer}
+                      aria-label="Close"
+                    >
+                      <CloseIcon />
+                    </button>
+                  </div>
+                  <div className={styles.modalBody}>
+                    <p className={styles.modalText}>{disclaimer.text}</p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </footer>
   );
 }

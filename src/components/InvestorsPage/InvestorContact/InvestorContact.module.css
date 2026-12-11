@@ -51,7 +51,7 @@
   margin: 0;
 }
 
-/* ---------- Grid: 2 columns, RTA spans full width ---------- */
+/* ---------- Grid: 2 columns (fullWidth card spans both) ---------- */
 .gridContainer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

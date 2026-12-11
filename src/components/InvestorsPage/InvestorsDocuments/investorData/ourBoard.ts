@@ -9,5 +9,6 @@ export default defineTab({
   subtitle: "Composition of the Board of Directors.",
   files: pdfs(DIR, [
     ["Board-of-Directors.pdf", "Board of Directors"],
+    ["Brief Profile and Directorship of Board.pdf","Brief Profile and Directorship of Board"]
   ], "Board of Directors"),
 });

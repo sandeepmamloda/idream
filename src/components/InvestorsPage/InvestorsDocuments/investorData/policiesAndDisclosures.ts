@@ -14,5 +14,8 @@ export default defineTab({
     ["Vigil-Mechanism-Policy.pdf", "Vigil Mechanism Policy"],
     ["Preservation-of-Records-Policy.pdf", "Preservation of Records Policy"],
     ["Archival-Policy.pdf", "Archival Policy"],
+    ["Code of Conduct for Directors & Senior Management.pdf","Code of Conduct for Directors & Senior Management"],
+    ["Criteria for making payment to Non Executive Director.pdf","Criteria for making payment to Non - Executive Director"],
+    ["Terms and conditions of Appointment of  independent directors.pdf","Terms and conditions of Appointment of  Independent Directors"]
   ], "Policy"),
 });

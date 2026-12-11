@@ -39,7 +39,41 @@ const BUSINESSES: Business[] = [
     image: "/images/about/technology-and-security-solutions.png",
     imageAlt: "Biometric security device",
     // TODO: replace with the final copy for this segment
-    text: "With the acquisition of ETUNNEL Inc., Seoul, Republic of Korea, the Company has extended its business into biometric authentication and cyber-security solutions for governments and enterprises. The Company proposes to set up Etunnel Technologies Private Limited, a wholly owned Indian subsidiary, to manufacture, deploy and support these solutions in India.",
+    text: `Through its subsidiary, ETUNNEL Inc., based in Seoul, South Korea, iDream has expanded into biometric authentication and digital security solutions. It develops and supplies a
+"Total Security Solution"
+across physical and cyber
+security. Specialising in
+P2N2 core technology,
+ETUNNEL develops
+products that combine
+advanced biometric
+recognition with secure and
+convenient digital access.
+Its portfolio includes finger vein authentication devices,
+biometric login solutions,
+fingerprint-enabled smart
+ID cards, card readers and
+multimodal identity
+verification systems. These
+solutions are designed to
+support secure access,
+identity verification and
+authentication across
+enterprise and government
+environments. ·
+Certifications held by
+ETUNNEL include
+Mastercard BSOC (2022) for
+the fingerprint card, KISA
+fingerprint performance
+certification, ISO 9001:2015,
+and NIS Security Function
+Verification for DocStory.
+ETUNNEL has supplied
+fingerprint smart cards to
+the International
+Telecommunication Union
+(ITU), Geneva.`,
   },
 ];
 

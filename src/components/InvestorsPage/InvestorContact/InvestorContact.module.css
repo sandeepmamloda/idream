@@ -100,6 +100,16 @@
   margin: 0 0 32px 0;
 }
 
+/* Naam ke neeche designation na ho (jaise RTA), to details se pehle wahi gap */
+.nameNoDetail {
+  margin-bottom: 32px;
+}
+
+/* Ek card mein ek se zyada log: har naye person se pehle gap */
+.person + .person {
+  margin-top: 40px;
+}
+
 /* ---------- Contact details ---------- */
 .detailsGroup {
   list-style: none;
@@ -124,6 +134,11 @@
 
 .addressLine .icon {
   margin-top: 1px;
+}
+
+/* Address: desktop par har hissa nayi line mein (design jaisa) */
+.addressPart {
+  display: block;
 }
 
 .infoLink,
@@ -255,6 +270,19 @@
   .infoLink,
   .infoText {
     font-size: 16px;
+  }
+
+  /* Mobile: address normal wrap */
+  .addressPart {
+    display: inline;
+  }
+
+  .person + .person {
+    margin-top: 32px;
+  }
+
+  .nameNoDetail {
+    margin-bottom: 24px;
   }
 
   .grievanceNote {

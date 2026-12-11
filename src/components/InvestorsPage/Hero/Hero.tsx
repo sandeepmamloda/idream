@@ -37,18 +37,18 @@ export default function Hero() {
         </div>
 
         <div className={styles.statBlock}>
-          <h3 className={styles.statValue}>₹480 Cr</h3>
-          <span className={`${styles.statLabel} ${styles.greyLabel}`}>FY2025 Revenue</span>
+          <h3 className={styles.statValue}>504375</h3>
+          <span className={`${styles.statLabel} ${styles.greyLabel}`}>Scrip Code</span>
         </div>
 
         <div className={styles.statBlock}>
-          <h3 className={styles.statValue}>22%</h3>
-          <span className={`${styles.statLabel} ${styles.greyLabel}`}>EBITDA Margin</span>
+          <h3 className={styles.statValue}>IDREAM</h3>
+          <span className={`${styles.statLabel} ${styles.greyLabel}`}>scrip id</span>
         </div>
 
         <div className={styles.statBlock}>
-          <h3 className={styles.statValue}>₹1,200 Cr</h3>
-          <span className={`${styles.statLabel} ${styles.greyLabel}`}>Market Cap</span>
+          <h3 className={styles.statValue}>INE459E01012</h3>
+          <span className={`${styles.statLabel} ${styles.greyLabel}`}>isin</span>
         </div>
 
       </div>

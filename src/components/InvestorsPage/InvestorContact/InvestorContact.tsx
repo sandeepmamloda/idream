@@ -1,50 +1,81 @@
 import React from 'react';
 import styles from './InvestorContact.module.css';
 
+/* ---------- Types ---------- */
+interface Phone {
+  display: string; // screen par dikhne wala number
+  href: string; // tel: ke liye (sirf digits / +)
+}
+
+interface Person {
+  name: string;
+  subDetail?: string; // naam ke neeche (designation) — optional
+  address?: string[]; // har item desktop par nayi line
+  email?: string;
+  phones?: Phone[]; // ek se zyada ho to " / " se alag dikhenge
+}
+
 interface ContactBlock {
   id: string;
   roleTag: string;
-  name: string;
-  subDetail: string;
-  email: string;
-  phone: string;
-  phoneHref: string; // tel: friendly format
-  address?: string;  // Optional — RTA card has no address
+  people: Person[]; // ek card mein ek ya zyada log
   fullWidth?: boolean;
 }
 
+/* ---------- Content — change here ---------- */
 const contactData: ContactBlock[] = [
   {
     id: 'compliance-officer',
     roleTag: 'Compliance Officer',
-    name: 'Ms. Santosee Narayan Majhi',
-    subDetail: 'Company Secretary & Compliance Officer',
-    email: 'investor.relations@idreamfilminfra.in',
-    phone: '+91 22 4890 5600',
-    phoneHref: '+912248905600',
-    address: 'A-409, Royal Sands, New Link Road, Behind City Mall, Andheri (West), Mumbai 400053',
+    people: [
+      {
+        name: 'Ms. Santosee Narayan Majhi',
+        subDetail: 'Company Secretary & Compliance Officer',
+        email: 'investor.relations@idreamfilminfra.in',
+        phones: [{ display: '+91 84888 28229', href: '+918488828229' }],
+      },
+    ],
   },
   {
     id: 'reg-30-kmp',
     roleTag: 'KMP authorised under Reg 30(5) to determine materiality:',
-    name: 'Ms. Santosee Narayan Majhi',
-    subDetail: 'Company Secretary & Compliance Officer',
-    email: 'investor.relations@idreamfilminfra.in',
-    phone: '+91 22 4890 5600',
-    phoneHref: '+912248905600',
-    address: 'A-409, Royal Sands, New Link Road, Behind City Mall, Andheri (West), Mumbai 400053',
+    people: [
+      {
+        name: 'Mr. Jaswinder Singh',
+        subDetail: 'Chief Financial Officer',
+        email: 'jsingh@northvalecapital.com',
+      },
+      {
+        name: 'Ms. Santosee Narayan Majhi',
+        subDetail: 'Company Secretary & Compliance Officer',
+        email: 'companysecretary@idreamfilminfra.in',
+      },
+    ],
   },
   {
     id: 'rta',
     roleTag: 'Registrar & Transfer Agent',
-    name: 'KFin Technologies Limited',
-    subDetail: 'Unit: IDream Film Infrastructure Co. Ltd',
-    email: 'kfintech@kfintech.com',
-    phone: '1800-309-4001',
-    phoneHref: '18003094001',
+    people: [
+      {
+        name: 'Bigshare Services Pvt. Ltd.',
+        address: [
+          '1st Floor, Bharat Tin Works Building,',
+          'Opp. Vasant Oasis, Makwana Road, Marol,',
+          'Andheri (East), Mumbai, Maharashtra, 400059',
+        ],
+        email: 'info@bigshareonline.com',
+        phones: [
+          { display: '022 - 40430200', href: '02240430200' },
+          { display: '62638200', href: '02262638200' },
+        ],
+      },
+    ],
     fullWidth: true,
   },
 ];
+
+const GRIEVANCE_EMAIL = 'investor.relations@idreamfilminfra.in';
+const SEBI_SCORES_URL = 'https://scores.sebi.gov.in';
 
 /* ---------- Icons ---------- */
 const MailIcon = () => (
@@ -86,31 +117,58 @@ export default function InvestorContact() {
             className={`${styles.contactCard} ${item.fullWidth ? styles.fullWidth : ''}`}
           >
             <h3 className={styles.cardRoleTag}>{item.roleTag}</h3>
-            <p className={styles.nameHeading}>{item.name}</p>
-            <p className={styles.roleDetail}>{item.subDetail}</p>
 
-            <ul className={styles.detailsGroup}>
-              <li className={styles.infoLine}>
-                <MailIcon />
-                <a href={`mailto:${item.email}`} className={styles.infoLink}>
-                  {item.email}
-                </a>
-              </li>
+            {item.people.map((person) => (
+              <div key={person.name + (person.email ?? '')} className={styles.person}>
+                <p
+                  className={`${styles.nameHeading} ${person.subDetail ? '' : styles.nameNoDetail}`}
+                >
+                  {person.name}
+                </p>
+                {person.subDetail && <p className={styles.roleDetail}>{person.subDetail}</p>}
 
-              <li className={styles.infoLine}>
-                <PhoneIcon />
-                <a href={`tel:${item.phoneHref}`} className={styles.infoLink}>
-                  {item.phone}
-                </a>
-              </li>
+                <ul className={styles.detailsGroup}>
+                  {person.address && (
+                    <li className={`${styles.infoLine} ${styles.addressLine}`}>
+                      <PinIcon />
+                      <address className={styles.infoText}>
+                        {person.address.map((line, i) => (
+                          <span key={i} className={styles.addressPart}>
+                            {line}
+                            {i < person.address!.length - 1 ? ' ' : null}
+                          </span>
+                        ))}
+                      </address>
+                    </li>
+                  )}
 
-              {item.address && (
-                <li className={`${styles.infoLine} ${styles.addressLine}`}>
-                  <PinIcon />
-                  <address className={styles.infoText}>{item.address}</address>
-                </li>
-              )}
-            </ul>
+                  {person.email && (
+                    <li className={styles.infoLine}>
+                      <MailIcon />
+                      <a href={`mailto:${person.email}`} className={styles.infoLink}>
+                        {person.email}
+                      </a>
+                    </li>
+                  )}
+
+                  {person.phones && person.phones.length > 0 && (
+                    <li className={styles.infoLine}>
+                      <PhoneIcon />
+                      <span className={styles.infoText}>
+                        {person.phones.map((phone, i) => (
+                          <React.Fragment key={phone.href}>
+                            {i > 0 && ' / '}
+                            <a href={`tel:${phone.href}`} className={styles.infoLink}>
+                              {phone.display}
+                            </a>
+                          </React.Fragment>
+                        ))}
+                      </span>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            ))}
           </article>
         ))}
       </div>
@@ -118,26 +176,17 @@ export default function InvestorContact() {
       {/* Grievance Redressal Note */}
       <p className={styles.grievanceNote}>
         For grievance redressal, write to{' '}
-        <a href="mailto:investor.relations@idreamfilminfra.in" className={styles.grievanceLink}>
-          investor.relations@idreamfilminfra.in
+        <a href={`mailto:${GRIEVANCE_EMAIL}`} className={styles.grievanceLink}>
+          {GRIEVANCE_EMAIL}
         </a>
         . Escalation: <span className={styles.grievanceLabel}>SEBI SCORES:</span>{' '}
         <a
-          href="https://scores.sebi.gov.in"
+          href={SEBI_SCORES_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.grievanceLink}
         >
-          https://scores.sebi.gov.in
-        </a>
-        . <span className={styles.grievanceLabel}>SMART ODR:</span>{' '}
-        <a
-          href="https://smartodr.in/login"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.grievanceLink}
-        >
-          https://smartodr.in/login
+          {SEBI_SCORES_URL}
         </a>
       </p>
     </section>

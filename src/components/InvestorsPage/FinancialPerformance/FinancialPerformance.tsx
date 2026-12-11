@@ -12,25 +12,25 @@ export default function FinancialPerformance() {
   // Array matching exactly the metrics inside figma designs
   const metrics: MetricData[] = [
     {
-      metric: '₹480 Cr',
+      metric: 'Dummy',
       label: 'Total Revenue FY2025',
       trend: '↑ 28% YoY',
       isPositive: true,
     },
     {
-      metric: '₹105 Cr',
+      metric: 'Dummy',
       label: 'EBITDA FY2025',
       trend: '22% Margin',
       isPositive: false, // will render as neutral grey text
     },
     {
-      metric: '₹62 Cr',
+      metric: 'Dummy',
       label: 'PAT FY2025',
       trend: '↑ 34% YoY',
       isPositive: true,
     },
     {
-      metric: '₹1,200 Cr',
+      metric: 'Dummy',
       label: 'Market Cap',
       trend: 'As of March 2025',
       isPositive: false, // will render as neutral grey text

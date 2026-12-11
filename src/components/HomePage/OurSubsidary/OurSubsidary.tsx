@@ -30,7 +30,7 @@ const HIGHLIGHTS = [
     tone: "red" as const,
     eyebrow: "FEATURED HIGHLIGHT",
     title: "P2N2 core technology",
-    text: "combining advanced biometric recognition with secure and convenient digital access.",
+    text: "Combining advanced biometric recognition with secure and convenient digital access.",
   },
   {
     tone: "blue" as const,

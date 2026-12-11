@@ -10,7 +10,7 @@ const COMPANY = {
   badge: "Wholly Owned",
   name: "ETUNNEL Inc.",
   description:
-    "Subsidiary of the Company with effect from 21.05.2026. Business: biometric authentication (fingerprint smart card, finger vein) and cyber security software (Biometric PC Log-on, DocStory).",
+    "Wholly owned subsidiary of the Company with effect from 21st May 2026. Business: biometric authentication (fingerprint smart card, finger vein) and cyber security software (Biometric PC Log-on, DocStory).",
   metaLabel: "Headquarters",
   address:
     "#1011–1015, Building C, H Business Park, 26 Beopwon-ro 9 gil, Songpa-gu, Seoul 05836, Republic of Korea.",
@@ -28,19 +28,19 @@ const ACQUISITION = {
   milestonesLabel: "Regulatory milestones",
   milestones: [
     {
-      date: "27 January 2026",
-      title: "Shareholder Approval",
-      text: "Approved at the Extraordinary General Meeting (EGM).",
+      date: "27th January 2026",
+      title: "Shareholders’ Approval",
+      text: "1. Approved at the Extraordinary General Meeting (EGM).",
     },
     {
-      date: "08 May 2026",
+      date: "08th May 2026",
       title: "BSE In-principle Approval",
-      text: "In-principle approval received from BSE Limited.",
+      text: "2. In-principle approval received from BSE Limited.",
     },
     {
       date: "Status to be confirmed",
       title: "RBI & FEMA Reporting",
-      text: "Form FC-GPR reporting through the Company’s Authorised Dealer bank.",
+      text: "3. Form FC-GPR reporting through the Company's Authorised Dealer bank.",
     },
   ],
 };
@@ -52,7 +52,7 @@ const CORPORATE_INFO = {
   rows: [
     { label: "Country of incorporation", value: "Republic of Korea" },
     { label: "Ownership", value: "[100%]" },
-    { label: "Relationship", value: "Subsidiary" },
+    { label: "Relationship", value: "Wholly Owned Subsidiary" },
     { label: "Material subsidiary", value: "Yes" },
   ],
   policy: {
@@ -64,9 +64,9 @@ const CORPORATE_INFO = {
 /* Bottom right: proposed entity card */
 const PROPOSED_ENTITY = {
   badge: "Approved",
-  name: "Etunnel Technologies Limited",
+  name: "ETUNNEL Technologies Private Limited",
   description:
-    "Etunnel Technologies Limited is a proposed entity, not an operating subsidiary.",
+    "ETUNNEL Technologies Private Limited is a wholly owned subsidiary incorporated on 9th December 2026.",
   statusLabel: "Entity status",
   statusValue: "Approved",
 };

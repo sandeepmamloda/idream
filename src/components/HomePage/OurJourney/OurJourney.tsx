@@ -43,7 +43,7 @@ const milestones = [
   {
     icon: "/images/journey-2026.png",
     year: "21.05.2026",
-    label: "ETUNNEL Inc., South Korea, becomes a Wholly Owned Subsidiary",
+    label: "ETUNNEL Inc., South Korea, becomes a wholly owned subsidiary",
   },
   {
     icon: "/images/journey-2026.png",

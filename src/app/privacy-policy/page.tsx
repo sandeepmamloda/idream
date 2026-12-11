@@ -7,52 +7,57 @@ export default function PrivacyPolicy() {
     { id: "data-usage", label: "How We Use It" },
     { id: "third-party", label: "Third-Party Sharing" },
     { id: "retention", label: "Data Retention" },
-    { id: "gdpr-rights", label: "Your Rights – GDPR" },
-    { id: "dpo-contact", label: "Contact the DPO" },
+    { id: "dpdp-rights", label: "Your Rights – DPDP Act" },
+    { id: "grievance-officer", label: "Grievance Officer" },
   ];
 
   return (
     <LegalPage
       title="Privacy Policy"
-      description="How Kayana Ltd collects, uses, and protects personal data in connection with the Fiscal platform."
-      introParagraph='Kayana Ltd ("Fiscal", "we", "us") is committed to protecting your personal data. This policy describes what we collect, why we collect it, and how you can exercise your rights under UK GDPR and EU GDPR.'
+      description="How IDREAM collects, uses, and protects personal data in connection with its film infrastructure, production, and digital identity services."
+      introParagraph='IDREAM Film Infrastructure Private Limited ("IDREAM", "we", "us") is committed to protecting your personal data. This policy describes what we collect, why we collect it, and how you can exercise your rights under the Digital Personal Data Protection Act, 2023 ("DPDP Act"), the Digital Personal Data Protection Rules, 2025, and the Information Technology Act, 2000.'
       sidebarItems={sidebarNavTree}
     >
       {/* SECTION 1 */}
       <section id="data-collection">
         <h2>1. What Data We Collect</h2>
         <p>
-          We collect only the data necessary to provide the Fiscal platform and meet our legal
-          obligations. Data is gathered in three ways: information you provide directly when
-          signing up or using the service, data generated automatically as you interact with the
-          platform, and information received from trusted third-party integrations you choose to
-          connect.
+          We collect only the data necessary to provide our services, engage with clients, vendors
+          and shareholders, and meet our legal obligations. Data is gathered in three ways:
+          information you provide directly when you contact us, book our facilities or services, or
+          onboard as a client or vendor; data generated automatically as you use our website and
+          digital services; and information received from authorised intermediaries such as our
+          Registrar and Share Transfer Agent.
         </p>
         <p>
-          <strong>Identity data</strong> — your full name, date of birth, and national insurance
-          number, required to verify your identity for regulatory compliance.
+          <strong>Identity data</strong> — your full name, date of birth, PAN, and other KYC
+          details, required to verify your identity for contractual, tax, and regulatory
+          compliance.
         </p>
         <p>
-          <strong>Contact data</strong> — email address, phone number, and postal address, used to
-          communicate account activity and service updates.
+          <strong>Contact data</strong> — email address, mobile number, and postal address, used to
+          communicate about bookings, projects, investor matters, and service updates.
         </p>
         <p>
-          <strong>Financial data</strong> — bank account details, invoices, expense receipts, and
-          payroll records you upload or connect. Processed under contract to deliver core platform
-          features.
+          <strong>Financial data</strong> — bank account details, GSTIN, invoices, and payment
+          records relating to facility rentals, production services, and vendor payments.
+          Processed to perform our contract with you.
         </p>
         <p>
-          <strong>Usage data</strong> — page views, feature interactions, and session duration,
-          collected automatically to improve the product under legitimate interest.
+          <strong>Shareholder data</strong> — folio number, DP ID / Client ID, shareholding
+          details, and dividend mandates, processed to service investor requests and meet
+          statutory obligations.
         </p>
         <p>
-          <strong>Device data</strong> — IP address, browser type, and operating system, used for
-          security monitoring and fraud prevention.
+          <strong>Usage and device data</strong> — IP address, browser type, operating system, and
+          pages visited, collected automatically for security monitoring, fraud prevention, and
+          website improvement.
         </p>
         <p>
-          We do not knowingly collect special category data. If you share such information in a
-          support message, we handle it under explicit consent and delete it once the query is
-          resolved.
+          We do not collect biometric or other sensitive personal data unless a specific service
+          requires it, and then only with your explicit consent, for that stated purpose alone. If
+          you share such information in a support message, we use it only to resolve your query
+          and then delete it.
         </p>
       </section>
 
@@ -60,33 +65,33 @@ export default function PrivacyPolicy() {
       <section id="data-usage">
         <h2>2. How We Use It</h2>
         <p>
-          Personal data is used strictly for the purposes disclosed at the time of collection. We do
-          not repurpose data without notifying you and, where required by law, obtaining your prior
-          consent.
+          Personal data is used strictly for the purposes stated in the notice given at the time of
+          collection. Where we rely on your consent, we will not use your data for any new purpose
+          without first giving you a fresh notice and obtaining your consent.
         </p>
-        
+
         <ul className={styles.listBlock}>
           <li className={styles.listItem}>
-            <strong>Service delivery</strong> — provisioning accounts, processing transactions, generating reports and tax summaries, and sending account notifications.
+            <strong>Service delivery</strong> — managing studio, equipment and facility bookings, delivering production services, processing payments, and issuing invoices.
           </li>
           <li className={styles.listItem}>
-            <strong>Legal compliance</strong> — meeting obligations under the Companies Act 2006, HMRC Making Tax Digital requirements, and Anti-Money Laundering regulations.
+            <strong>Legal compliance</strong> — meeting obligations under the Companies Act, 2013, SEBI regulations, income-tax and GST laws, the Prevention of Money Laundering Act, 2002, and CERT-In directions.
           </li>
           <li className={styles.listItem}>
-            <strong>Product improvement</strong> — analysing aggregated usage patterns to prioritise features and resolve bugs, using anonymised data wherever possible.
+            <strong>Investor relations</strong> — maintaining shareholder records, processing dividends and corporate actions, and resolving investor grievances.
           </li>
           <li className={styles.listItem}>
-            <strong>Security</strong> — detecting fraudulent logins, monitoring for platform abuse, and maintaining audit logs for up to 12 months.
+            <strong>Security</strong> — detecting unauthorised access, preventing fraud and misuse, and maintaining access and audit logs.
           </li>
           <li className={styles.listItem}>
-            <strong>Communications</strong> — sending transactional emails, product digests (opt-out available), and occasional feedback surveys.
+            <strong>Communications</strong> — sending service and transactional messages, statutory notices, and, with your consent, updates about our businesses (you may opt out at any time).
           </li>
         </ul>
 
         <p>
-          We do not use your financial data to train machine learning models or sell derived
-          insights to third parties. Automated decision-making with significant legal effects is
-          not performed on the Fiscal platform.
+          We do not sell personal data or use it to build profiles for third-party advertising. We
+          do not make decisions that produce legal or similarly significant effects about you based
+          solely on automated processing.
         </p>
       </section>
 
@@ -94,34 +99,37 @@ export default function PrivacyPolicy() {
       <section id="third-party">
         <h2>3. Third-Party Sharing</h2>
         <p>
-          We share personal data with third parties only where necessary to operate the service,
-          satisfy a legal obligation, or protect our legitimate interests. We never sell personal
-          data.
+          We share personal data with third parties only where necessary to provide our services,
+          comply with a legal obligation, or protect our legitimate interests. We never sell
+          personal data.
         </p>
         <p>
-          <strong>Amazon Web Services (EU-West-2, London)</strong> — all Fiscal data is hosted on
-          AWS under a Data Processing Agreement. Data does not leave the UK/EU region.
+          <strong>Cloud hosting and IT service providers</strong> — host our website, email, and
+          business systems under written data processing agreements. Data is stored in secure data
+          centres, primarily located in India.
         </p>
         <p>
-          <strong>Stripe Payments Europe Ltd</strong> — handles subscription billing. Stripe is the
-          data controller for payment card data and maintains PCI-DSS certification independently.
+          <strong>Payment gateways and banks</strong> — process payments and refunds. These
+          providers are regulated by the Reserve Bank of India and maintain their own security
+          certifications.
         </p>
         <p>
-          <strong>Postmark (Wildbit LLC)</strong> — delivers transactional and notification emails.
-          Data is processed within the EU under a standard contractual clauses agreement.
+          <strong>Registrar and Share Transfer Agent and depositories</strong> — maintain
+          shareholder records and process investor service requests on our behalf.
         </p>
         <p>
-          <strong>Sentry (Functional Software, Inc.)</strong> — captures anonymised error traces for
-          debugging. PII scrubbing is enabled and EU data residency is configured.
+          <strong>Professional advisers</strong> — auditors, legal counsel, and tax consultants,
+          who receive data only as needed and are bound by confidentiality obligations.
         </p>
         <p>
-          <strong>Plausible Analytics</strong> — cookie-free, privacy-first page analytics hosted in
-          the EU. No personal identifiers are collected or stored.
+          <strong>Regulators and authorities</strong> — SEBI, stock exchanges, tax authorities,
+          courts, and law enforcement agencies, where disclosure is required by law.
         </p>
         <p>
-          All sub-processors are contractually bound to process data only on our documented
-          instructions, maintain appropriate security controls, and notify us without undue delay
-          of any personal data breach.
+          All Data Processors act only on our documented instructions, maintain reasonable
+          security safeguards, and must notify us promptly of any personal data breach. Any
+          transfer of personal data outside India is made only to countries not restricted by the
+          Central Government under the DPDP Act.
         </p>
       </section>
 
@@ -129,97 +137,107 @@ export default function PrivacyPolicy() {
       <section id="retention">
         <h2>4. Data Retention</h2>
         <p>
-          We keep personal data only for as long as necessary to fulfil the purpose it was
-          collected for, or as required by applicable law.
+          We keep personal data only for as long as necessary to fulfil the purpose for which it
+          was collected, or as required by applicable law.
         </p>
         <p>
-          <strong>Active account data</strong> is retained for the duration of your subscription and
-          deleted or anonymised within 30 days of a verified account closure request.
+          <strong>Client and engagement data</strong> is retained for the duration of our
+          relationship and erased or anonymised once the purpose is fulfilled, subject to the
+          minimum periods below.
         </p>
         <p>
-          <strong>Financial transaction records</strong> are retained for seven years to comply with
-          HMRC requirements and UK tax legislation.
+          <strong>Books of account and financial records</strong> are retained for eight years, as
+          required under the Companies Act, 2013 and applicable tax laws.
         </p>
         <p>
-          <strong>Security and audit logs</strong> are held on a rolling 12-month window, with older
-          entries deleted automatically.
+          <strong>Security, access and processing logs</strong> are retained for at least one
+          year, as required under the DPDP Rules, 2025 and CERT-In directions, and then deleted
+          automatically.
         </p>
         <p>
-          <strong>Support communications</strong> are retained for three years to help resolve
-          future disputes and identify recurring issues.
+          <strong>Shareholder records</strong> are retained for the periods prescribed under the
+          Companies Act, 2013 and SEBI regulations.
         </p>
         <p>
-          <strong>Encrypted backup snapshots</strong> are rotated on a 90-day cycle.
+          <strong>Support and grievance communications</strong> are retained for three years to
+          help resolve future disputes and identify recurring issues.
         </p>
         <p>
-          You may request early deletion of your data at any time by emailing{" "}
-          <a href="mailto:privacy@kayana.co.uk">privacy@kayana.co.uk</a>. Requests are processed
-          within 30 days. Note that certain financial records must be retained regardless of a
-          deletion request to satisfy statutory obligations.
+          You may request erasure of your data at any time by emailing{" "}
+          <a href="mailto:privacy@idreamfilminfra.in">privacy@idreamfilminfra.in</a>. Where we
+          erase data because its purpose has ended, we will notify you at least 48 hours in
+          advance. Certain records must be kept regardless of an erasure request to meet statutory
+          obligations.
         </p>
       </section>
 
       {/* SECTION 5 */}
-      <section id="gdpr-rights">
-        <h2>5. Your Rights – GDPR</h2>
+      <section id="dpdp-rights">
+        <h2>5. Your Rights – DPDP Act</h2>
         <p>
-          If you are based in the UK or European Economic Area, you have the following rights under
-          UK GDPR and EU GDPR. All rights are free to exercise and we will respond within one
-          calendar month (extendable by two months for complex requests, with prior notice).
+          As a Data Principal, you have the following rights under the DPDP Act, 2023. All rights
+          are free to exercise, and we will respond within 30 days, and in any case within the
+          90-day limit set by the DPDP Rules, 2025.
         </p>
 
         <ul className={styles.listBlock}>
           <li className={styles.listItem}>
-            <strong>Right of access</strong> — request a copy of all personal data we hold about you.
+            <strong>Right to access information</strong> — obtain a summary of the personal data we process about you and the processing activities involved.
           </li>
           <li className={styles.listItem}>
-            <strong>Right to rectification</strong> — ask us to correct inaccurate or incomplete data.
+            <strong>Right to correction and completion</strong> — ask us to correct inaccurate or misleading data, or complete incomplete data.
           </li>
           <li className={styles.listItem}>
-            <strong>Right to erasure</strong> — request deletion where there is no overriding legal basis to retain it.
+            <strong>Right to updating</strong> — ask us to update your personal data.
           </li>
           <li className={styles.listItem}>
-            <strong>Right to restriction</strong> — ask us to pause processing while a complaint is investigated.
+            <strong>Right to erasure</strong> — request deletion of data no longer needed, unless retention is required by law.
           </li>
           <li className={styles.listItem}>
-            <strong>Right to portability</strong> — receive your data in a structured, machine-readable format.
+            <strong>Right to withdraw consent</strong> — withdraw consent as easily as it was given; this does not affect processing already carried out.
           </li>
           <li className={styles.listItem}>
-            <strong>Right to object</strong> — object to processing based on legitimate interest or for direct marketing.
+            <strong>Right to grievance redressal</strong> — raise a grievance with us about how your data has been handled.
+          </li>
+          <li className={styles.listItem}>
+            <strong>Right to nominate</strong> — nominate another person to exercise your rights in the event of your death or incapacity.
           </li>
         </ul>
 
         <p>
           To exercise any right, email{" "}
-          <a href="mailto:dpo@kayana.co.uk">dpo@kayana.co.uk</a> with the subject &quot;Data Subject Request
-          – [Right]&quot;. We may ask you to verify your identity first. If you are unsatisfied with
-          our response, you may complain to the <a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer">Information Commissioner&apos;s Office (ICO)</a> in the UK,
-          or the supervisory authority in your EU member state.
+          <a href="mailto:privacy@idreamfilminfra.in">privacy@idreamfilminfra.in</a> with the
+          subject &quot;Data Principal Request – [Right]&quot;. We may ask you to verify your
+          identity first. If you are not satisfied with our response, you may file a complaint with
+          the Data Protection Board of India after completing our grievance redressal process.
         </p>
       </section>
 
       {/* SECTION 6 */}
-      <section id="dpo-contact">
-        <h2>6. Contact the DPO</h2>
+      <section id="grievance-officer">
+        <h2>6. Grievance Officer</h2>
         <p>
-          Kayana Ltd has appointed a Data Protection Officer in accordance with Article 37 of UK
-          GDPR. The DPO oversees this policy and our compliance with data protection law.
+          IDREAM has appointed a Grievance Officer to answer questions about the processing of
+          personal data and to resolve grievances in accordance with the DPDP Act, 2023 and the
+          Information Technology Act, 2000.
         </p>
         <p>
-          <strong>James Hartley, Data Protection Officer</strong>
+          {/* TODO: Grievance Officer ka naam yahan daalo */}
+          <strong>[Name], Grievance Officer</strong>
           <br />
-          <a href="mailto:dpo@kayana.co.uk">dpo@kayana.co.uk</a>
+          <a href="mailto:grievance@idreamfilminfra.in">grievance@idreamfilminfra.in</a>
           <br />
-          Response time: within 3 business days
+          Response time: acknowledgement within 3 business days
         </p>
         <p>
           <strong>Registered address</strong>
           <br />
-          Kayana Ltd, 1 Canada Square, Level 27, Canary Wharf, London, E14 5AB, United Kingdom
+          IDREAM Film Infrastructure Private Limited, A-409, Royal Sands, New Link Road, Behind City
+          Mall, Andheri (West), Mumbai 400053, Maharashtra, India
         </p>
-        
+
         <p className={styles.reviewText}>
-          This policy was last reviewed by the DPO on 4 June 2026. We will notify active subscribers by email at least 14 days before any material changes take effect.
+          This policy was last reviewed on 10 December 2026. We will notify you by email or through a notice on our website at least 14 days before any material changes take effect.
         </p>
       </section>
     </LegalPage>

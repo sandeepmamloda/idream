@@ -59,7 +59,7 @@ export default function SubsidiariesHero() {
 
           <div className={styles.introRight}>
             <motion.p className={styles.introText} variants={fadeUp}>
-              Meet ETUNNEL Inc.,iDream's subsidiary in the Republic of Korea.
+              Meet ETUNNEL Inc., iDream's wholly owned subsidiary in the Republic of Korea.
             </motion.p>
 
             <motion.nav

@@ -12,7 +12,7 @@ export default function Hero() {
     <section className={styles.heroSection} aria-labelledby="board-hero-heading">
       {/* Content Frame */}
       <div className={styles.contentBox}>
-        <span className={styles.tagline}>Board of Directors</span>
+        <span className={styles.tagline}>BOARD OVERVIEW</span>
         <h1 id="board-hero-heading" className={styles.heading}>
           Board of Directors
         </h1>

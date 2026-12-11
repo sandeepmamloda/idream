@@ -16,7 +16,7 @@ const CLEAR = "transform,opacity,visibility";
 const TITLE = "Contact Details";
 
 const REGISTERED_ADDRESS =
-  "09, Royal Sands, New Link Road, Behind City Mall, Andheri (West), Mumbai, Maharashtra 400053, India";
+  "409, Royal Sands, New Link Road, Behind City Mall, Andheri (West), Mumbai, Maharashtra 400053, India";
 
 const CORPORATE_ADDRESS = "45, Basant Lok, 3rd Floor, Vasant Vihar, New Delhi 110057, India";
 
@@ -43,7 +43,7 @@ function PlusMark() {
   );
 }
 
-export default function ContactDetails() {
+export default function sContactDetails() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(

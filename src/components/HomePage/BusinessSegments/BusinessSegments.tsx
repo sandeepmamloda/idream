@@ -20,7 +20,7 @@ const segments = [
     icon: "/images/icon-film.png",
     image: "/images/studio-infrastructure.png",
     description:
-      "film and entertainment infrastructure, covering film production, distribution, exhibition, digital content and studio operations. Currently under development.",
+      "Film and entertainment infrastructure, covering film production, distribution, exhibition, digital content and studio operations. Currently under development.",
     features: [
       "Chips: Production ",
       "Distribution",

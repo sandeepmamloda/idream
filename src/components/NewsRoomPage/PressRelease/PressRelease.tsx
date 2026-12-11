@@ -17,7 +17,7 @@ type Release = {
 
 const RELEASES: Release[] = [
   {
-    year: "Date: 2026",
+    year: "2026",
     title: "iDream Film Infrastructure acquires ETUNNEL Inc. of South Korea",
     summary: "Share swap acquisition; ETUNNEL becomes a subsidiary from 21.05.2026.",
   },

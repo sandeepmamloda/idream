@@ -172,6 +172,20 @@
   object-position: center top;
 }
 
+/* Photo na ho to: naam ke initials */
+.initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(56px, 40px + 3vw, 96px);
+  letter-spacing: 2px;
+  color: #06257e;
+  background: linear-gradient(160deg, #eff7ff 0%, #dbe7ff 100%);
+}
+
 /* Name / role on the left, "+" bottom-right, dark line underneath */
 .cardFooter {
   display: flex;
@@ -225,6 +239,26 @@
 
 .actionBtn:hover {
   opacity: 0.85;
+}
+
+.actionBtn svg {
+  transition: transform 0.3s ease;
+}
+
+/* Card khula ho to "+" ghoom ke "×" ban jaata hai */
+.actionBtnOpen svg {
+  transform: rotate(45deg);
+}
+
+/* Note under the cards (e.g. KMP tab) */
+.tabNote {
+  margin: clamp(28px, 20px + 1.6vw, 48px) 0 0;
+  max-width: 1200px;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(14px, 13px + 0.3vw, 18px);
+  line-height: 1.5;
+  color: #4a5565;
 }
 
 /* ─── Sliding profile sheet ───────────────────────────── */
@@ -300,11 +334,19 @@
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  scrollbar-width: none;
+  /* Lamba description: patla scrollbar dikhe taaki pata chale aage aur text hai */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(6, 37, 126, 0.35) transparent;
+  padding-right: 6px;
 }
 
 .overlayBody::-webkit-scrollbar {
-  display: none;
+  width: 4px;
+}
+
+.overlayBody::-webkit-scrollbar-thumb {
+  background: rgba(6, 37, 126, 0.35);
+  border-radius: 4px;
 }
 
 .overlayName {
@@ -346,6 +388,15 @@
   font-size: 16px;
   line-height: 1.4;
   color: #000000;
+}
+
+.overlayBioText + .overlayBioText {
+  margin-top: 12px;
+}
+
+.overlayBioLabel {
+  font-weight: 600;
+  color: #06257e;
 }
 
 .overlayFooterTags {
@@ -400,7 +451,8 @@
   .slidingOverlay,
   .overlayOpened,
   .tabBtn,
-  .actionBtn {
+  .actionBtn,
+  .actionBtn svg {
     transition: none;
   }
 }

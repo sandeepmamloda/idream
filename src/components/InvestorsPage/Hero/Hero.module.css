@@ -138,6 +138,7 @@
     font-size: 32px;
     line-height: 100%;
     margin: 0;
+    text-align:center;
   }
   
   /* Stat Sub-label (e.g., EXCHANGE LISTED, FY2025 REVENUE) */
@@ -147,6 +148,7 @@
     font-size: 14px;
     line-height: 100%;
     text-transform: uppercase;
+    text-align:center;
   }
   
   /* Specific red colored sub-labels like Exchange Listed */

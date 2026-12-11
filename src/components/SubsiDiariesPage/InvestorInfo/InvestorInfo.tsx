@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import styles from "./InvestorInfo.module.css";
 
@@ -12,20 +13,23 @@ type Statement = {
   status: string;
   /* Add the PDF link here once it's uploaded — the cell becomes a download link */
   href?: string;
+  /* Status text par click karne se is page par jayenge (dikhne mein koi farq nahi) */
+  statusHref?: string;
 };
 
 const STATEMENTS: Statement[] = [
   {
     company: "ETUNNEL Inc.",
     document: "Audited financial statements",
-    year: "Year to be confirmed",
-    status: "Document link pending",
+    year: "--",
+    status: "--",
   },
   {
-    company: "AHA Parks Private Limited",
+    company: "AHA Parks Limited",
     document: "Audited financial statements",
-    year: "FY 2025 - 26",
-    status: "In preparation",
+    year: "FY 2024 - 25",
+    status: "Material Subsidiary",
+    statusHref: "/investors",
   },
 ];
 
@@ -131,6 +135,10 @@ export default function InvestorInfoCta() {
                       >
                         Download PDF
                       </a>
+                    ) : row.statusHref ? (
+                      <Link href={row.statusHref} className={styles.statusRedirect}>
+                        {row.status}
+                      </Link>
                     ) : (
                       row.status
                     )}

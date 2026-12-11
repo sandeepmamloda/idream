@@ -47,7 +47,7 @@ const panels: Record<Tab, Panel> = {
         label: "Scrip Code / ISIN",
         value: "Scrip Code 504375 / Scrip ID IDREAM / ISIN INE459E01012",
       },
-      { label: "Incorporated", value: "3 October 1981", sub: "45+ Years" },
+      { label: "Incorporated", value: "3rd October 1981", sub: "45+ Years" },
       { label: "Segments", value: "Film Infrastructure Technology & Security Solutions" },
     ],
   },

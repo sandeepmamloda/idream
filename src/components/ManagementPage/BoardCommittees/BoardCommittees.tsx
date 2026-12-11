@@ -4,78 +4,81 @@ import styles from './BoardCommittees.module.css';
 interface CommitteeData {
   title: string;
   chairperson: string;
-  members: string;
+  members: string[]; // screen par "|" se alag dikhenge
   role: string;
 }
 
+/* ─── Content — change here ───────────────────────────── */
 const committeesList: CommitteeData[] = [
   {
-    title: "Audit Committee",
-    chairperson: "Mr. Arvind Nair (Independent Director)",
-    members: "Ms. Sunita Patel | Mr. Vikram Rao",
-    role: "Oversees financial reporting, internal audit, and risk management."
+    title: 'Audit Committee',
+    chairperson: 'Mr. Ross William Brierty (Independent Director)',
+    members: ['Mr. Baljit Singh', 'Ms. Prerana S Bokil'],
+    role: 'Oversees financial reporting, internal audit, and risk management.',
   },
   {
-    title: "Nomination & Remuneration",
-    chairperson: "Ms. Sunita Patel (Independent Director)",
-    members: "Mr. Arvind Nair | Ms. Deepa Krishnan",
-    role: "Board appointments, performance evaluation, and remuneration policy."
+    title: 'Nomination & Remuneration',
+    chairperson: 'Ms. Prerana S Bokil (Independent Director)',
+    members: ['Mr. Baljit Singh', 'Ms. Honey Baljit Singh', 'Mr. Ross William Brierty'],
+    role: 'Board appointments, performance evaluation, and remuneration policy.',
   },
   {
-    title: "Stakeholders Relationship",
-    chairperson: "Ms. Deepa Krishnan (Independent Director)",
-    members: "Mr. Rajesh Mehta | Ms. Priya Sharma",
-    role: "Investor grievance redressal and stakeholder communication."
+    title: 'Stakeholders Relationship',
+    chairperson: 'Ms. Upveen Harpal (Non-Independent Director)',
+    members: ['Mr. Baljit Singh', 'Ms. Honey Baljit Singh', 'Ms. Prerana S Bokil'],
+    role: 'Investor grievance redressal and stakeholder communication.',
   },
-  {
-    title: "Risk Management",
-    chairperson: "Mr. Vikram Rao (Independent Director)",
-    members: "Mr. Suresh Iyer | Mr. Anil Gupta",
-    role: "Enterprise risk framework, emerging risks, and mitigation strategies."
-  }
 ];
 
 export default function BoardCommittees() {
   return (
-    <section className={styles.committeesSection}>
+    <section className={styles.committeesSection} aria-labelledby="board-committees-heading">
       {/* Header Block */}
       <div className={styles.headerBox}>
-        <span className={styles.tagline}>COMMITTEES</span>
-        <h2 className={styles.heading}>Board Committees</h2>
+        <span className={styles.tagline}>Committees</span>
+        <h2 id="board-committees-heading" className={styles.heading}>
+          Board Committees
+        </h2>
         <p className={styles.subheading}>
           Specialized committees ensuring focused oversight of critical governance areas.
         </p>
       </div>
 
-      {/* 2x2 Grid Layout */}
+      {/* 2-column grid — aakhri card akela ho to poori width le leta hai */}
       <div className={styles.gridContainer}>
-        {committeesList.map((item, index) => (
-          <div key={index} className={styles.card}>
+        {committeesList.map((item) => (
+          <article key={item.title} className={styles.card}>
             <h3 className={styles.cardTitle}>{item.title}</h3>
 
             <div className={styles.cardBody}>
               {/* Chairperson Group */}
               <div className={styles.infoGroup}>
-                <span className={styles.labelRed}>CHAIRPERSON</span>
+                <span className={styles.labelRed}>Chairperson</span>
                 <p className={styles.valueWhite}>{item.chairperson}</p>
               </div>
 
               {/* Members Group */}
               <div className={styles.infoGroup}>
-                <span className={styles.labelGrey}>MEMBERS</span>
-                <p className={styles.valueMuted}>{item.members}</p>
+                <span className={styles.labelGrey}>Members</span>
+                <ul className={styles.memberList}>
+                  {item.members.map((member) => (
+                    <li key={member} className={styles.memberItem}>
+                      {member}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               {/* Divider Line */}
-              <div className={styles.divider} />
+              <div className={styles.divider} aria-hidden="true" />
 
               {/* Committee Role Group */}
-              <div className={styles.infoGroup}>
-                <span className={styles.labelGrey}>COMMITTEE ROLE</span>
+              <div className={`${styles.infoGroup} ${styles.roleGroup}`}>
+                <span className={styles.labelGrey}>Committee Role</span>
                 <p className={styles.valueRole}>{item.role}</p>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

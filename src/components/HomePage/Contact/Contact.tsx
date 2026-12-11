@@ -9,31 +9,29 @@ const contactInfo = [
     icon: "/icons/office.png",
     title: "Corporate Office",
     details: [
-      "IDream Film Infrastructure Company Limited",
-      "Mumbai, Maharashtra, India",
+      "Registered Office: A-409, Royal Sands, New Link Road, Behind City Mall, Andheri (West), Mumbai 400053",
+      "Corporate Office: 45, Basant Lok, 3rd Floor, Vasant Vihar, New Delhi 110057",
     ],
   },
   {
     icon: "/icons/email.png",
     title: "Email",
     details: [
-      "General: info@idreamfilm.com",
-      "Investor Relations: investors@idreamfilm.com",
+      "info@idreamfilm.com",
     ],
   },
   {
     icon: "/icons/phone.png",
     title: "Phone",
     details: [
-      "Main: +91 (22) XXXX XXXX",
-      "Investor Relations: +91 (22) XXXX XXXX",
+      " +91 84888 28229",
     ],
   },
   {
     icon: "/icons/hours.png",
     title: "Business Hours",
     details: [
-      "Monday - Friday: 9:00 AM - 6:00 PM IST",
+      "Monday - Friday: 9:45 AM - 6:15 PM IST",
       "Saturday - Sunday: Closed",
     ],
   },

@@ -162,13 +162,13 @@ export default function PrivacyPolicy() {
           <strong>Support and grievance communications</strong> are retained for three years to
           help resolve future disputes and identify recurring issues.
         </p>
-        <p>
+        {/* <p>
           You may request erasure of your data at any time by emailing{" "}
           <a href="mailto:privacy@idreamfilminfra.in">privacy@idreamfilminfra.in</a>. Where we
           erase data because its purpose has ended, we will notify you at least 48 hours in
           advance. Certain records must be kept regardless of an erasure request to meet statutory
           obligations.
-        </p>
+        </p> */}
       </section>
 
       {/* SECTION 5 */}
@@ -204,13 +204,13 @@ export default function PrivacyPolicy() {
           </li>
         </ul>
 
-        <p>
+        {/* <p>
           To exercise any right, email{" "}
           <a href="mailto:privacy@idreamfilminfra.in">privacy@idreamfilminfra.in</a> with the
           subject &quot;Data Principal Request – [Right]&quot;. We may ask you to verify your
           identity first. If you are not satisfied with our response, you may file a complaint with
           the Data Protection Board of India after completing our grievance redressal process.
-        </p>
+        </p> */}
       </section>
 
       {/* SECTION 6 */}
@@ -223,17 +223,17 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           {/* TODO: Grievance Officer ka naam yahan daalo */}
-          <strong>[Name], Grievance Officer</strong>
+          <strong> Grievance Officer - Ms. Santosee Narayan Majhi</strong>
           <br />
-          <a href="mailto:grievance@idreamfilminfra.in">grievance@idreamfilminfra.in</a>
+          <a href="mailto:investor.relations@idreamfilminfra.in">investor.relations@idreamfilminfra.in</a>
           <br />
           Response time: acknowledgement within 3 business days
         </p>
         <p>
-          <strong>Registered address</strong>
+          {/* <strong>Registered address</strong>
           <br />
           IDREAM Film Infrastructure Private Limited, A-409, Royal Sands, New Link Road, Behind City
-          Mall, Andheri (West), Mumbai 400053, Maharashtra, India
+          Mall, Andheri (West), Mumbai 400053, Maharashtra, India */}
         </p>
 
         <p className={styles.reviewText}>

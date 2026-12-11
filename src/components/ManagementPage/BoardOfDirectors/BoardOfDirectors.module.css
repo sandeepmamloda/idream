@@ -69,6 +69,7 @@
   line-height: 1.2;
   letter-spacing: 0;
   color: var(--muted);
+  text-align: justify;
 }
 
 /* ─── Directors ───────────────────────────────────────── */
@@ -193,6 +194,7 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
+  text-align: justify;
 }
 
 @media (hover: hover) and (pointer: fine) {

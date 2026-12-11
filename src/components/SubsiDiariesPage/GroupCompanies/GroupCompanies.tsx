@@ -13,7 +13,7 @@ const COMPANY = {
     "Wholly owned subsidiary of the Company with effect from 21st May 2026. Business: biometric authentication (fingerprint smart card, finger vein) and cyber security software (Biometric PC Log-on, DocStory).",
   metaLabel: "Headquarters",
   address:
-    "#1011–1015, Building C, H Business Park, 26 Beopwon-ro 9 gil, Songpa-gu, Seoul 05836, Republic of Korea.",
+    "ETUNNEL Inc. Room 1606, Building A, Songpa Tera Tower 2, 201, Songpa-daero, Songpa-gu, Seoul 05854, Republic of Korea Postal Code : 05854",
   website: "www.etunnel.net",
   email: "sales@etunnel.net",
 };

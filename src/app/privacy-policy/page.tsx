@@ -227,7 +227,6 @@ export default function PrivacyPolicy() {
           <br />
           <a href="mailto:investor.relations@idreamfilminfra.in">investor.relations@idreamfilminfra.in</a>
           <br />
-          Response time: acknowledgement within 3 business days
         </p>
         <p>
           {/* <strong>Registered address</strong>

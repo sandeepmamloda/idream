@@ -7,7 +7,7 @@ import styles from "./Contact.module.css";
 const contactInfo = [
   {
     icon: "/icons/office.png",
-    title: "Corporate Office",
+    title: "Office",
     details: [
       "Registered Office: A-409, Royal Sands, New Link Road, Behind City Mall, Andheri (West), Mumbai 400053",
       "Corporate Office: 45, Basant Lok, 3rd Floor, Vasant Vihar, New Delhi 110057",

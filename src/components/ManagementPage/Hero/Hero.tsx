@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./Hero.module.css";
 
 const stats = [
-  { value: "5", label: "Directors" },
+  { value: "3", label: "Directors" },
   { value: "2", label: "Independent Directors" },
   { value: "3", label: "Key Managerial Personnel" },
 ];

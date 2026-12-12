@@ -60,7 +60,7 @@ const contactData: ContactBlock[] = [
   },
   {
     id: 'compliance-officer',
-    roleTag: 'Compliance Officer',
+    roleTag: 'Investors’ grievances',
     people: [
       {
         name: 'Ms. Santosee Narayan Majhi',

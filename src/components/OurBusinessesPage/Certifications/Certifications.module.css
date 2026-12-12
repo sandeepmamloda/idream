@@ -2,9 +2,9 @@
    CERTIFICATIONS
    Design frame: 1728 wide → 1528 content (100px side padding)
      title  → "Certifications", red, centred
-     items  → 4 across, spread edge to edge, each centred:
-              icon 42px → name 24/32 #2B75FF → detail 20/24 #364153
-   Breakpoints: ≥1025 (4 across) | 561–1024 (2 × 2) | ≤560 (stacked)
+     items  → horizontally centred row (works for 2, 3 or 4 items),
+              each centred: icon 42px → name 24/32 #2B75FF → detail 20/24 #364153
+   Breakpoints: ≥1025 (one row) | 561–1024 (2 per row) | ≤560 (stacked)
    ========================================================= */
 
 .section {
@@ -39,18 +39,20 @@
 }
 
 /* ─── Items ───────────────────────────────────────────── */
+/* Flex + justify-content: center → items hamesha horizontally center rehte hain,
+   chahe 2 items hon ya 4 */
 .grid {
   list-style: none;
   margin: clamp(32px, 20px + 1.6vw, 48px) 0 0;
   padding: 0;
-  display: grid;
-  /* each column up to ~280px, spread across the full width like the design */
-  grid-template-columns: repeat(4, minmax(0, 280px));
-  justify-content: space-between;
-  gap: 40px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px clamp(24px, 8vw, 160px);
 }
 
 .item {
+  flex: 0 1 280px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -95,19 +97,24 @@
 
 /* ================= RESPONSIVE ================= */
 
-/* Tablet: 2 × 2 */
+/* Tablet: 2 per row, centred */
 @media (max-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 320px));
-    justify-content: space-around;
     row-gap: 48px;
+  }
+  .item {
+    flex-basis: 320px;
+    max-width: calc(50% - 12px);
   }
 }
 
 /* Phones: one per row */
 @media (max-width: 560px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr);
     row-gap: 36px;
+  }
+  .item {
+    flex-basis: 100%;
+    max-width: 100%;
   }
 }

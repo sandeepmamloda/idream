@@ -140,7 +140,7 @@ export default function PressReleases() {
                         </svg>
                       </a>
                     ) : (
-                      <span className={styles.pending}>[Press release PDF]</span>
+                      <span className={styles.pending}></span>
                     )}
                   </td>
                 </tr>

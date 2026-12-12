@@ -247,6 +247,7 @@
     background-color 0.25s ease,
     box-shadow 0.25s ease;
   -webkit-tap-highlight-color: transparent;
+  display:none;
 }
 
 .summaryCtaArrow {

@@ -41,6 +41,7 @@ const quickLinks = [
   { label: "Contact Us", href: "/contact-us" },
 ];
 
+/* Sab links abhi /investors par jaate hain — isliye key me label use hota hai */
 const investorLinks = [
   { label: "Financial Results", href: "/investors" },
   { label: "Annual Reports", href: "/investors" },
@@ -95,7 +96,11 @@ function LinkColumn({ title, links }: { title: string; links: { label: string; h
       <h4 className={styles.columnTitle}>{title}</h4>
       <ul className={styles.linkList}>
         {links.map((link) => (
-          <motion.li key={link.href} whileHover={{ x: 4 }} transition={{ duration: 0.2 }}>
+          <motion.li
+            key={`${link.label}-${link.href}`}
+            whileHover={{ x: 4 }}
+            transition={{ duration: 0.2 }}
+          >
             <Link href={link.href} className={styles.footerLink}>
               {link.label}
             </Link>
@@ -212,7 +217,7 @@ export default function Footer() {
                   <address className={styles.contactText}>
                     <strong className={styles.contactLabel}>{office.label}</strong>{" "}
                     {office.lines.map((line, i) => (
-                      <span key={i} className={styles.addressLine}>
+                      <span key={`${office.label}-${i}`} className={styles.addressLine}>
                         {line}
                         {i < office.lines.length - 1 ? " " : null}
                       </span>
@@ -265,7 +270,7 @@ export default function Footer() {
               {bottomLinks.map((link) =>
                 link.popup ? (
                   <button
-                    key={link.href}
+                    key={link.label}
                     type="button"
                     className={`${styles.legalLink} ${styles.legalBtn}`}
                     aria-haspopup="dialog"
@@ -278,7 +283,7 @@ export default function Footer() {
                     {link.label}
                   </button>
                 ) : (
-                  <Link key={link.href} href={link.href} className={styles.legalLink}>
+                  <Link key={link.label} href={link.href} className={styles.legalLink}>
                     {link.label}
                   </Link>
                 )

@@ -16,7 +16,7 @@ const CLEAR = "transform,opacity,visibility";
 const HEADING = "ETUNNEL Inc., Republic of Korea · Biometric authentication and cyber-security software.";
 
 const PROFILE = [
-  { label: "Headquarters", value: "#1011–1015, Building C, H Business Park, 26 Beopwon-ro 9-gil, Songpa-gu, Seoul 05836" },
+  { label: "Headquarters", value: "Room 1606, Building A, Songpa Tera Tower 2, 201, Songpa-daero, Songpa-gu, Seoul 05854, Republic of Korea Postal Code : 05854" },
   { label: "Status:", value: "Wholly Owned Subsidiary from 21st May 2026 " },
   { label: "Business:", value: "Biometric authentication & cybersecurity" },
   { label: "Products:", value: "Finger vein devices " },

@@ -59,9 +59,9 @@ export default function KeyManagerialPersonnel() {
         <h2 id="kmp-heading" className={styles.heading}>
           Key Managerial Personnel
         </h2>
-        <p className={styles.subheading}>
+        {/* <p className={styles.subheading}>
           Statutory officers of the company as required under the Companies Act, 2013.
-        </p>
+        </p> */}
       </div>
 
       {/* Cards */}
@@ -106,7 +106,7 @@ export default function KeyManagerialPersonnel() {
       </ul>
 
       {/* Footnote */}
-      <p className={styles.note}>{kmpNote}</p>
+      {/* <p className={styles.note}>{kmpNote}</p> */}
     </section>
   );
 }

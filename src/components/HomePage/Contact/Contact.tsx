@@ -17,7 +17,7 @@ const contactInfo = [
     icon: "/icons/email.png",
     title: "Email",
     details: [
-      "info@idreamfilm.com",
+      "info@idreamfilminfra.in",
     ],
   },
   {

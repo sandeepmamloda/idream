@@ -22,7 +22,7 @@ const segments = [
     description:
       "Film and entertainment infrastructure, covering film production, distribution, exhibition, digital content and studio operations. Currently under development.",
     features: [
-      "Chips: Production ",
+      "Production ",
       "Distribution",
       "Exhibition",
       "Studio operations",
@@ -31,11 +31,11 @@ const segments = [
   {
     title: "Technology & Security Solutions",
     icon: "/images/icon-tv.png",
-    image: "/images/studio-infrastructure.png",
+    image: "/images/about/technology-and-security-solutions.png",
     description:
       `a "Total Security Solution" across physical and cyber security. `,
     features: [
-      "Chips: Finger vein devices",
+      "Finger vein devices",
       "Biometric PC Log-on",
       "Fingerprint smart ID cards",
       "DocStory",

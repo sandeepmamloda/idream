@@ -94,12 +94,7 @@ export default function Introduction() {
           </p>
 
           <p className={styles.para} data-intro="para">
-            With the acquisition of ETUNNEL Inc., Seoul, Republic of Korea, the
-            Company has extended its business into biometric authentication and
-            cyber-security solutions for governments and enterprises. The
-            Company proposes to set up Etunnel Technologies Private Limited, a
-            wholly owned Indian subsidiary, to manufacture, deploy and support
-            these solutions in India.
+            With the acquisition of ETUNNEL Inc., Seoul, Republic of Korea, the Company has extended its business into biometric authentication and cyber-security solutions for governments and enterprises. The Company's business in India will be carried out through its wholly owned subsidiary, eTunnel Technologies Private Limited, incorporated on 9 December 2026.
           </p>
         </div>
       </div>

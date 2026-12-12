@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
     <LegalPage
       title="Privacy Policy"
       description="How IDREAM collects, uses, and protects personal data in connection with its film infrastructure, production, and digital identity services."
-      introParagraph='IDREAM Film Infrastructure Private Limited ("IDREAM", "we", "us") is committed to protecting your personal data. This policy describes what we collect, why we collect it, and how you can exercise your rights under the Digital Personal Data Protection Act, 2023 ("DPDP Act"), the Digital Personal Data Protection Rules, 2025, and the Information Technology Act, 2000.'
+      introParagraph='IDREAM Film Infrastructure Company Limited ("IDREAM", "we", "us") is committed to protecting your personal data. This policy describes what we collect, why we collect it, and how you can exercise your rights under the Digital Personal Data Protection Act, 2023 ("DPDP Act"), the Digital Personal Data Protection Rules, 2025, and the Information Technology Act, 2000.'
       sidebarItems={sidebarNavTree}
     >
       {/* SECTION 1 */}

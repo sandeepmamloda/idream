@@ -17,12 +17,12 @@ export default function AboutPage() {
     <>
       <AboutOverview />
       <AboutHero />
-      <Mission />
+      {/* <Mission /> */}
       {/* <OurValues /> */}
       <ContactDetails/>
       <BusinessInDetails/>
       <Leadership />
-      <GroupStructure/>
+      {/* <GroupStructure/> */}
       {/* <Committees /> */}
       {/* <Approach /> */}
       <NameChange/> 

@@ -18,6 +18,23 @@ const COMPANY = {
   email: "sales@etunnel.net",
 };
 
+/* Second: dummy copy of the first card — same content for now, change the values when ready */
+const DUMMY_COMPANY = {
+  badge: "Wholly Owned",
+  name: "Etunnel Technologies Private Limited",
+  description:
+    "Wholly owned subsidiary of the Company incorporated on 9th December 2026 under the Companies Act, 2013. Business: biometric authentication (fingerprint smart card, finger vein) and cyber security software (Biometric PC Log-on, DocStory).",
+  metaLabel: "Regestered office",
+  address:
+    "45, Basant Lok, 3rd Floor, Vasant Vihar, New Delhi 110057",
+  // website: "www.etunnel.net",
+  email: "etunnel@northvalecapital.com",
+  rows: [
+    { label: "Country of incorporation", value: "India" },
+    { label: "Relationship", value: "Wholly Owned Subsidiary" },
+  ],
+};
+
 /* Right: acquisition card */
 const ACQUISITION = {
   label: "Strategic Acquisition",
@@ -51,13 +68,13 @@ const CORPORATE_INFO = {
   subtitle: "Corporate Information",
   rows: [
     { label: "Country of incorporation", value: "Republic of Korea" },
-    { label: "Ownership", value: "[100%]" },
+    // { label: "Ownership", value: "[100%]" },
     { label: "Relationship", value: "Wholly Owned Subsidiary" },
-    { label: "Material subsidiary", value: "Yes" },
+    // { label: "Material subsidiary", value: "Yes" },
   ],
   policy: {
-    label: "Material Subsidiary Policy",
-    href: "#", // TODO: link to the policy PDF / page
+    // label: "Material Subsidiary Policy",
+    // href: "#", 
   },
 };
 
@@ -203,13 +220,45 @@ export default function GroupCompanies() {
                       {COMPANY.email}
                     </a>
                   </span>
+                  {CORPORATE_INFO.rows.map((row) => (
+                    <span key={row.label}>
+                      <b>{row.label}:</b> {row.value}
+                    </span>
+                  ))}
+                </address>
+              </dd>
+            </dl>
+          </motion.article>
+
+          {/* ── Second: dummy copy of the first card ── */}
+          <motion.article className={`${styles.card} ${styles.cardDark}`} variants={fadeUp}>
+            <span className={styles.badge}>{DUMMY_COMPANY.badge}</span>
+            <h3 className={styles.name}>{DUMMY_COMPANY.name}</h3>
+            <p className={styles.description}>{DUMMY_COMPANY.description}</p>
+
+            <dl className={styles.meta}>
+              <dt className={styles.metaLabel}>{DUMMY_COMPANY.metaLabel}</dt>
+              <dd className={styles.metaValue}>
+                <address className={styles.address}>
+                  <span>{DUMMY_COMPANY.address}</span>
+                  <span>
+                    <b>Email:</b>{" "}
+                    <a href={`mailto:${DUMMY_COMPANY.email}`} className={styles.metaLink}>
+                      {DUMMY_COMPANY.email}
+                    </a>
+                  </span>
+                  {DUMMY_COMPANY.rows.map((row) => (
+                    <span key={row.label}>
+                      <b>{row.label}:</b> {row.value}
+                    </span>
+                  ))}
                 </address>
               </dd>
             </dl>
           </motion.article>
 
           {/* ── Right: how the acquisition was made ── */}
-          <motion.article
+          {/* <motion.article
             className={`${styles.card} ${styles.cardLight} ${styles.cardAcquisition}`}
             variants={fadeUp}
           >
@@ -245,50 +294,7 @@ export default function GroupCompanies() {
                 ))}
               </ol>
             </div>
-          </motion.article>
-
-          {/* ── Bottom left: corporate information ── */}
-          <motion.article
-            className={`${styles.card} ${styles.cardLight} ${styles.cardInfo}`}
-            variants={fadeUp}
-          >
-            <h3 className={styles.infoName}>{CORPORATE_INFO.name}</h3>
-            <p className={styles.infoSubtitle}>{CORPORATE_INFO.subtitle}</p>
-
-            <dl className={styles.infoList}>
-              {CORPORATE_INFO.rows.map((row) => (
-                <div key={row.label} className={styles.infoRow}>
-                  <dt className={styles.infoLabel}>{row.label}</dt>
-                  <dd className={styles.infoValue}>{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <a
-              href="/investors"
-              className={styles.policyRow}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className={styles.infoLabel}>{CORPORATE_INFO.policy.label}</span>
-              <ArrowUpRight />
-            </a>
-          </motion.article>
-
-          {/* ── Bottom right: proposed entity ── */}
-          <motion.article
-            className={`${styles.card} ${styles.cardLight} ${styles.cardEntity}`}
-            variants={fadeUp}
-          >
-            <span className={styles.entityBadge}>{PROPOSED_ENTITY.badge}</span>
-            <h3 className={styles.entityName}>{PROPOSED_ENTITY.name}</h3>
-            <p className={styles.entityDescription}>{PROPOSED_ENTITY.description}</p>
-
-            <dl className={styles.entityMeta}>
-              <dt className={styles.entityMetaLabel}>{PROPOSED_ENTITY.statusLabel}</dt>
-              <dd className={styles.entityMetaValue}>{PROPOSED_ENTITY.statusValue}</dd>
-            </dl>
-          </motion.article>
+          </motion.article> */}
         </motion.div>
       </div>
     </section>

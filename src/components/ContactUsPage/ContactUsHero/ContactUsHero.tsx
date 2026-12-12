@@ -55,7 +55,7 @@ const HERO = {
   ] as { id: PopupId; label: string }[],
 };
 
-const COMPANY = "IDream Film Infrastructure Company Limited";
+const COMPANY = "iDream Film Infrastructure Company Limited";
 
 const SANTOSEE: Person = {
   name: "Ms. Santosee Narayan Majhi",
@@ -85,8 +85,8 @@ const POPUPS: Record<PopupId, Popup> = {
             lines: [
               {
                 label: "Email",
-                value: "bsingh@northvalecapital.com",
-                href: "mailto:bsingh@northvalecapital.com",
+                value: "info@idreamfilminfra.in",
+                href: "mailto:info@idreamfilminfra.in",
               },
             ],
           },
@@ -109,8 +109,8 @@ const POPUPS: Record<PopupId, Popup> = {
             lines: [
               {
                 label: "Email",
-                value: "jsingh@northvalecapital.com",
-                href: "mailto:jsingh@northvalecapital.com",
+                value: "info@idreamfilminfra.in",
+                href: "mailto:info@idreamfilminfra.in",
               },
             ],
           },

@@ -16,34 +16,14 @@ const CLEAR = "transform,opacity,visibility";
 /* Icons:  🎬 journey-1981.png  ·  📈 journey-bse.png  ·  🚀 journey-2026.png */
 const milestones = [
   {
-    icon: "/images/journey-1981.png",
-    year: "03.10.1981",
-    label: "Incorporated as Vasudha Trading & Agencies Limited.",
-  },
-  {
-    icon: "/images/journey-1981.png",
-    year: "19.03.2003",
-    label: "Renamed to Datamatics Global Services Limited",
-  },
-  {
-    icon: "/images/journey-1981.png",
-    year: "21.01.2005",
-    label: "Renamed to Softbpo Global Services Limited",
-  },
-  {
-    icon: "/images/journey-1981.png",
-    year: "17.12.2009",
-    label: "Renamed to iDream Film Infrastructure Company Limited",
-  },
-  {
-    icon: "/images/journey-bse.png",
-    year: "22.12.2025",
-    label: "Share Purchase Agreement with Northvale Capital Partners",
-  },
-  {
     icon: "/images/journey-2026.png",
     year: "21.05.2026",
     label: "ETUNNEL Inc., South Korea, becomes a wholly owned subsidiary",
+  },
+  {
+    icon: "/images/journey-2026.png",
+    year: "09.12.26",
+    label: "Incorporated ETUNNEL Technologies Private Limited, Wholly Owned Subsidiary on 9th December, 2026.",
   },
   {
     icon: "/images/journey-2026.png",

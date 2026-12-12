@@ -36,7 +36,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
   board: [
     {
       name: "Mr. Baljit Singh",
-      role: "Additional Director (Non-Executive, Non-Independent)",
+      role: "Director (Non-Executive, Non-Independent)",
       badge: "DIN: 00711152",
       // image: "/images/board-baljit-singh.png",
       bio: [
@@ -47,7 +47,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
     },
     {
       name: "Ms. Honey Baljit Singh",
-      role: "Additional Director (Non-Executive, Non-Independent)",
+      role: "Director (Non-Executive, Non-Independent)",
       badge: "DIN: 02589597",
       // image: "/images/board-honey-baljit-singh.png",
       bio: [
@@ -56,7 +56,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
     },
     {
       name: "Ms. Upveen Harpal",
-      role: "Additional Director (Non-Executive, Non-Independent)",
+      role: "Director (Non-Executive, Non-Independent)",
       badge: "DIN: 06800217",
       // image: "/images/board-upveen-harpal.png",
       bio: [
@@ -89,7 +89,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
       name: "Mr. YungKug Kim",
       role: "Chief Executive Officer (CEO)",
       badge: "With effect from 1st July, 2026",
-      image: "/images/team1.png",
+      // image: "/images/team1.png",
       bio: [
         "Mr. YungKug Kim is a seasoned technology entrepreneur and business leader with over 15 years of experience in establishing and scaling technology-driven enterprises across Asia. He has led the development and commercialization of innovative biometric authentication solutions with global patent protection and international certifications. He possesses extensive expertise in strategic business development, technology commercialization, investor relations, and cross-border operations, and has been appointed as part of the Company’s leadership restructuring following the change in management.",
       ],
@@ -98,7 +98,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
       name: "Mr. Jaswinder Singh",
       role: "Chief Financial Officer (CFO)",
       badge: "With effect from 1st July, 2026",
-      image: "/images/team2.png",
+      // image: "/images/team2.png",
       bio: [
         "Mr. Jaswinder Singh is a finance professional with over 14 years of experience in strategic finance, financial planning, budgeting, and corporate finance. He possesses strong expertise in financial modelling, valuation, investor reporting, and business restructuring. He has worked extensively with listed entities and growth-oriented businesses, supporting acquisitions, compliance, and strategic decision-making, and oversees the Company’s financial management, accounting, compliance, and reporting functions.",
       ],
@@ -107,7 +107,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
       name: "Ms. Santosee Narayan Majhi",
       role: "Company Secretary & Compliance Officer",
       badge: "With effect from 24th June, 2026",
-      image: "/images/team3.png",
+      // image: "/images/team3.png",
       bio: [
         "Ms. Santosee Narayan Majhi is an Associate Member of The Institute of Company Secretaries of India (ICSI) with over 8 years of experience in corporate secretarial, legal, and regulatory compliance matters. She has extensive expertise in handling Board and Committee matters, corporate governance, Companies Act compliances, RBI/NHB regulatory compliances, and statutory filings. She advises the Board on governance matters and ensures effective communication with regulators and stakeholders.",
       ],
@@ -159,10 +159,10 @@ export default function Leadership() {
             <span aria-hidden="true">// </span>
             Our Leadership
           </h2>
-          <p className={styles.description}>
+          {/* <p className={styles.description}>
             {DESCRIPTION_LINE_1} <br className={styles.desktopOnly} />
             {DESCRIPTION_LINE_2}
-          </p>
+          </p> */}
         </div>
 
         {/* Tabs */}
@@ -296,8 +296,6 @@ export default function Leadership() {
               })}
             </div>
           )}
-
-          {currentNote && <p className={styles.tabNote}>{currentNote}</p>}
         </div>
       </div>
     </section>

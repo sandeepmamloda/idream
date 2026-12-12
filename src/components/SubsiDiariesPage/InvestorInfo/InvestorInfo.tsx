@@ -28,7 +28,7 @@ const STATEMENTS: Statement[] = [
     company: "AHA Parks Limited",
     document: "Audited financial statements",
     year: "FY 2024 - 25",
-    status: "Material Subsidiary",
+    status: "--",
     statusHref: "/investors",
   },
 ];

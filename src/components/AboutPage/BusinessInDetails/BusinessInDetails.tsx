@@ -60,20 +60,7 @@ support secure access,
 identity verification and
 authentication across
 enterprise and government
-environments. ·
-Certifications held by
-ETUNNEL include
-Mastercard BSOC (2022) for
-the fingerprint card, KISA
-fingerprint performance
-certification, ISO 9001:2015,
-and NIS Security Function
-Verification for DocStory.
-ETUNNEL has supplied
-fingerprint smart cards to
-the International
-Telecommunication Union
-(ITU), Geneva.`,
+environments.`,
   },
 ];
 

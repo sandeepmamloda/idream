@@ -8,7 +8,6 @@ import styles from "./FeaturedRelease.module.css";
 /* ─── Top (dark panel) stats ──────────────────────────── */
 const STATS = [
   { value: "21.05.2026", label: "Acquisition year" },
-  { value: "100%", label: "Share capital acquired" },
 ];
 
 /* ─── Bottom (white strip under the image) — change here ─── */
@@ -17,7 +16,6 @@ const SUMMARY = {
   title: "iDream Film Infrastructure acquires ETUNNEL Inc. of South Korea",
   stats: [
     { value: "21.05.2026", label: "Announcement date" },
-    { value: "100%", label: "Share capital acquired" },
   ],
   cta: {
     label: "Read full release",
@@ -97,7 +95,7 @@ export default function FeaturedRelease() {
 
           <motion.p className={styles.description} variants={fadeUp}>
             iDream Film Infrastructure Company Limited (BSE: 504375), a Northvale Group company,
-            announced that it has completed the acquisition of [100%] of ETUNNEL Inc., a Seoul
+            announced that it has completed the acquisition of ETUNNEL Inc., a Seoul
             based developer of biometric authentication and cyber-security solutions, making
             ETUNNEL a subsidiary of the Company.
           </motion.p>

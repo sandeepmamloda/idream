@@ -24,7 +24,7 @@ export default function AboutOverview() {
 
         {/* Left Side: Eyebrow, Big Serif Header, line (+ Our Reach, agar on ho) */}
         <div className={styles.leftContent}>
-          <span className={styles.eyebrow}>Our Subsidiary</span>
+          <span className={styles.eyebrow}>About us</span>
 
           <h1 className={styles.mainHeading}>
             A legacy of experience <br className={styles.desktopOnly} />
@@ -54,16 +54,7 @@ export default function AboutOverview() {
         {/* Right Side: Description */}
         <div className={styles.rightContent}>
           <p className={styles.description}>
-            iDream Film Infrastructure Company Limited was incorporated on 3rd&nbsp;October&nbsp;1981
-            under the Companies Act, 1956 and is deemed to exist under the Companies Act,
-            2013. Its equity shares are listed on BSE Limited.
-          </p>
-          <p className={styles.description}>
-            The Company&rsquo;s reporting currency is the Indian Rupee (&#8377;). The Company
-            is part of the Northvale Group. Its promoter, Northvale Capital Partners Pte.
-            Ltd., Singapore, is a private investment holding firm that makes cross-border
-            investments in technology, infrastructure and industrial businesses across
-            India, Korea, the Middle East and Southeast Asia.
+            The Company operates in two segments: Film Infrastructure, which is under development, and Technology & Security Solutions, through its wholly owned subsidiaries ETUNNEL Inc., Republic of Korea, and eTunnel Technologies Private Limited, India.
           </p>
         </div>
 

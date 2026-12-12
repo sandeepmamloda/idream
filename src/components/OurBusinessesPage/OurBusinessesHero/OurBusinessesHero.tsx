@@ -35,7 +35,7 @@ const BUSINESSES = [
     eyebrow: "TECHNOLOGY BUSINESS",
     title: "Technology & Security Solutions (through ETUNNEL Inc.)",
     description:
-      `Through its wholly owned subsidiary, ETUNNEL Inc., based in Seoul, South Korea, iDream has expanded into biometric authentication and digital security solutions. It develops and supplies a "Total Security Solution" across physical and cyber security.`,
+      `Through its wholly owned subsidiaries, ETUNNEL Inc., based in Seoul, South Korea, and ETUNNEL Technologies Private Limited, based in New Delhi, India, iDream has expanded its presence in biometric authentication and digital security solutions. The subsidiaries focus on developing and supplying comprehensive “Total Security Solutions” encompassing both physical and cyber security.`,
     points: [
       "Finger vein authentication devices and card readers",
       "Biometric login solutions and DocStory",
@@ -98,7 +98,7 @@ export default function BusinessOverview() {
 
             <div className={styles.introRight}>
               <motion.p className={styles.introText} variants={fadeUp}>
-                The Company operates in two segments: Film Infrastructure, and Technology & Security Solutions through its wholly owned subsidiary ETUNNEL Inc., South Korea
+                The Company operates in two segments: Film Infrastructure, which is under development, and Technology & Security Solutions, through its wholly owned subsidiaries ETUNNEL Inc., Republic of Korea, and eTunnel Technologies Private Limited, India.
               </motion.p>
 
               <motion.nav

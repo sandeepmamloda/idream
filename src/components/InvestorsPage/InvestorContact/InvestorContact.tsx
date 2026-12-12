@@ -32,7 +32,7 @@ const contactData: ContactBlock[] = [
       {
         name: 'Mr. Baljit Singh',
         subDetail: 'Non-Executive - Non Independent Director',
-        email: 'bsingh@northvalecapital.com',
+        email: 'info@idreamfilminfra.in',
       },
       {
         name: 'Ms. Santosee Narayan Majhi',
@@ -49,7 +49,7 @@ const contactData: ContactBlock[] = [
       {
         name: 'Mr. Jaswinder Singh',
         subDetail: 'Chief Financial Officer',
-        email: 'jsingh@northvalecapital.com',
+        email: 'info@idreamfilminfra.in',
       },
       {
         name: 'Ms. Santosee Narayan Majhi',

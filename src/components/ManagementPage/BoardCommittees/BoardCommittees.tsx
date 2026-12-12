@@ -39,9 +39,9 @@ export default function BoardCommittees() {
         <h2 id="board-committees-heading" className={styles.heading}>
           Board Committees
         </h2>
-        <p className={styles.subheading}>
+        {/* <p className={styles.subheading}>
           Specialized committees ensuring focused oversight of critical governance areas.
-        </p>
+        </p> */}
       </div>
 
       {/* 2-column grid — aakhri card akela ho to poori width le leta hai */}

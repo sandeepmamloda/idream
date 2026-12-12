@@ -79,10 +79,14 @@ function ShieldIcon() {
 type Certification = { name: string; detail: string; icon: ReactNode };
 
 const CERTIFICATIONS: Certification[] = [
-  // { name: "Mastercard BSOC", detail: "2022", icon: <CheckCircleIcon /> },
-  { name: "KISA", detail: "Fingerprint Performance", icon: <FingerprintIcon /> },
-  { name: "ISO 9001:2015", detail: "Quality Management", icon: <IsoIcon /> },
-  // { name: "NIS", detail: "Security Function Verification (DocStory)", icon: <ShieldIcon /> },
+  { name: "Mastercard BSOC (2022)", detail: "Fingerprint smart card", icon: <CheckCircleIcon /> },
+  {
+    name: "KISA fingerprint performance certification",
+    detail: "Fingerprint recognition",
+    icon: <FingerprintIcon />,
+  },
+  { name: "ISO 9001:2015", detail: "Quality management", icon: <IsoIcon /> },
+  { name: "NIS Security Function Verification", detail: "DocStory", icon: <ShieldIcon /> },
 ];
 
 export default function Certifications() {

@@ -45,11 +45,11 @@ const panels: Record<Tab, Panel> = {
   "Stock Exchange Notification": {
     kind: "documents",
     items: [
-      "Closure of Trading Window – June 2026",
-      "Intimation of Board Meeting (Financial Results)",
-      "Outcome of Board Meeting (Financial Results)",
-      "Integrated Governance Report June 2026",
-      "Shareholding Pattern June 2026",
+      "Closure of Trading Window",
+      "Intimation of Board Meeting",
+      "Outcome of Board Meeting",
+      "Integrated Governance Report",
+      "Shareholding Pattern",
     ],
   },
   "Policies & Disclosures": {
@@ -489,11 +489,17 @@ export default function InvestorRelations() {
           {panel.kind === "cards" && (
             <div className={styles.cardsGrid}>
               {panel.cards.map((card) => (
-                <div key={card.label} className={styles.metricCard} data-reveal data-hover="lift">
+                <Link
+                  href={INVESTOR_PAGE}
+                  key={card.label}
+                  className={styles.metricCard}
+                  data-reveal
+                  data-hover="lift"
+                >
                   <span className={styles.cardLabel}>{card.label}</span>
                   <span className={styles.cardValue}>{card.value}</span>
                   {card.sub && <span className={styles.cardSub}>{card.sub}</span>}
-                </div>
+                </Link>
               ))}
             </div>
           )}

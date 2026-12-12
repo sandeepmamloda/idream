@@ -28,7 +28,7 @@ const DIRECTORS: Director[] = [
     din: "00711152",
     role: "Non-Executive, Non-Independent Director",
     badge: "NON - INDEPENDENT",
-    bio: `Mr. Baljit Singh is Chairman and Chief Executive Officer of Northvale Capital Partners Pte. Ltd., Singapore, the Company’s promoter, and an alumnus of the National Defense Academy. He is an accomplished entrepreneur with over twenty-six years of experience in leading and managing businesses across India, Singapore, Australia, the Philippines, and the Middle East. He possesses extensive expertise in business operations, strategic growth, and corporate leadership, supported by a strong international network spanning North America, the Middle East, and Asia. He currently serves as Chairman and Director on the boards of various public companies and charitable organizations. Other directorships / positions: Chairman and Director, Norfolk Technology Services Limited; Chairman, VSE Stock Services Limited; Director, Integra Switchgear Limited; Chairman & CEO, Northvale Capital Partners Pte. Ltd.`,
+    bio: `Mr. Baljit Singh is Chairman and Chief Executive Officer of Northvale Capital Partners Pte. Ltd., Singapore, the Company’s promoter, and an alumnus of the National Defence Academy. He is an accomplished entrepreneur with over twenty-six years of experience in leading and managing businesses across India, Singapore, Australia, the Philippines, and the Middle East. He possesses extensive expertise in business operations, strategic growth, and corporate leadership, supported by a strong international network spanning North America, the Middle East, and Asia. He currently serves as Chairman and Director on the boards of various public companies and charitable organizations. Other directorships / positions: Chairman and Director, Norfolk Technology Services Limited; Chairman, VSE Stock Services Limited; Director, Integra Switchgear Limited; Chairman & CEO, Northvale Capital Partners Pte. Ltd.`,
   },
   {
     initials: "HS",
@@ -49,7 +49,7 @@ const DIRECTORS: Director[] = [
     bio: "Ms. Upveen Harpal has more than ten years of experience in senior management roles, with expertise in policy formulation, resource management, risk management, and corporate governance. She has demonstrated capabilities in developing strategic goals, business plans, and organisational policies. Her analytical approach and attention to detail enable effective identification and resolution of operational and governance issues.",
   },
   {
-    initials: "RS",
+    initials: "RB",
     avatarColor: "#e5097f",
     name: "Mr. Ross William Brierty",
     din: "10911462",
@@ -118,9 +118,9 @@ export default function BoardOfDirectors() {
           >
             Board of Directors
           </motion.h2>
-          <motion.p className={styles.description} variants={fadeUp}>
+          {/* <motion.p className={styles.description} variants={fadeUp}>
             {INTRO}
-          </motion.p>
+          </motion.p> */}
         </motion.header>
 
         {/* ── Directors ── */}
@@ -158,7 +158,7 @@ export default function BoardOfDirectors() {
                 </div>
 
                 <h4 className={styles.name}>
-                  {d.name} <span className={styles.din}>(DIN: {d.din})</span>
+                  {d.name} <span className={styles.din}></span>
                 </h4>
                 <p className={styles.role}>{d.role}</p>
                 <p className={styles.bio}>{d.bio}</p>

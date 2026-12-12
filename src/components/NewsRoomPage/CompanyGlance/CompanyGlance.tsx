@@ -6,7 +6,7 @@ import styles from "./CompanyGlance.module.css";
 
 /* ─── Content — change here ───────────────────────────── */
 const DESCRIPTION =
-  "iDream Film Infrastructure Company Limited (formerly Softbpo Global Services Limited) is listed on BSE Limited and is part of the Northvale Group. It operates in Film Infrastructure and, through ETUNNEL Inc., in Technology & Security Solutions.";
+  "The Company operates in two segments: Film Infrastructure, which is under development, and Technology & Security Solutions, through its wholly owned subsidiaries ETUNNEL Inc., Republic of Korea, and eTunnel Technologies Private Limited, India.";
 
 const FACTS: { label: string; value: ReactNode }[] = [
   { label: "Incorporated", value: "3rd October 1981" },

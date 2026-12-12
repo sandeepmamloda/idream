@@ -21,21 +21,22 @@ const HEADING = "About the Company";
 const REPORT_HREF = "/investors";
 
 const HIGHLIGHTS = [
+  // {
+  //   title: "BEFORE · 1981–2025",
+  //   points: [
+  //     "Incorporated on 3rd October 1981 as Vasudha Trading & Agencies Limited",
+  //     "Name changed to Datamatics Global Services Limited on 19th March 2003",
+  //     "Name changed to Softbpo Global Services Limited on 20th January 2005",
+  //     "Name changed to iDream Film Infrastructure Company Limited on 17th December 2009"
+  //   ],
+  // },
   {
-    title: "BEFORE · 1981–2025",
-    points: [
-      "Incorporated on 3rd October 1981 as Vasudha Trading & Agencies Limited",
-      "Name changed to Datamatics Global Services Limited on 19th March 2003",
-      "Name changed to Softbpo Global Services Limited on 20th January 2005",
-      "Name changed to iDream Film Infrastructure Company Limited on 17th December 2009"
-    ],
-  },
-  {
-    title: "After · 2026 Onwards",
+    title: "2026 Onwards",
     points: [
       "Promoted by Northvale Capital Partners Pte. Ltd., Singapore",
       "ETUNNEL Inc., Seoul, South Korea [wholly owned subsidiary from 21st May 2026]",
       "Biometric authentication and cyber-security for governments and enterprises",
+      "Incorporated ETUNNEL Technologies Private Limited, Wholly Owned Subsidiary on 9th December, 2026."
     ],
   },
 ];

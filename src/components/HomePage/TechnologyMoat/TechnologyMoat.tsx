@@ -253,7 +253,6 @@ export default function TechnologyMoat() {
             <span className={styles.underline} data-tm="line" aria-hidden="true" />
 
             <p className={styles.description} data-tm="desc">
-              Most biometric vendors do one modality well. eTunnel fuses four — and ships it inside locks, terminals and ID cards.
             </p>
           </header>
 
@@ -271,7 +270,7 @@ export default function TechnologyMoat() {
           </div>
 
           {/* ── Product portfolio ── */}
-          <div ref={portfolioRef} className={styles.portfolio}>
+          {/* <div ref={portfolioRef} className={styles.portfolio}>
             <div className={styles.portfolioHead} data-tm="portfolio-head">
               <span className={styles.portfolioEyebrow}>
                 Hardware & Platforms
@@ -298,7 +297,7 @@ export default function TechnologyMoat() {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

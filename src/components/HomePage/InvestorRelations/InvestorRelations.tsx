@@ -22,21 +22,12 @@ const INVESTOR_EMAIL = "investor.relations@idreamfilminfra.in"; // TODO: confirm
 const INVESTOR_PAGE = "/investors";
 
 /* ─── Tabs & their panels ─────────────────────────────── */
-const tabs = [
-  "Financial Results",
-  "Shareholding Pattern",
-  "Stock Exchange Disclosures",
-  "Policies & Disclosures",
-] as const;
+const tabs = ["Financial Results", "Stock Exchange Notification", "Policies & Disclosures"] as const;
 type Tab = (typeof tabs)[number];
 
 type MetricCard = { label: string; value: string; sub?: string };
-type NewsItem = { date: string; title: string; description: string };
 
-type Panel =
-  | { kind: "cards"; cards: MetricCard[] }
-  | { kind: "documents"; title: string; items: string[] }
-  | { kind: "news"; title: string; items: NewsItem[] };
+type Panel = { kind: "cards"; cards: MetricCard[] } | { kind: "documents"; items: string[] };
 
 const panels: Record<Tab, Panel> = {
   "Financial Results": {
@@ -51,48 +42,23 @@ const panels: Record<Tab, Panel> = {
       { label: "Segments", value: "Film Infrastructure Technology & Security Solutions" },
     ],
   },
-  "Shareholding Pattern": {
+  "Stock Exchange Notification": {
     kind: "documents",
-    title: "Shareholding Pattern",
     items: [
-      "Quarterly Shareholding Pattern",
-      "Promoter & Promoter Group Holding",
-      "Public Shareholding",
-      "Shareholder Information",
-    ],
-  },
-  "Stock Exchange Disclosures": {
-    kind: "news",
-    title: "Latest Announcements",
-    items: [
-      {
-        date: "April 24, 2026",
-        title: "Strategic Realignment Initiative Announced",
-        description:
-          "Company announces comprehensive strategic realignment to enhance stakeholders value.",
-      },
-      {
-        date: "April 24, 2026",
-        title: "Strategic Realignment Initiative Announced",
-        description:
-          "Company announces comprehensive strategic realignment to enhance stakeholders value.",
-      },
-      {
-        date: "April 24, 2026",
-        title: "Strategic Realignment Initiative Announced",
-        description:
-          "Company announces comprehensive strategic realignment to enhance stakeholders value.",
-      },
+      "Closure of Trading Window – June 2026",
+      "Intimation of Board Meeting (Financial Results)",
+      "Outcome of Board Meeting (Financial Results)",
+      "Integrated Governance Report June 2026",
+      "Shareholding Pattern June 2026",
     ],
   },
   "Policies & Disclosures": {
     kind: "documents",
-    title: "Policies & Disclosures",
     items: [
-      "Board of Directors",
-      "Code of Conduct",
-      "Policies & Procedures",
-      "Shareholder Information",
+      "Policy for Determination of Material Events or Information",
+      "Related Party Transactions Policy",
+      "Code of Conduct for Directors & Senior Management",
+      "Criteria for Making Payment to Non-Executive Directors",
     ],
   },
 };
@@ -534,10 +500,9 @@ export default function InvestorRelations() {
 
           {panel.kind === "documents" && (
             <div className={styles.documentSection} data-reveal>
-              <h3 className={styles.documentTitle}>{panel.title}</h3>
               {panel.items.map((item) => (
-                <button
-                  type="button"
+                <Link
+                  href={INVESTOR_PAGE}
                   className={styles.documentRow}
                   key={item}
                   data-reveal
@@ -551,29 +516,8 @@ export default function InvestorRelations() {
                     height={24}
                     className={styles.arrowIcon}
                   />
-                </button>
+                </Link>
               ))}
-            </div>
-          )}
-
-          {panel.kind === "news" && (
-            <div className={styles.newsSection} data-reveal>
-              <h3 className={styles.newsHeading}>{panel.title}</h3>
-              {panel.items.map((news, index) => (
-                <article className={styles.newsCard} key={index} data-reveal data-hover="lift-sm">
-                  <p className={styles.newsDate}>{news.date}</p>
-                  <h4 className={styles.newsTitle}>{news.title}</h4>
-                  <p className={styles.newsDescription}>{news.description}</p>
-                </article>
-              ))}
-              <button
-                type="button"
-                className={styles.allAnnouncementsBtn}
-                data-reveal
-                data-hover="press"
-              >
-                All Announcements
-              </button>
             </div>
           )}
         </div>

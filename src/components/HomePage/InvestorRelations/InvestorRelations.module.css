@@ -87,7 +87,7 @@
 .tabList {
   display: grid;
   /* equal widths when there's room, grow to fit the label when there isn't */
-  grid-template-columns: repeat(4, minmax(max-content, 1fr));
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
   width: min(1054px, 100%);
   max-width: 100%;
   padding: 4px;
@@ -232,6 +232,8 @@
   border-radius: 10px;
   background: #f8f9fa;
   font-family: var(--font);
+  text-decoration: none;
+  color: inherit;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }

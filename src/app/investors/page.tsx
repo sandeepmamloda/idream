@@ -12,7 +12,7 @@ export default function InvestorsPage() {
   return (
     <>
       <Hero />
-      <FinancialPerformance />
+      {/* <FinancialPerformance /> */}
       {/* <AnnualReports /> */}
       {/* <FinancialResults /> */}
       {/* <CorporateGovernance /> */}

@@ -50,7 +50,7 @@ const SECOND = {
     { label: "Registered office", value: "45, Basant Lok, 3rd Floor, Vasant Vihar, New Delhi 110057" },
     { label: "Status:", value: "Wholly Owned Subsidiary from 9th December 2026" },
     // { label: "Country of incorporation:", value: "India" },
-    // { label: "Business:", value: "Biometric authentication & cyber security" },
+    { label: "Business:", value: "Biometric authentication & cyber security" },
     // {
     //   label: "Products:",
     //   value: "Fingerprint smart card · Finger vein · Biometric PC Log-on · DocStory",

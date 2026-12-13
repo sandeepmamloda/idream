@@ -73,9 +73,9 @@ export default function SubsidiariesHero() {
               <span className={styles.jumpDivider} aria-hidden="true">
                 /
               </span>
-              <Link href="#financial-statements" className={styles.jumpLink}>
+              <span className={styles.jumpLink}>
                  Subsidiary Financial Statements
-              </Link>
+              </span>
             </motion.nav>
           </div>
         </motion.div>

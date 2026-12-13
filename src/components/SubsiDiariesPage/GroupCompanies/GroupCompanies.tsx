@@ -24,7 +24,7 @@ const DUMMY_COMPANY = {
   name: "Etunnel Technologies Private Limited",
   description:
     "Wholly owned subsidiary of the Company incorporated on 9th December 2026 under the Companies Act, 2013. Business: biometric authentication (fingerprint smart card, finger vein) and cyber security software (Biometric PC Log-on, DocStory).",
-  metaLabel: "Regestered office",
+  metaLabel: "Registered office",
   address:
     "45, Basant Lok, 3rd Floor, Vasant Vihar, New Delhi 110057",
   // website: "www.etunnel.net",

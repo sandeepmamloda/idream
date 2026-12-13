@@ -226,7 +226,7 @@ export default function Hero() {
           </p>
 
           <div className={styles.buttons}>
-            <Link href="/our-bussinesses" className={styles.btn} data-hero="btn">
+            <Link href="/our-businesses" className={styles.btn} data-hero="btn">
               Our Businesses
             </Link>
 

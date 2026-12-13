@@ -34,7 +34,7 @@ const fadeUpVariants: Variants = {
 // ================= Content =================
 const quickLinks = [
   { label: "About Us", href: "/about" },
-  { label: "Our Businesses", href: "/our-bussinesses" },
+  { label: "Our Businesses", href: "/our-businesses" },
   { label: "Subsidiaries", href: "/subsidiaries" },
   { label: "Board & Management", href: "/management" },
   { label: "Newsroom", href: "/news-room" },

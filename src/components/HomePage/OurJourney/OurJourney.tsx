@@ -22,13 +22,13 @@ const milestones = [
   },
   {
     icon: "/images/journey-2026.png",
-    year: "09.12.26",
-    label: "Incorporated ETUNNEL Technologies Private Limited, Wholly Owned Subsidiary on 9th December, 2026.",
+    year: "24.06.2026",
+    label: "Board and KMP reconstituted",
   },
   {
     icon: "/images/journey-2026.png",
-    year: "24.06.2026",
-    label: "Board and KMP reconstituted",
+    year: "09.12.2026",
+    label: "Incorporated ETUNNEL Technologies Private Limited, Wholly Owned Subsidiary on 9th December, 2026.",
   },
 ];
 

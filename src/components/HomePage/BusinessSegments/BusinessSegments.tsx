@@ -248,7 +248,7 @@ export default function BusinessSegments() {
 
         {/* CTA Button */}
         <div ref={ctaRef} className={styles.ctaWrap}>
-          <Link href="/our-bussinesses" className={styles.ctaButton}>
+          <Link href="/our-businesses" className={styles.ctaButton}>
             Learn More
           </Link>
         </div>

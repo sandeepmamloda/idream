@@ -37,7 +37,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
     {
       name: "Mr. Baljit Singh",
       role: "Director (Non-Executive, Non-Independent)",
-      badge: "DIN: 00711152",
+      badge: "",
       // image: "/images/board-baljit-singh.png",
       bio: [
         "Mr. Baljit Singh is an accomplished entrepreneur with over twenty-six years of experience in leading and managing businesses across India, Singapore, Australia, the Philippines and the Middle East. He is the Chairman and Chief Executive Officer of Northvale Capital Partners Pte. Ltd., Singapore, the Company’s promoter, and an alumnus of the National Defence Academy. He possesses extensive expertise in business operations, strategic growth and corporate leadership, supported by a strong international network spanning North America, the Middle East and Asia. He currently serves as Chairman and Director on the boards of various public companies and charitable organisations. He leads the Northvale Group’s cross-border investments in technology, infrastructure and industrial businesses.",
@@ -48,7 +48,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
     {
       name: "Ms. Honey Baljit Singh",
       role: "Director (Non-Executive, Non-Independent)",
-      badge: "DIN: 02589597",
+      badge: "",
       // image: "/images/board-honey-baljit-singh.png",
       bio: [
         "Ms. Honey Baljit Singh possesses significant experience in digital marketing, sales, and entrepreneurial leadership. She brings strong communication skills and strategic acumen in guiding organisations towards achieving their present and future objectives. She plays a pivotal role in maintaining effective communication with regulatory authorities and government agencies.",
@@ -57,7 +57,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
     {
       name: "Ms. Upveen Harpal",
       role: "Director (Non-Executive, Non-Independent)",
-      badge: "DIN: 06800217",
+      badge: "",
       // image: "/images/board-upveen-harpal.png",
       bio: [
         "Ms. Upveen Harpal has more than ten years of experience in senior management roles, with expertise in policy formulation, resource management, risk management, and corporate governance. She has demonstrated capabilities in developing strategic goals, business plans, and organisational policies. Her analytical approach and attention to detail enable effective identification and resolution of operational and governance issues.",
@@ -66,7 +66,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
     {
       name: "Mr. Ross William Brierty",
       role: "Independent Director",
-      badge: "DIN: 10911462",
+      badge: "",
       // image: "/images/board-ross-william-brierty.png",
       bio: [
         "Mr. Ross William Brierty is an accomplished business leader, entrepreneur, and senior executive with over twenty-five years of experience in corporate management, strategic leadership, financial governance, international business development, sustainability consulting, infrastructure project execution, and regulatory compliance.",
@@ -76,7 +76,7 @@ const TEAM: Record<TabKey, TeamMember[]> = {
     {
       name: "Ms. Prerana S. Bokil",
       role: "Independent Director",
-      badge: "DIN: 10272554",
+      badge: "",
       // image: "/images/board-prerana-s-bokil.png",
       bio: [
         "Ms. Prerana S. Bokil is a qualified Company Secretary with over a decade of experience in corporate, legal, and secretarial compliances. She also serves as an Independent Director on the boards of various listed entities. She possesses extensive experience in corporate governance, corporate restructuring, regulatory compliance, and strategic advisory matters, thereby contributing valuable insights towards strengthening the Company’s governance framework and decision-making processes.",

@@ -9,7 +9,7 @@ import styles from "./Header.module.css";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Our Businesses", href: "/our-bussinesses" },
+  { label: "Our Businesses", href: "/our-businesses" },
   { label: "Subsidiaries", href: "/subsidiaries" },
   { label: "Board & Management", href: "/management" },
   { label: "Investor Relations", href: "/investors" },
